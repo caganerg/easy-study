@@ -1,7 +1,7 @@
 // Service worker kaydı ve "Güncelleme var" bildirimi.
 
 import { registerSW } from "virtual:pwa-register";
-import { el } from "./dom";
+import { el, gizliSimge } from "./dom";
 import { M } from "./metinler";
 import { bildir } from "./pencere";
 
@@ -11,7 +11,7 @@ function guncellemeCubugu(yenile: () => void): void {
   const kapat = el(
     "button",
     { type: "button", class: "ikon-dugme", attr: { "aria-label": M.kapat } },
-    el("span", { attr: { "aria-hidden": "true" } }, "✕"),
+    gizliSimge("✕"),
   );
   const cubuk = el(
     "div",

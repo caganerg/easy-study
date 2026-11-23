@@ -1,6 +1,6 @@
 import { bicimliMetin } from "../bicim";
 import { cevapKontrol, dogruCevapMetni } from "../cevap";
-import { el, simgeliMetin } from "../dom";
+import { el, gizliSimge, simgeliMetin } from "../dom";
 import { durum, gezinti } from "../durum";
 import { cevabiKaydet, kayitBul } from "../ilerleme";
 import { M } from "../metinler";
@@ -72,7 +72,7 @@ export function soruEkrani(): HTMLElement {
         if (await oturumdanCikisOnayi()) history.back();
       },
     },
-    el("span", { attr: { "aria-hidden": "true" } }, "✕"),
+    gizliSimge("✕"),
   );
   const cubuk = el("div", {
     class: "ilerleme-cubugu",
@@ -126,14 +126,14 @@ export function soruEkrani(): HTMLElement {
   const oncekiDugmesi = el(
     "button",
     { type: "button", class: "dugme ikincil", disabled: o.indeks === 0, onclick: oncekineGec },
-    el("span", { attr: { "aria-hidden": "true" } }, "←"),
+    gizliSimge("←"),
     M.oncekiSoru,
   );
   const sonrakiDugmesi = el(
     "button",
     { type: "button", class: `dugme ${mevcutSonuc(o) ? "birincil" : "ikincil"}`, onclick: () => void sonrakineGec() },
     sonSoru ? M.bitir : M.sonrakiSoru,
-    sonSoru ? null : el("span", { attr: { "aria-hidden": "true" } }, "→"),
+    sonSoru ? null : gizliSimge("→"),
   );
   const bosBilgisi = el("p", { class: "bos-bilgisi", attr: { "aria-live": "polite" } });
   const bosGuncelle = () => {
@@ -185,13 +185,13 @@ export function soruEkrani(): HTMLElement {
       if (odakla) dugme.focus();
     };
     durumuCiz(duzeltildi, false);
-    const parcalar: (HTMLElement | null)[] = [baslik];
+    const parcalar: HTMLElement[] = [baslik];
     if (!sonuc.dogru) {
       parcalar.push(el("p", { class: "dogru-cevap" }, el("strong", null, M.dogruCevapNe), " ", bicimliMetin(dogruCevapMetni(soru))));
     }
     if (soru.aciklama) parcalar.push(el("p", { class: "soru-aciklama" }, bicimliMetin(soru.aciklama)));
     if (!sonuc.dogru) parcalar.push(dugmeler);
-    geriBildirim.replaceChildren(...parcalar.filter((p): p is HTMLElement => p !== null));
+    geriBildirim.replaceChildren(...parcalar);
     geriBildirim.classList.add("gorunur");
     bosGuncelle();
     if (yeniCevap) {

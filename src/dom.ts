@@ -41,8 +41,9 @@ export function ekle(ebeveyn: Node, ...cocuklar: Cocuk[]): void {
   }
 }
 
-export function temizle(e: Element): void {
-  e.replaceChildren();
+/** Ekran okuyuculardan gizlenen süs simgesi. */
+export function gizliSimge(simge: string): HTMLSpanElement {
+  return el("span", { attr: { "aria-hidden": "true" } }, simge);
 }
 
 /** Simge + metin; simge ekran okuyuculardan gizlenir. */

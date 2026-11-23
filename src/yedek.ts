@@ -2,7 +2,7 @@
 // okuma ekranlar/ayarlar.ts içinde yapılır.
 
 import { ayarlariCoz } from "./ayarlar";
-import { anahtar, ilerlemeKaydiCoz, type IlerlemeKaydi } from "./leitner";
+import { ilerlemeKaydiCoz, kayitAnahtari, type IlerlemeKaydi } from "./leitner";
 import { nesneMi } from "./soru-tipleri/ortak";
 import type { Ayarlar } from "./tipler";
 
@@ -67,9 +67,9 @@ export function yedekCoz(ham: unknown): YedekCozumu {
 /** Her soru için son çözülme zamanı daha yeni olan kayıt kazanır (eşitlikte mevcut). */
 export function birlestir(mevcut: Iterable<IlerlemeKaydi>, gelen: Iterable<IlerlemeKaydi>): IlerlemeKaydi[] {
   const sonuc = new Map<string, IlerlemeKaydi>();
-  for (const k of mevcut) sonuc.set(anahtar(k.desteId, k.soruId), k);
+  for (const k of mevcut) sonuc.set(kayitAnahtari(k), k);
   for (const k of gelen) {
-    const a = anahtar(k.desteId, k.soruId);
+    const a = kayitAnahtari(k);
     const eski = sonuc.get(a);
     if (!eski || k.sonCozulme > eski.sonCozulme) sonuc.set(a, k);
   }

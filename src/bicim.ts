@@ -6,7 +6,7 @@ import { el, ekle } from "./dom";
 export type BicimParcasi = { tur: "duz" | "kalin" | "italik"; metin: string };
 
 const BICIM = /\*\*(.+?)\*\*|\*([^*\s](?:[^*]*[^*\s])?)\*/g;
-export const BOSLUK_DESENI = /_{3,}/g;
+const BOSLUK_DESENI = /_{3,}/g;
 
 export function bicimAyristir(metin: string): BicimParcasi[] {
   const parcalar: BicimParcasi[] = [];
@@ -49,5 +49,5 @@ export function bicimliMetin(metin: string, boslukCiz?: (sira: number) => Node):
 }
 
 export function boslukSayisi(metin: string): number {
-  return (metin.match(BOSLUK_DESENI) ?? []).length;
+  return metin.match(BOSLUK_DESENI)?.length ?? 0;
 }

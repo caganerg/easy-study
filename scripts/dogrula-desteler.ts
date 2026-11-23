@@ -62,7 +62,8 @@ for (const ozet of liste?.desteler ?? []) {
   for (const h of s.hatalar) hata(ozet.dosya, `${yer(h)} ${h.mesaj}`.trim());
   for (const u of s.uyarilar) uyari(ozet.dosya, `${yer(u)} ${u.mesaj}`.trim());
 
-  if (!sema(ham)) {
+  const semaGecerli = sema(ham);
+  if (!semaGecerli) {
     for (const e of sema.errors ?? []) hata(ozet.dosya, `şema: ${e.instancePath || "/"} ${e.message ?? ""}`);
   }
   if (s.deste) {
@@ -71,7 +72,7 @@ for (const ozet of liste?.desteler ?? []) {
     else desteIdleri.set(s.deste.id, ozet.dosya);
     if (s.deste.baslik !== ozet.baslik) uyari(ozet.dosya, `başlık index.json'dakinden farklı (“${ozet.baslik}”).`);
     if (s.deste.ders !== ozet.ders) uyari(ozet.dosya, `ders index.json'dakinden farklı (“${ozet.ders}”).`);
-    const temiz = s.hatalar.length === 0 && sema(ham);
+    const temiz = s.hatalar.length === 0 && semaGecerli;
     console.log(`  ${temiz ? "✓" : "~"} ${ozet.dosya}: ${s.deste.sorular.length} geçerli soru`);
   }
 }

@@ -1,6 +1,6 @@
 import { bicimliMetin } from "../bicim";
 import { dogruCevapMetni } from "../cevap";
-import { el } from "../dom";
+import { el, gizliSimge } from "../dom";
 import { durum } from "../durum";
 import { M } from "../metinler";
 import { ozet } from "../oturum";
@@ -67,9 +67,9 @@ export function sonucEkrani(): HTMLElement {
         "div",
         { class: "sonuc-ozet" },
         halka,
-        el("p", { class: "dogru" }, el("span", { attr: { "aria-hidden": "true" } }, "✓ "), M.dogruSayisi(oz.dogru)),
-        el("p", { class: "yanlis" }, el("span", { attr: { "aria-hidden": "true" } }, "✗ "), M.yanlisSayisi(oz.yanlis)),
-        oz.bos > 0 ? el("p", { class: "bos" }, el("span", { attr: { "aria-hidden": "true" } }, "○ "), M.bosSayisi(oz.bos)) : null,
+        el("p", { class: "dogru" }, gizliSimge("✓ "), M.dogruSayisi(oz.dogru)),
+        el("p", { class: "yanlis" }, gizliSimge("✗ "), M.yanlisSayisi(oz.yanlis)),
+        oz.bos > 0 ? el("p", { class: "bos" }, gizliSimge("○ "), M.bosSayisi(oz.bos)) : null,
       ),
       dugmeler,
       yanlisListesi,

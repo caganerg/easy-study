@@ -1,15 +1,15 @@
 // İlerlemenin bellekteki kopyası ile IndexedDB arasındaki köprü ve istatistikler.
 
-import { kayitYaz, topluYaz, tumKayitlar, tumunuSil } from "./depo";
+import { kayitYaz, topluYaz, tumKayitlar } from "./depo";
 import { durum } from "./durum";
-import { anahtar, kayitGuncelle, ogrenildiMi, sonCevapYanlisMi, type IlerlemeKaydi } from "./leitner";
+import { anahtar, kayitAnahtari, kayitGuncelle, ogrenildiMi, sonCevapYanlisMi, type IlerlemeKaydi } from "./leitner";
 import type { OturumSorusu } from "./oturum";
 import type { Deste } from "./tipler";
 
 export async function ilerlemeYukle(): Promise<void> {
   try {
     const kayitlar = await tumKayitlar();
-    durum.ilerleme = new Map(kayitlar.map((k) => [anahtar(k.desteId, k.soruId), k]));
+    durum.ilerleme = new Map(kayitlar.map((k) => [kayitAnahtari(k), k]));
     durum.kalici = true;
   } catch (e) {
     console.warn("İlerleme yüklenemedi; yalnızca bellekte tutulacak.", e);
@@ -22,7 +22,7 @@ export function kayitBul(desteId: string, soruId: string): IlerlemeKaydi | undef
 }
 
 async function yaz(k: IlerlemeKaydi): Promise<void> {
-  durum.ilerleme.set(anahtar(k.desteId, k.soruId), k);
+  durum.ilerleme.set(kayitAnahtari(k), k);
   if (!durum.kalici) return;
   try {
     await kayitYaz(k);
@@ -41,13 +41,12 @@ export function cevabiKaydet(onceki: IlerlemeKaydi | undefined, kimlik: { desteI
 
 export async function ilerlemeyiDegistir(kayitlar: readonly IlerlemeKaydi[], temizle: boolean): Promise<void> {
   if (temizle) durum.ilerleme.clear();
-  for (const k of kayitlar) durum.ilerleme.set(anahtar(k.desteId, k.soruId), k);
+  for (const k of kayitlar) durum.ilerleme.set(kayitAnahtari(k), k);
   if (durum.kalici) await topluYaz(kayitlar, temizle);
 }
 
 export async function ilerlemeyiSifirla(): Promise<void> {
-  durum.ilerleme.clear();
-  if (durum.kalici) await tumunuSil();
+  await ilerlemeyiDegistir([], true);
 }
 
 export interface DesteIstatistigi {

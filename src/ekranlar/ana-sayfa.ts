@@ -1,5 +1,5 @@
 import type { YuklenenDeste } from "../desteler";
-import { el } from "../dom";
+import { el, gizliSimge } from "../dom";
 import { durum } from "../durum";
 import { desteIstatistigi, desteYanlislari } from "../ilerleme";
 import { karistir } from "../oturum";
@@ -12,10 +12,9 @@ function sorunRozeti(y: YuklenenDeste): HTMLElement | null {
   const { hatalar, uyarilar } = y;
   if (hatalar.length === 0 && uyarilar.length === 0) return null;
   const hatali = hataliSoruSayisi(hatalar);
-  const genelHata = hatalar.length - hatalar.filter((h) => h.sira !== undefined).length;
   let metin: string;
   if (hatali > 0) metin = M.hataliSoru(hatali);
-  else if (genelHata > 0) metin = M.hatalar;
+  else if (hatalar.some((h) => h.sira === undefined)) metin = M.hatalar;
   else metin = M.uyariSayisi(uyarilar.length);
   return el(
     "button",
@@ -24,7 +23,7 @@ function sorunRozeti(y: YuklenenDeste): HTMLElement | null {
       class: `rozet ${hatalar.length > 0 ? "hata" : "uyari"}`,
       onclick: () => sorunListesiGoster(y.deste?.baslik ?? y.ozet.baslik, hatalar, uyarilar),
     },
-    el("span", { attr: { "aria-hidden": "true" } }, "⚠"),
+    gizliSimge("⚠"),
     " ",
     metin,
   );
@@ -97,7 +96,9 @@ export function anaSayfaEkrani(): HTMLElement {
     const gruplar = new Map<string, YuklenenDeste[]>();
     for (const y of k.desteler) {
       const ders = y.deste?.ders ?? y.ozet.ders;
-      gruplar.set(ders, [...(gruplar.get(ders) ?? []), y]);
+      const grup = gruplar.get(ders);
+      if (grup) grup.push(y);
+      else gruplar.set(ders, [y]);
     }
     for (const [ders, liste] of gruplar) {
       icerik.push(el("section", { class: "ders-grubu" }, el("h2", null, ders), el("div", { class: "kartlar" }, ...liste.map(desteKarti))));

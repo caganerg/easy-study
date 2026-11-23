@@ -28,8 +28,7 @@ async function jsonGetir(yol: string): Promise<unknown> {
   // service worker (NetworkFirst) son kopyayı verir.
   const yanit = await fetch(yol, { cache: "no-cache" });
   if (!yanit.ok) throw new Error(`HTTP ${yanit.status}`);
-  const veri: unknown = await yanit.json();
-  return veri;
+  return (await yanit.json()) as unknown;
 }
 
 async function desteYukle(ozet: DesteOzeti): Promise<YuklenenDeste> {

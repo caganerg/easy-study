@@ -24,6 +24,10 @@ export function anahtar(desteId: string, soruId: string): string {
   return `${desteId}\u0000${soruId}`;
 }
 
+export function kayitAnahtari(k: { desteId: string; soruId: string }): string {
+  return anahtar(k.desteId, k.soruId);
+}
+
 /**
  * Cevaptan sonra yeni kaydı hesaplar. Doğru → bir üst kutu (en fazla 5);
  * yanlış → kutu 1. Hiç çözülmemiş soru kutu 1'den başlamış sayılır.

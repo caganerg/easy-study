@@ -75,7 +75,3 @@ export async function topluYaz(kayitlar: readonly IlerlemeKaydi[], temizle: bool
   for (const k of kayitlar) depo.put(k);
   await islemBitti(islem);
 }
-
-export async function tumunuSil(): Promise<void> {
-  await topluYaz([], true);
-}

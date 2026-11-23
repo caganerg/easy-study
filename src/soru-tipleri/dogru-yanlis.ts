@@ -2,6 +2,7 @@ import { bicimliMetin } from "../bicim";
 import { el } from "../dom";
 import { D, M } from "../metinler";
 import type { SoruTipiTanim } from "./ortak";
+import { secenekIsaretle } from "./secenek";
 
 export const dogruYanlis: SoruTipiTanim<"dogru_yanlis"> = {
   tip: "dogru_yanlis",
@@ -58,16 +59,7 @@ export const dogruYanlis: SoruTipiTanim<"dogru_yanlis"> = {
       sonucuGoster(cevap) {
         dugmeler.forEach((d, i) => {
           const deger = i === 0;
-          d.disabled = true;
-          const isaret = d.querySelector(".secenek-isaret");
-          if (deger === soru.dogru) {
-            d.classList.add("dogru");
-            if (isaret) isaret.textContent = "✓";
-          } else if (deger === cevap.secilen) {
-            d.classList.add("yanlis");
-            if (isaret) isaret.textContent = "✗";
-          }
-          if (deger === cevap.secilen) d.setAttribute("aria-current", "true");
+          secenekIsaretle(d, deger === soru.dogru, deger === cevap.secilen);
         });
       },
     };

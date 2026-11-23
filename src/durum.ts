@@ -3,7 +3,7 @@
 import type { DesteKatalogu, YuklenenDeste } from "./desteler";
 import type { IlerlemeKaydi } from "./leitner";
 import type { Oturum } from "./oturum";
-import type { Ayarlar } from "./tipler";
+import { VARSAYILAN_AYARLAR, type Ayarlar } from "./tipler";
 
 export interface Durum {
   katalog: DesteKatalogu | null;
@@ -17,7 +17,7 @@ export interface Durum {
 
 export const durum: Durum = {
   katalog: null,
-  ayarlar: { turkceTolerans: true, siklariKaristir: true, tema: "sistem", yaziBoyutu: "normal" },
+  ayarlar: { ...VARSAYILAN_AYARLAR },
   oturum: null,
   ilerleme: new Map(),
   kalici: true,

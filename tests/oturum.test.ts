@@ -4,7 +4,7 @@ import {
   bittiMi,
   cevapKaydet,
   dogruSay,
-  haritadanBul,
+  type KayitBul,
   onceki,
   yanlisSay,
   sonraki,
@@ -66,6 +66,10 @@ const ilerleme = new Map<string, IlerlemeKaydi>(
     kayit("q005", 5), // öğrenildi
   ].map((k) => [anahtar(k.desteId, k.soruId), k]),
 );
+function haritadanBul(harita: ReadonlyMap<string, IlerlemeKaydi>): KayitBul {
+  return (d, s) => harita.get(anahtar(d, s));
+}
+
 const bul = haritadanBul(ilerleme);
 const secim = (ek: Partial<OturumSecimi> = {}): OturumSecimi => ({ mod: "karisik", tipler: [], adet: "tumu", etiketler: [], haricEtiketler: [], ...ek });
 const idler = (l: OturumSorusu[]) => l.map((o) => o.soru.id);

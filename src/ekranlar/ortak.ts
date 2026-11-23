@@ -1,4 +1,4 @@
-import { el, type Cocuk } from "../dom";
+import { el, gizliSimge, type Cocuk } from "../dom";
 import { M } from "../metinler";
 import { bilgiGoster } from "../pencere";
 import type { Sorun } from "../tipler";
@@ -9,7 +9,7 @@ export function ustBar(baslik: string, opts: { geri?: string; sag?: Cocuk } = {}
     "header",
     { class: "ust-bar" },
     opts.geri
-      ? el("a", { class: "ikon-dugme", href: opts.geri, attr: { "aria-label": M.geri } }, el("span", { attr: { "aria-hidden": "true" } }, "←"))
+      ? el("a", { class: "ikon-dugme", href: opts.geri, attr: { "aria-label": M.geri } }, gizliSimge("←"))
       : null,
     el("h1", { class: "ust-baslik", tabIndex: -1 }, baslik),
     opts.sag ?? null,
@@ -17,7 +17,7 @@ export function ustBar(baslik: string, opts: { geri?: string; sag?: Cocuk } = {}
 }
 
 export function ayarlarBaglantisi(): HTMLElement {
-  return el("a", { class: "ikon-dugme", href: "#/ayarlar", attr: { "aria-label": M.ayarlar } }, el("span", { attr: { "aria-hidden": "true" } }, "⚙"));
+  return el("a", { class: "ikon-dugme", href: "#/ayarlar", attr: { "aria-label": M.ayarlar } }, gizliSimge("⚙"));
 }
 
 export function ekran(...cocuklar: Cocuk[]): HTMLElement {
@@ -41,5 +41,5 @@ export function sorunListesiGoster(baslik: string, hatalar: Sorun[], uyarilar: S
 
 /** Hatalı soru sayısı: soruya bağlı hatalarda farklı sıra numaraları. */
 export function hataliSoruSayisi(hatalar: Sorun[]): number {
-  return new Set(hatalar.filter((h) => h.sira !== undefined).map((h) => h.sira)).size;
+  return new Set(hatalar.flatMap((h) => h.sira ?? [])).size;
 }

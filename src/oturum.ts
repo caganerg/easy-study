@@ -1,7 +1,7 @@
 // Çalışma oturumu mantığı. DOM'dan ve tarayıcı API'lerinden bağımsızdır;
 // rastgelelik dışarıdan verilir ki testler tekrarlanabilir olsun.
 
-import { anahtar, sonCevapYanlisMi, type IlerlemeKaydi } from "./leitner";
+import { sonCevapYanlisMi, type IlerlemeKaydi } from "./leitner";
 import type { Cevap, Soru, SoruTipi } from "./tipler";
 
 export type Rastgele = () => number;
@@ -77,10 +77,6 @@ export function adetSinirla<T>(dizi: readonly T[], adet: SoruAdedi): T[] {
 
 export type KayitBul = (desteId: string, soruId: string) => IlerlemeKaydi | undefined;
 
-export function haritadanBul(harita: ReadonlyMap<string, IlerlemeKaydi>): KayitBul {
-  return (d, s) => harita.get(anahtar(d, s));
-}
-
 /** Seçilen moda göre oturumun sorularını belirler (sınırlamadan önce). */
 export function moduUygula(
   havuz: readonly OturumSorusu[],
@@ -136,31 +132,31 @@ export function cevaplandiMi(o: Oturum): boolean {
   return mevcutSonuc(o) !== null;
 }
 
-export function cevapKaydet(o: Oturum, cevap: Cevap, dogru: boolean, oncekiKayit?: IlerlemeKaydi): Oturum {
-  const s = mevcutSoru(o);
-  if (!s || cevaplandiMi(o)) return o;
-  const sonuc: SoruSonucu = { desteId: s.desteId, soruId: s.soru.id, dogru, cevap, duzeltildi: false, oncekiKayit };
+/** Mevcut sorunun sonucunu değiştirilmiş yeni bir oturum döndürür. */
+function sonucuYaz(o: Oturum, sonuc: SoruSonucu): Oturum {
   const sonuclar = [...o.sonuclar];
   sonuclar[o.indeks] = sonuc;
   return { ...o, sonuclar };
+}
+
+export function cevapKaydet(o: Oturum, cevap: Cevap, dogru: boolean, oncekiKayit?: IlerlemeKaydi): Oturum {
+  const s = mevcutSoru(o);
+  if (!s || cevaplandiMi(o)) return o;
+  return sonucuYaz(o, { desteId: s.desteId, soruId: s.soru.id, dogru, cevap, duzeltildi: false, oncekiKayit });
 }
 
 /** Mevcut sorunun cevabını doğru sayar ("Aslında doğruydu"). */
 export function dogruSay(o: Oturum): Oturum {
   const son = mevcutSonuc(o);
   if (!son || son.dogru) return o;
-  const sonuclar = [...o.sonuclar];
-  sonuclar[o.indeks] = { ...son, dogru: true, duzeltildi: true };
-  return { ...o, sonuclar };
+  return sonucuYaz(o, { ...son, dogru: true, duzeltildi: true });
 }
 
 /** "Aslında doğruydu" düzeltmesini geri alır ("Aslında yanlıştı"). */
 export function yanlisSay(o: Oturum): Oturum {
   const son = mevcutSonuc(o);
   if (!son || !son.duzeltildi) return o;
-  const sonuclar = [...o.sonuclar];
-  sonuclar[o.indeks] = { ...son, dogru: false, duzeltildi: false };
-  return { ...o, sonuclar };
+  return sonucuYaz(o, { ...son, dogru: false, duzeltildi: false });
 }
 
 /** Verilen soruya geçer (cevaplanmış olsun ya da olmasın); sorular.length oturumu bitirir. */

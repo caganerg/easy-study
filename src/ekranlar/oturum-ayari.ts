@@ -20,20 +20,18 @@ export function oturumBaslat(baslik: string, sorular: OturumSorusu[], degistir =
   else location.hash = "#/oturum";
 }
 
-function onayKutusu(ad: string, deger: string, etiket: string, secili: boolean, degisti: () => void): HTMLElement {
+function secimKutusu(
+  tur: "checkbox" | "radio",
+  ad: string,
+  deger: string,
+  etiket: string,
+  secili: boolean,
+  degisti: () => void,
+): HTMLElement {
   return el(
     "label",
     { class: "secim" },
-    el("input", { type: "checkbox", name: ad, value: deger, checked: secili, onchange: degisti }),
-    el("span", null, etiket),
-  );
-}
-
-function radyo(ad: string, deger: string, etiket: string, secili: boolean, degisti: () => void): HTMLElement {
-  return el(
-    "label",
-    { class: "secim" },
-    el("input", { type: "radio", name: ad, value: deger, checked: secili, onchange: degisti }),
+    el("input", { type: tur, name: ad, value: deger, checked: secili, onchange: degisti }),
     el("span", null, etiket),
   );
 }
@@ -76,10 +74,10 @@ export function oturumAyariEkrani(desteId: string): HTMLElement {
       "fieldset",
       null,
       el("legend", null, M.soruTipleri),
-      ...mevcutTipler.map((t) => onayKutusu("tip", t, M.tipAdi[t], true, guncelle)),
+      ...mevcutTipler.map((t) => secimKutusu("checkbox", "tip", t, M.tipAdi[t], true, guncelle)),
     ),
-    el("fieldset", null, el("legend", null, M.mod), ...MODLAR.map((m) => radyo("mod", m, MOD_ADI[m], m === "karisik", guncelle))),
-    el("fieldset", null, el("legend", null, M.soruAdedi), ...ADETLER.map((a) => radyo("adet", String(a), a === "tumu" ? M.tumu : String(a), a === 10, guncelle))),
+    el("fieldset", null, el("legend", null, M.mod), ...MODLAR.map((m) => secimKutusu("radio", "mod", m, MOD_ADI[m], m === "karisik", guncelle))),
+    el("fieldset", null, el("legend", null, M.soruAdedi), ...ADETLER.map((a) => secimKutusu("radio", "adet", String(a), a === "tumu" ? M.tumu : String(a), a === 10, guncelle))),
   );
   if (tumEtiketler.length > 0) {
     form.append(
@@ -88,14 +86,14 @@ export function oturumAyariEkrani(desteId: string): HTMLElement {
         null,
         el("legend", null, M.etiketler),
         el("p", { class: "ipucu" }, M.etiketAciklama),
-        el("div", { class: "cipler" }, ...tumEtiketler.map((e) => onayKutusu("etiket", e, e, false, guncelle))),
+        el("div", { class: "cipler" }, ...tumEtiketler.map((e) => secimKutusu("checkbox", "etiket", e, e, false, guncelle))),
       ),
       el(
         "fieldset",
         null,
         el("legend", null, M.haricEtiketler),
         el("p", { class: "ipucu" }, M.haricEtiketAciklama),
-        el("div", { class: "cipler" }, ...tumEtiketler.map((e) => onayKutusu("haric", e, e, false, guncelle))),
+        el("div", { class: "cipler" }, ...tumEtiketler.map((e) => secimKutusu("checkbox", "haric", e, e, false, guncelle))),
       ),
     );
   }

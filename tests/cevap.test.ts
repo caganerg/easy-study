@@ -1,6 +1,8 @@
 import { describe, expect, test } from "bun:test";
 import { bicimAyristir, boslukSayisi } from "../src/bicim";
-import { boslukSonuclari, cevapKontrol, dogruCevapMetni, normallestir } from "../src/cevap";
+import { cevapKontrol, dogruCevapMetni } from "../src/cevap";
+import { normallestir } from "../src/normallestir";
+import { boslukSonuclari } from "../src/soru-tipleri/bosluk";
 import type { Soru } from "../src/tipler";
 
 const acik = { turkceTolerans: true };

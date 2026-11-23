@@ -116,5 +116,6 @@ async function baslat(): Promise<void> {
 
 void baslat();
 pwaBaslat();
-window.addEventListener("online", () => mevcutRota.ad === "ana" && ciz(false));
-window.addEventListener("offline", () => mevcutRota.ad === "ana" && ciz(false));
+for (const olay of ["online", "offline"] as const) {
+  window.addEventListener(olay, () => mevcutRota.ad === "ana" && ciz(false));
+}

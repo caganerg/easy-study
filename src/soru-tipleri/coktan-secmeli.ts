@@ -3,6 +3,7 @@ import { el } from "../dom";
 import { D } from "../metinler";
 import type { SoruTipiTanim } from "./ortak";
 import { bosOlmayanMetinMi } from "./ortak";
+import { secenekIsaretle } from "./secenek";
 
 export const SECENEK_MIN = 2;
 export const SECENEK_MAX = 6;
@@ -80,16 +81,7 @@ export const coktanSecmeli: SoruTipiTanim<"coktan_secmeli"> = {
       sonucuGoster(cevap) {
         dugmeler.forEach((d, konum) => {
           const orijinal = gosterim[konum];
-          d.disabled = true;
-          const isaret = d.querySelector(".secenek-isaret");
-          if (orijinal === soru.dogru) {
-            d.classList.add("dogru");
-            if (isaret) isaret.textContent = "✓";
-          } else if (orijinal === cevap.secilen) {
-            d.classList.add("yanlis");
-            if (isaret) isaret.textContent = "✗";
-          }
-          if (orijinal === cevap.secilen) d.setAttribute("aria-current", "true");
+          secenekIsaretle(d, orijinal === soru.dogru, orijinal === cevap.secilen);
         });
       },
     };

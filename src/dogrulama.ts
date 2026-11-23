@@ -74,7 +74,7 @@ export function soruDogrula(ham: unknown, hatalar: string[], uyarilar: string[])
 export function desteDogrula(ham: unknown): DesteDogrulamasi {
   const hatalar: Sorun[] = [];
   const uyarilar: Sorun[] = [];
-  const olumcul = (mesaj: string): DesteDogrulamasi => ({ deste: null, hatalar: [...hatalar, { mesaj }], uyarilar });
+  const olumcul = (mesaj: string): DesteDogrulamasi => ({ deste: null, hatalar: [{ mesaj }], uyarilar });
 
   if (!nesneMi(ham)) return olumcul(D.nesneDegil);
 

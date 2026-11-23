@@ -5,9 +5,6 @@ import { kapsamli, type KontrolAyarlari } from "./soru-tipleri/ortak";
 import { SORU_TIPLERI } from "./soru-tipleri/kayit";
 import type { Cevap, Degerlendirme, Soru } from "./tipler";
 
-export { normallestir } from "./normallestir";
-export { boslukSonuclari } from "./soru-tipleri/bosluk";
-
 /** Cevabın tipi soruyla uyuşmazsa yanlış sayılır. */
 export function cevapKontrol(soru: Soru, cevap: Cevap, ayarlar: KontrolAyarlari): Degerlendirme {
   switch (soru.tip) {
