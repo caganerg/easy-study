@@ -18,6 +18,7 @@ bun install --frozen-lockfile
 - `'1j3rWXh8HDccmqwcIzy7nVYKUrTyMVluw' in ancestors` ile ara; yalnızca `.pptx`, `.ppt`, `.odp`, `.pdf`.
 - **İşlenmiş sayılanlar** (atla):
   - id'si `otomasyon/islenenler.json` içinde olanlar,
+  - **Orijinaller** klasöründekiler (id `1Ugp0kPLv_7ue8a0vBrAHDGc_yeoMrBte`),
   - bu rutinin ürettiği çıktılar (adı ` – Slaytlar.pdf` ya da ` – Özet.pdf` ile bitenler).
 - Yeni dosya yoksa hiçbir şey yapma, commit atma; tek satırlık "yeni dosya yok" raporu ver.
 - Birden fazla yeni dosya varsa her birini ayrı ayrı, eskiden yeniye işle.
@@ -106,7 +107,10 @@ Biri başarısız olursa düzelt; düzeltemiyorsan soruları commit etme, rapord
 ## 7. Drive'a yükle, orijinali çöpe at
 
 1. İki PDF'i, orijinalin bulunduğu klasöre yükle (`create_file`, `contentMimeType: application/pdf`, `disableConversionToGoogleType: true`). İçeriği base64 olarak yazma; **dosya referansı** kullan: `base64Content: "sha256:<sha256sum>:<mutlak yol>"`. Referans yalnızca oturumun çalışma klasörü altındaki dosyalarda çalışır (`/tmp` altında çalışmaz), bu yüzden PDF'leri önce çalışma klasörüne kopyala.
-2. Yükleme başarılıysa orijinal dosyayı çöp kutusuna gönder (`trash_file`). Önce `canTrash` değerine bak; `false` ise ya da Drive reddederse orijinali bırak ve raporda bağlantısıyla belirt.
+2. Yükleme başarılıysa orijinali kaldır, bu sırayla:
+   1. `canTrash` true ise çöp kutusuna gönder (`trash_file`).
+   2. Değilse ya da Drive reddederse **Orijinaller** klasörüne taşı (`update_file`, `parentId: 1Ugp0kPLv_7ue8a0vBrAHDGc_yeoMrBte`). Önce `canMoveItemWithinDrive` değerine bak.
+   3. İkisi de olmazsa orijinali bırak ve raporda bağlantısıyla belirt.
 3. Orijinalin Drive id'sini, adını, ders, hafta ve çıktı adlarını `otomasyon/islenenler.json` dizisine ekle (çöpe atılamasa bile — böylece tekrar işlenmez).
 
 ## 8. Commit ve push
