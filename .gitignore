@@ -3,3 +3,7 @@ dist/
 dev-dist/
 *.log
 .DS_Store
+
+# Otomasyon çalışma dosyaları
+otomasyon/is/
+__pycache__/

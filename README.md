@@ -121,3 +121,7 @@ sema/                deste.schema.json
 2. `src/soru-tipleri/<tip>.ts` dosyasında `SoruTipiTanim` arayüzünü uygulayın (doğrulama, kontrol, çizim).
 3. `bun run check` çalıştırın: derleyici, `kayit.ts` tablosu ve `switch` kullanılan her yer (`cevap.ts`, `ekranlar/soru.ts`) güncellenene kadar hata verir.
 4. Şemayı (`sema/deste.schema.json`), `SORU_FORMATI.md`'yi ve `tests/fixtures/` örneklerini güncelleyin.
+
+## Haftalık ders otomasyonu
+
+`otomasyon/` klasörü, Drive'daki **Dersler** klasörüne yüklenen hoca slaytlarını işleyen rutini içerir: slaytları tek tip bir PDF 2.0'a dönüştürür (Atkinson Hyperlegible Next, sabit renk teması), 2–3 sayfalık bir özet PDF üretir ve o haftanın sorularını desteye ekleyip push eder. Ajan talimatı: [`otomasyon/CALISMA.md`](otomasyon/CALISMA.md).
