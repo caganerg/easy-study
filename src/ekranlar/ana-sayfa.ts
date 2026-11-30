@@ -1,11 +1,9 @@
 import type { YuklenenDeste } from "../desteler";
 import { el, gizliSimge } from "../dom";
 import { durum } from "../durum";
-import { desteIstatistigi, desteYanlislari } from "../ilerleme";
-import { karistir } from "../oturum";
+import { haftalaraAyir, haftaliMi } from "../haftalar";
 import { M } from "../metinler";
-import type { Deste } from "../tipler";
-import { oturumBaslat } from "./oturum-ayari";
+import { baglantiKarti, ilerlemeParcalari } from "./kart";
 import { ayarlarBaglantisi, ekran, hataliSoruSayisi, sorunListesiGoster, ustBar } from "./ortak";
 
 function sorunRozeti(y: YuklenenDeste): HTMLElement | null {
@@ -29,58 +27,19 @@ function sorunRozeti(y: YuklenenDeste): HTMLElement | null {
   );
 }
 
-function ilerlemeCubugu(ogrenilen: number, toplam: number): HTMLElement {
-  const oran = toplam === 0 ? 0 : ogrenilen / toplam;
-  const c = el(
-    "div",
-    { class: "deste-ilerleme" },
-    el("div", {
-      class: "cubuk",
-      attr: { role: "progressbar", "aria-valuemin": 0, "aria-valuemax": toplam, "aria-valuenow": ogrenilen, "aria-label": M.ogrenilen(ogrenilen, toplam) },
-    }),
-    el("span", { class: "kart-alt" }, M.ogrenilen(ogrenilen, toplam)),
-  );
-  c.style.setProperty("--oran", String(oran));
-  return c;
-}
-
-/** Destenin yanlış cevaplanmış sorularını tekrar çözme düğmesi; yanlış yoksa gösterilmez. */
-function yanlislarDugmesi(d: Deste, adet: number): HTMLElement | null {
-  if (adet === 0) return null;
-  return el(
-    "button",
-    {
-      type: "button",
-      class: "dugme yanlis-cozme",
-      onclick: () => {
-        const sorular = desteYanlislari(d);
-        if (sorular.length > 0) oturumBaslat(M.yanlislarimBaslik(d.baslik), karistir(sorular, Math.random));
-      },
-    },
-    M.yanlislariCoz(adet),
-  );
-}
-
 function desteKarti(y: YuklenenDeste): HTMLElement {
   const d = y.deste;
-  const ist = d ? desteIstatistigi(d) : null;
-  const baslik = d?.baslik ?? y.ozet.baslik;
-  const ust = d
-    ? el("a", { class: "kart-baglanti", href: `#/deste/${encodeURIComponent(d.id)}` }, baslik)
-    : el("span", { class: "kart-baglanti devre-disi" }, baslik);
-  return el(
-    "article",
-    { class: `kart deste-karti${d ? "" : " bozuk"}` },
-    el("h3", { class: "kart-baslik" }, ust),
-    el(
-      "p",
-      { class: "kart-alt" },
-      d ? M.soruSayisi(d.sorular.length) : M.desteYuklenemedi(y.ozet.dosya),
-    ),
-    ist ? ilerlemeCubugu(ist.ogrenilen, ist.toplam) : null,
-    d && ist ? yanlislarDugmesi(d, ist.yanlis) : null,
-    sorunRozeti(y),
-  );
+  if (!d) {
+    return el(
+      "article",
+      { class: "kart deste-karti bozuk" },
+      el("h3", { class: "kart-baslik" }, el("span", { class: "kart-baglanti devre-disi" }, y.ozet.baslik)),
+      el("p", { class: "kart-alt" }, M.desteYuklenemedi(y.ozet.dosya)),
+      sorunRozeti(y),
+    );
+  }
+  const alt = haftaliMi(d) ? M.haftaVeSoruSayisi(haftalaraAyir(d).length, d.sorular.length) : M.soruSayisi(d.sorular.length);
+  return baglantiKarti(d.baslik, `#/deste/${encodeURIComponent(d.id)}`, [alt], [...ilerlemeParcalari(d.baslik, d.id, d.sorular), sorunRozeti(y)]);
 }
 
 export function anaSayfaEkrani(): HTMLElement {

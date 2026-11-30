@@ -30,6 +30,13 @@
     "aciklama": {
       "$ref": "#/$defs/metin"
     },
+    "haftalar": {
+      "type": "array",
+      "description": "Haftaların konu başlıkları (isteğe bağlı). Her hafta numarası en fazla bir kez geçmeli (şemayla denetlenemez).",
+      "items": {
+        "$ref": "#/$defs/haftaBilgisi"
+      }
+    },
     "sorular": {
       "type": "array",
       "minItems": 1,
@@ -76,6 +83,10 @@
             "$ref": "#/$defs/metin"
           },
           "description": "Konu etiketleri; oturumda filtre olarak kullanılır."
+        },
+        "hafta": {
+          "$ref": "#/$defs/haftaNo",
+          "description": "Sorunun ait olduğu hafta (1, 2, …). Uygulamada sorular haftalara göre ayrılır."
         }
       },
       "allOf": [
@@ -188,6 +199,25 @@
               "$ref": "#/$defs/metin"
             }
           }
+        }
+      }
+    },
+    "haftaNo": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "haftaBilgisi": {
+      "type": "object",
+      "required": [
+        "hafta",
+        "konu"
+      ],
+      "properties": {
+        "hafta": {
+          "$ref": "#/$defs/haftaNo"
+        },
+        "konu": {
+          "$ref": "#/$defs/metin"
         }
       }
     }

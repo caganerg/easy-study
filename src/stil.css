@@ -204,6 +204,7 @@ a { color: var(--vurgu); }
 }
 
 .ders-grubu { margin-bottom: 1.5rem; }
+.tum-haftalar { margin-bottom: 1.5rem; }
 .ders-grubu > h2 { color: var(--soluk); font-size: 0.95em; text-transform: uppercase; letter-spacing: 0.04em; }
 
 .kartlar {

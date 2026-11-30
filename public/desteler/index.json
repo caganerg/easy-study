@@ -1,3 +1,5 @@
 {
-  "desteler": []
+  "desteler": [
+    { "dosya": "deneme-haftalik.json", "baslik": "Deneme – Bitki Besleme (Haftalık)", "ders": "Deneme" }
+  ]
 }

@@ -4,7 +4,7 @@ import { kayitYaz, topluYaz, tumKayitlar } from "./depo";
 import { durum } from "./durum";
 import { anahtar, kayitAnahtari, kayitGuncelle, ogrenildiMi, sonCevapYanlisMi, type IlerlemeKaydi } from "./leitner";
 import type { OturumSorusu } from "./oturum";
-import type { Deste } from "./tipler";
+import type { Soru } from "./tipler";
 
 export async function ilerlemeYukle(): Promise<void> {
   try {
@@ -56,19 +56,22 @@ export interface DesteIstatistigi {
   yanlis: number;
 }
 
-/** Yalnızca destede hâlâ var olan sorular sayılır; silinmiş soruların kayıtları yok sayılır. */
-export function desteIstatistigi(deste: Deste): DesteIstatistigi {
+/**
+ * Verilen soruların (bir destenin tamamı ya da bir haftası) istatistiği.
+ * Yalnızca destede hâlâ var olan sorular sayılır; silinmiş soruların kayıtları yok sayılır.
+ */
+export function istatistik(desteId: string, sorular: readonly Soru[]): DesteIstatistigi {
   let ogrenilen = 0;
   let yanlis = 0;
-  for (const s of deste.sorular) {
-    const k = kayitBul(deste.id, s.id);
+  for (const s of sorular) {
+    const k = kayitBul(desteId, s.id);
     if (ogrenildiMi(k)) ogrenilen++;
     if (sonCevapYanlisMi(k)) yanlis++;
   }
-  return { toplam: deste.sorular.length, ogrenilen, yanlis };
+  return { toplam: sorular.length, ogrenilen, yanlis };
 }
 
-/** Destede son cevabı yanlış olan sorular (deste sırasıyla). */
-export function desteYanlislari(deste: Deste): OturumSorusu[] {
-  return deste.sorular.filter((soru) => sonCevapYanlisMi(kayitBul(deste.id, soru.id))).map((soru) => ({ desteId: deste.id, soru }));
+/** Son cevabı yanlış olan sorular (verilen sırayla). */
+export function yanlislar(desteId: string, sorular: readonly Soru[]): OturumSorusu[] {
+  return sorular.filter((soru) => sonCevapYanlisMi(kayitBul(desteId, soru.id))).map((soru) => ({ desteId, soru }));
 }

@@ -18,11 +18,12 @@ export const M = {
   listeYuklenemedi: "Deste listesi yüklenemedi.",
   desteYuklenemedi: (dosya: string) => `${dosya} yüklenemedi.`,
   soruSayisi: (n: number) => `${n} soru`,
+  haftaVeSoruSayisi: (hafta: number, soru: number) => `${hafta} hafta · ${soru} soru`,
   ogrenilen: (ogrenilen: number, toplam: number) => `${ogrenilen} / ${toplam} öğrenildi`,
   hataliSoru: (n: number) => `${n} soru hatalı`,
   uyariSayisi: (n: number) => `${n} uyarı`,
   yanlislariCoz: (n: number) => `Yanlışları çöz (${n})`,
-  yanlislarimBaslik: (deste: string) => `${deste} – Yanlışlarım`,
+  yanlislarimBaslik: (baslik: string) => `${baslik} – Yanlışlarım`,
   kaliciDegil: "İlerleme bu tarayıcıda kalıcı olarak saklanamıyor (gizli mod?). Sayfa kapanınca kaybolur.",
   cevrimdisi: "Çevrimdışısınız; son indirilen desteler gösteriliyor.",
 
@@ -53,6 +54,15 @@ export const M = {
   uygunSoruYok: "Bu seçimlere uyan soru yok.",
   uygunSoruSayisi: (n: number) => `Uygun soru: ${n}`,
   desteBulunamadi: "Deste bulunamadı.",
+  haftaBulunamadi: "Bu hafta bulunamadı.",
+
+  // Haftalar
+  haftaAdi: (n: number) => `${n}. Hafta`,
+  haftasiz: "Haftası belirtilmemiş",
+  tumHaftalar: "Tüm haftalar",
+  tumHaftalarAciklama: "Bütün haftaların soruları karışık",
+  haftalarBaslik: "Haftalar",
+  oturumBasligi: (deste: string, kapsam: string) => `${deste} – ${kapsam}`,
 
   // Soru tipleri
   tipAdi: {
@@ -164,6 +174,9 @@ export const D = {
     `Soru metninde ${bosluk} boşluk var ama “cevaplar” ${cevap} eleman içeriyor.`,
   cevapListesiBos: (n: number) => `${n}. boşluk için en az bir kabul edilen cevap olmalı.`,
   cevapMetinOlmali: (n: number) => `${n}. boşluğun cevapları boş olmayan metinler olmalı.`,
+  haftaSayisi: (alan: string) => `“${alan}” 1 ya da daha büyük bir tam sayı olmalı.`,
+  haftaTekrar: (n: number) => `${n}. hafta “haftalar” listesinde birden fazla kez geçiyor.`,
+  haftaKaydi: (sira: number) => `“haftalar” listesinin ${sira}. elemanı`,
   etiketMetinOlmali: "“etiketler” boş olmayan metinlerden oluşmalı.",
   soruYok: "Destede hiç geçerli soru yok.",
   tekrarlananDeste: (id: string, dosya: string) => `“${id}” deste id'si ${dosya} dosyasında da kullanılıyor.`,

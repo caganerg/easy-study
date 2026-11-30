@@ -1,0 +1,13 @@
+{
+  "surum": 1,
+  "id": "hafta-tekrar",
+  "baslik": "Hafta tekrarı",
+  "ders": "Ders",
+  "haftalar": [
+    { "hafta": 1, "konu": "Giriş" },
+    { "hafta": 1, "konu": "Yine giriş" }
+  ],
+  "sorular": [
+    { "id": "q001", "tip": "dogru_yanlis", "soru": "Önerme.", "dogru": true, "hafta": 1 }
+  ]
+}

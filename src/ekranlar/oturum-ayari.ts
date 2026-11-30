@@ -1,10 +1,11 @@
 import { el } from "../dom";
 import { desteBul, durum } from "../durum";
+import { haftaParcasi, haftalaraAyir, haftaliMi, type HaftaGrubu } from "../haftalar";
 import { M } from "../metinler";
 import { kayitBul } from "../ilerleme";
 import { MODLAR, moduUygula, oturumOlustur, soruSec, type Mod, type OturumSecimi, type OturumSorusu, type SoruAdedi } from "../oturum";
 import { TIP_SIRASI } from "../soru-tipleri/kayit";
-import type { SoruTipi } from "../tipler";
+import type { Soru, SoruTipi } from "../tipler";
 import { ekran, ustBar } from "./ortak";
 
 const ADETLER: readonly SoruAdedi[] = [10, 20, "tumu"];
@@ -36,18 +37,60 @@ function secimKutusu(
   );
 }
 
-export function oturumAyariEkrani(desteId: string): HTMLElement {
-  const y = desteBul(desteId);
-  const deste = y?.deste;
-  if (!deste) return ekran(ustBar(M.oturumAyari, { geri: "#/" }), el("main", { class: "icerik" }, el("p", null, M.desteBulunamadi)));
+export function haftaAdi(h: HaftaGrubu): string {
+  return h.hafta === null ? M.haftasiz : M.haftaAdi(h.hafta);
+}
 
-  const havuz: OturumSorusu[] = deste.sorular.map((soru) => ({ desteId: deste.id, soru }));
-  const mevcutTipler = TIP_SIRASI.filter((t) => deste.sorular.some((s) => s.tip === t));
-  const tumEtiketler = [...new Set(deste.sorular.flatMap((s) => s.etiketler ?? []))].sort((a, b) => a.localeCompare(b, "tr"));
+/** Oturumun hangi sorulardan kurulacağı: haftasız destenin tamamı, haftalı destenin tüm haftaları ya da tek haftası. */
+export type Kapsam = { tur: "deste" } | { tur: "tumu" } | { tur: "hafta"; hafta: number | null };
+
+function bulunamadi(mesaj: string, geri: string): HTMLElement {
+  return ekran(ustBar(M.oturumAyari, { geri }), el("main", { class: "icerik" }, el("p", null, mesaj)));
+}
+
+export function oturumAyariEkrani(desteId: string, kapsam: Kapsam): HTMLElement {
+  const deste = desteBul(desteId)?.deste;
+  if (!deste) return bulunamadi(M.desteBulunamadi, "#/");
+
+  const desteAdresi = `#/deste/${encodeURIComponent(deste.id)}`;
+  const haftalar = haftaliMi(deste) ? haftalaraAyir(deste) : [];
+  let sorular: readonly Soru[] = deste.sorular;
+  let ustBaslik = deste.baslik;
+  let oturumBasligi = deste.baslik;
+  let altBaslik: string | null = null;
+  let geri = "#/";
+  if (kapsam.tur !== "deste" && haftalar.length > 0) {
+    geri = desteAdresi;
+    altBaslik = deste.baslik;
+    if (kapsam.tur === "tumu") {
+      ustBaslik = M.tumHaftalar;
+    } else {
+      const h = haftalar.find((x) => x.hafta === kapsam.hafta);
+      if (!h) return bulunamadi(M.haftaBulunamadi, desteAdresi);
+      sorular = h.sorular;
+      ustBaslik = haftaAdi(h);
+      if (h.konu) altBaslik = `${deste.baslik} · ${h.konu}`;
+    }
+    oturumBasligi = M.oturumBasligi(deste.baslik, ustBaslik);
+  }
+  // Hafta seçimi yalnızca "tüm haftalar" oturumunda sunulur.
+  const haftaSecimi = kapsam.tur === "tumu" && haftalar.length > 1 ? haftalar : [];
+
+  const mevcutTipler = TIP_SIRASI.filter((t) => sorular.some((s) => s.tip === t));
+  const tumEtiketler = [...new Set(sorular.flatMap((s) => s.etiketler ?? []))].sort((a, b) => a.localeCompare(b, "tr"));
 
   const form = el("form", { class: "form" });
   const sayac = el("p", { class: "sayac", attr: { "aria-live": "polite" } });
   const basla = el("button", { type: "submit", class: "dugme birincil genis" }, M.basla);
+
+  const havuzOku = (): OturumSorusu[] => {
+    let secilen = sorular;
+    if (haftaSecimi.length > 0) {
+      const parcalar = new FormData(form).getAll("hafta").map(String);
+      secilen = haftaSecimi.filter((h) => parcalar.includes(haftaParcasi(h.hafta))).flatMap((h) => h.sorular);
+    }
+    return secilen.map((soru) => ({ desteId: deste.id, soru }));
+  };
 
   const secimiOku = (): OturumSecimi => {
     const veri = new FormData(form);
@@ -64,11 +107,25 @@ export function oturumAyariEkrani(desteId: string): HTMLElement {
   const guncelle = () => {
     const s = secimiOku();
     // Hiç tip seçilmemişse oturum başlatılamaz (boş tip listesi "tümü" anlamına gelir).
-    const uygun = s.tipler.length === 0 ? 0 : moduUygula(havuz, s, kayitBul, Math.random).length;
+    const uygun = s.tipler.length === 0 ? 0 : moduUygula(havuzOku(), s, kayitBul, Math.random).length;
     sayac.textContent = uygun > 0 ? M.uygunSoruSayisi(uygun) : M.uygunSoruYok;
     basla.disabled = uygun === 0;
   };
 
+  if (haftaSecimi.length > 0) {
+    form.append(
+      el(
+        "fieldset",
+        null,
+        el("legend", null, M.haftalarBaslik),
+        el(
+          "div",
+          { class: "cipler" },
+          ...haftaSecimi.map((h) => secimKutusu("checkbox", "hafta", haftaParcasi(h.hafta), haftaAdi(h), true, guncelle)),
+        ),
+      ),
+    );
+  }
   form.append(
     el(
       "fieldset",
@@ -102,13 +159,11 @@ export function oturumAyariEkrani(desteId: string): HTMLElement {
     e.preventDefault();
     const s = secimiOku();
     if (s.tipler.length === 0) return;
-    const sorular = soruSec(havuz, s, kayitBul, Math.random);
-    if (sorular.length > 0) oturumBaslat(deste.baslik, sorular);
+    const secilen = soruSec(havuzOku(), s, kayitBul, Math.random);
+    if (secilen.length > 0) oturumBaslat(oturumBasligi, secilen);
   });
   guncelle();
 
-  return ekran(
-    ustBar(deste.baslik, { geri: "#/" }),
-    el("main", { class: "icerik" }, deste.aciklama ? el("p", { class: "aciklama" }, deste.aciklama) : null, form),
-  );
+  const aciklama = altBaslik ?? deste.aciklama;
+  return ekran(ustBar(ustBaslik, { geri }), el("main", { class: "icerik" }, aciklama ? el("p", { class: "aciklama" }, aciklama) : null, form));
 }

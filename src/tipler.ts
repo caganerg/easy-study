@@ -6,6 +6,8 @@ export interface SoruTemel {
   soru: string;
   aciklama?: string;
   etiketler?: string[];
+  /** Sorunun ait olduğu hafta (1, 2, …). Yoksa soru haftasızdır. */
+  hafta?: number;
 }
 
 export type Soru =
@@ -38,7 +40,14 @@ export interface Deste {
   baslik: string;
   ders: string;
   aciklama?: string;
+  /** Haftaların konu başlıkları; isteğe bağlı. */
+  haftalar?: HaftaBilgisi[];
   sorular: Soru[];
+}
+
+export interface HaftaBilgisi {
+  hafta: number;
+  konu: string;
 }
 
 /** public/desteler/index.json içindeki bir satır. */

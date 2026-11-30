@@ -1,0 +1,15 @@
+{
+  "surum": 1,
+  "id": "haftali",
+  "baslik": "Haftalı",
+  "ders": "Ders",
+  "haftalar": [
+    { "hafta": 1, "konu": "Giriş" },
+    { "hafta": 2, "konu": "Devam" }
+  ],
+  "sorular": [
+    { "id": "q001", "tip": "dogru_yanlis", "soru": "Önerme.", "dogru": true, "hafta": 1 },
+    { "id": "q002", "tip": "dogru_yanlis", "soru": "Önerme.", "dogru": false, "hafta": 2 },
+    { "id": "q003", "tip": "dogru_yanlis", "soru": "Önerme.", "dogru": true }
+  ]
+}

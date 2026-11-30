@@ -11,15 +11,20 @@ import {
   nesneMi,
   type Nesne,
 } from "./soru-tipleri/ortak";
-import type { Deste, DesteDogrulamasi, DesteOzeti, ListeDogrulamasi, Soru, SoruTemel, Sorun } from "./tipler";
+import type { Deste, DesteDogrulamasi, HaftaBilgisi, DesteOzeti, ListeDogrulamasi, Soru, SoruTemel, Sorun } from "./tipler";
 
 export const DESTE_SURUMU = 1;
 export const DESTE_ID_DESENI = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export const SORU_ID_DESENI = /^[A-Za-z0-9_-]+$/;
 export const DOSYA_DESENI = /^[A-Za-z0-9_.-]+\.json$/;
 
-const DESTE_ALANLARI = ["surum", "id", "baslik", "ders", "aciklama", "sorular"];
-const ORTAK_SORU_ALANLARI = ["id", "tip", "soru", "aciklama", "etiketler"];
+const DESTE_ALANLARI = ["surum", "id", "baslik", "ders", "aciklama", "haftalar", "sorular"];
+const ORTAK_SORU_ALANLARI = ["id", "tip", "soru", "aciklama", "etiketler", "hafta"];
+const HAFTA_ALANLARI = ["hafta", "konu"];
+
+function haftaNoMu(x: unknown): x is number {
+  return typeof x === "number" && Number.isInteger(x) && x >= 1;
+}
 
 function bilinmeyenAlanlar(ham: Nesne, bilinen: readonly string[]): string[] {
   return Object.keys(ham).filter((k) => !bilinen.includes(k));
@@ -44,6 +49,9 @@ export function soruDogrula(ham: unknown, hatalar: string[], uyarilar: string[])
     else hatalar.push(D.etiketMetinOlmali);
   }
 
+  const hafta = ham["hafta"];
+  if (hafta !== undefined && !haftaNoMu(hafta)) hatalar.push(D.haftaSayisi("hafta"));
+
   const tip = ham["tip"];
   if (tip === undefined) {
     hatalar.push(D.alanEksik("tip"));
@@ -66,6 +74,7 @@ export function soruDogrula(ham: unknown, hatalar: string[], uyarilar: string[])
   const temel: SoruTemel = { id, soru };
   if (aciklama !== undefined) temel.aciklama = aciklama;
   if (etiketler !== undefined) temel.etiketler = etiketler;
+  if (haftaNoMu(hafta)) temel.hafta = hafta;
 
   const sonuc = tanim.dogrula(ham, temel, hatalar);
   return hatalar.length > baslangic ? null : sonuc;
@@ -98,6 +107,7 @@ export function desteDogrula(ham: unknown): DesteDogrulamasi {
   const aciklama = istegeBagliMetinOku(ham, "aciklama", aciklamaHatalari);
   hatalar.push(...aciklamaHatalari.map((mesaj) => ({ mesaj })));
   for (const alan of bilinmeyenAlanlar(ham, DESTE_ALANLARI)) uyarilar.push({ mesaj: D.bilinmeyenAlan(alan) });
+  const haftalar = haftalarOku(ham["haftalar"], hatalar, uyarilar);
 
   const sorular: Soru[] = [];
   const ilkSira = new Map<string, number>();
@@ -125,7 +135,35 @@ export function desteDogrula(ham: unknown): DesteDogrulamasi {
 
   const deste: Deste = { surum: 1, id, baslik, ders, sorular };
   if (aciklama !== undefined) deste.aciklama = aciklama;
+  if (haftalar !== undefined) deste.haftalar = haftalar;
   return { deste, hatalar, uyarilar };
+}
+
+/** Destenin isteğe bağlı "haftalar" listesi. Hatalı elemanlar atlanır; deste yine yüklenir. */
+function haftalarOku(ham: unknown, hatalar: Sorun[], uyarilar: Sorun[]): HaftaBilgisi[] | undefined {
+  if (ham === undefined) return undefined;
+  if (!Array.isArray(ham)) {
+    hatalar.push({ mesaj: D.diziOlmali("haftalar") });
+    return undefined;
+  }
+  const haftalar: HaftaBilgisi[] = [];
+  ham.forEach((h: unknown, i) => {
+    const yer = D.haftaKaydi(i + 1);
+    if (!nesneMi(h)) {
+      hatalar.push({ mesaj: `${yer}: ${D.nesneDegil}` });
+      return;
+    }
+    const sorunlar: string[] = [];
+    const no = h["hafta"];
+    if (no === undefined) sorunlar.push(D.alanEksik("hafta"));
+    else if (!haftaNoMu(no)) sorunlar.push(D.haftaSayisi("hafta"));
+    else if (haftalar.some((x) => x.hafta === no)) sorunlar.push(D.haftaTekrar(no));
+    const konu = metinOku(h, "konu", sorunlar);
+    for (const alan of bilinmeyenAlanlar(h, HAFTA_ALANLARI)) uyarilar.push({ mesaj: `${yer}: ${D.bilinmeyenAlan(alan)}` });
+    hatalar.push(...sorunlar.map((m) => ({ mesaj: `${yer}: ${m}` })));
+    if (sorunlar.length === 0 && haftaNoMu(no) && konu !== null) haftalar.push({ hafta: no, konu });
+  });
+  return haftalar;
 }
 
 /** public/desteler/index.json doğrulaması. Hatalı satırlar atlanır. */

@@ -1,0 +1,9 @@
+{
+  "surum": 1,
+  "id": "hafta-sifir",
+  "baslik": "Hafta sıfır",
+  "ders": "Ders",
+  "sorular": [
+    { "id": "q001", "tip": "dogru_yanlis", "soru": "Önerme.", "dogru": true, "hafta": 0 }
+  ]
+}

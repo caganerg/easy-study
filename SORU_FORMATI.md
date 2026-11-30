@@ -22,6 +22,7 @@ Makine tarafından okunabilir şema: [`sema/deste.schema.json`](sema/deste.schem
   "baslik": "Buğday – Temel Bilgiler",
   "ders": "Tarla Bitkileri",
   "aciklama": "İsteğe bağlı kısa açıklama",
+  "haftalar": [ ... ],
   "sorular": [ ... ]
 }
 ```
@@ -33,6 +34,7 @@ Makine tarafından okunabilir şema: [`sema/deste.schema.json`](sema/deste.schem
 | `baslik` | evet | metin | Boş olmayan. |
 | `ders` | evet | metin | Ana sayfada desteler bu alana göre gruplanır. Aynı dersin desteleri aynı yazımı kullanmalı. |
 | `aciklama` | hayır | metin | Kısa açıklama. |
+| `haftalar` | hayır | dizi | Haftaların konu başlıkları; bkz. [Haftalık desteler](#5-haftalık-desteler). |
 | `sorular` | evet | dizi | En az 1 soru. |
 
 ## 3. Ortak soru alanları
@@ -44,6 +46,7 @@ Makine tarafından okunabilir şema: [`sema/deste.schema.json`](sema/deste.schem
 | `soru` | evet | metin | Boş olmayan soru metni. |
 | `aciklama` | hayır* | metin | Cevaptan sonra gösterilen kısa açıklama. *Bu projede **her soruya yazılmalıdır.* |
 | `etiketler` | hayır | metin dizisi | Konu etiketleri (ör. `["sitogenetik"]`). Oturumda etikete göre filtreleme yapılır. Küçük harf ve tutarlı yazım kullanın. |
+| `hafta` | hayır | tam sayı | Sorunun ait olduğu ders haftası: `1`, `2`, … (tırnaksız). Bkz. [Haftalık desteler](#5-haftalık-desteler). |
 
 Bilinmeyen alanlar hata değil uyarıdır ve yok sayılır; yine de **eklemeyin**.
 
@@ -123,7 +126,27 @@ HTML etiketi, markdown başlığı, liste, bağlantı, görsel **kullanılmaz** 
 - Cevap kısa olmalı (1–3 kelime). Uzun cümle cevaplı boşluk sorusu yazmayın.
 - Boşlukların sırası belirsiz olmamalıdır. ❌ “Gluten ___ ve ___ proteinlerinden oluşur.” (iki sıra da doğru olabilir) → ✅ “Uzama özelliği veren protein ___, esneklik veren protein ise ___'dir.”
 
-## 5. Şemanın denetleyemediği kurallar
+## 5. Haftalık desteler
+
+Bir dersin soruları haftalara ayrılabilir. Uygulamada haftalı bir deste açıldığında her hafta ayrı bir klasör gibi listelenir; ayrıca **“Tüm haftalar”** ile bütün haftalar (ya da seçilen haftalar) karışık çözülebilir.
+
+- Her soruya `"hafta": N` yazılır (`N` 1'den başlayan tam sayı, tırnaksız). En az bir sorusunda `hafta` olan deste haftalı sayılır.
+- Haftanın konusu destenin `haftalar` listesine yazılır (isteğe bağlı ama **bu projede her hafta için yazılmalıdır**):
+
+  ```json
+  "haftalar": [
+    { "hafta": 1, "konu": "Giriş ve temel kavramlar" },
+    { "hafta": 2, "konu": "Hastalık etmenleri" }
+  ]
+  ```
+
+  `hafta` ve `konu` zorunludur; aynı hafta numarası iki kez yazılmaz. Liste hafta numarasına göre artan sırada tutulur.
+- Bir dersin bütün haftaları **tek deste dosyasında** durur; her hafta için yeni dosya açılmaz. Yeni haftanın soruları aynı dosyanın `sorular` dizisinin sonuna eklenir.
+- Soru id'leri hafta ile yeniden başlamaz; destenin tamamında sıralı devam eder (1. hafta `q001`–`q015` ise 2. hafta `q016`'dan başlar).
+- `hafta` alanı olmayan sorular haftalı destede “Haftası belirtilmemiş” klasöründe görünür; haftalı destede bunu yapmayın.
+- Sorusu olmayan hafta uygulamada listelenmez.
+
+## 6. Şemanın denetleyemediği kurallar
 
 Bunlar `sema/deste.schema.json` ile ifade edilemez ama uygulama ve `bun run dogrula` tarafından **hata** olarak denetlenir:
 
@@ -133,8 +156,9 @@ Bunlar `sema/deste.schema.json` ile ifade edilemez ama uygulama ve `bun run dogr
 4. **Deste id'leri tüm desteler arasında benzersiz olmalı.**
 5. **Şıklar baştaki/sondaki boşluk farkıyla bile tekrarlanmamalı** (`"A"` ile `"A "` aynı sayılır).
 6. **Metinler yalnızca boşluktan oluşamaz.**
+7. **`haftalar` listesinde bir hafta numarası yalnızca bir kez geçer.**
 
-## 6. İçerik kuralları
+## 7. İçerik kuralları
 
 - **Tek doğru şık.** Çoktan seçmelide yalnızca bir şık doğru olmalı; tartışmalı ya da “en uygun” türü belirsiz sorular yazmayın.
 - **Makul çeldiriciler.** Yanlış şıklar konuyla ilgili, inandırıcı ve doğru şıkla **benzer uzunlukta ve aynı dil yapısında** olmalı. Doğru şık en uzun ya da en ayrıntılı şık olarak öne çıkmamalı.
@@ -147,14 +171,14 @@ Bunlar `sema/deste.schema.json` ile ifade edilemez ama uygulama ve `bun run dogr
 - Sorular verilen ders notlarına dayanmalı; notlarda olmayan bilgi uydurulmamalı.
 - Her soru tek başına anlaşılır olmalı (“yukarıdaki soruda…” gibi atıf yok).
 
-## 7. Mevcut desteye soru ekleme
+## 8. Mevcut desteye soru ekleme
 
 - Var olan soruların `id`'leri **değiştirilmez, yeniden numaralandırılmaz, silinen id yeniden kullanılmaz.** (İlerleme `deste id + soru id` ile tutulur.)
 - Yeni sorular dizinin **sonuna** eklenir ve id'ler en büyük mevcut numaradan devam eder: son soru `q033` ise yenisi `q034`.
 - Bir sorunun metnini düzeltmek serbesttir; id aynı kaldığı sürece ilerleme korunur. Ancak sorunun **anlamı** değişiyorsa eskisini silip yeni id ile ekleyin.
 - Desteden silinen soruların ilerleme kaydı uygulamada silinmez, yalnızca yok sayılır.
 
-## 8. Yeni deste ekleme
+## 9. Yeni deste ekleme
 
 1. JSON dosyasını `public/desteler/` klasörüne koyun. Dosya adı: harf, rakam, `-`, `_`, `.` ve `.json` uzantısı (ör. `misir-temel.json`).
 2. `public/desteler/index.json` dosyasındaki `desteler` listesine bir satır ekleyin (**unutmayın** — listede olmayan dosya hata sayılır):
@@ -174,7 +198,7 @@ Bunlar `sema/deste.schema.json` ile ifade edilemez ama uygulama ve `bun run dogr
 
 Kodda değişiklik gerekmez.
 
-## 9. Hazır prompt şablonları
+## 10. Hazır prompt şablonları
 
 ### Yeni deste
 
@@ -205,6 +229,23 @@ Kodda değişiklik gerekmez.
 > <notlar>
 > ```
 
+### Bu haftanın soruları (haftalı deste)
+
+> `SORU_FORMATI.md` kurallarına uyarak aşağıdaki notlardan `public/desteler/<dosya>.json` destesine **<N>. hafta** için soru ekle.
+>
+> - Konu: `<haftanın konusu>` — `haftalar` listesine `{ "hafta": <N>, "konu": "…" }` ekle (varsa güncelleme).
+> - **8 çoktan seçmeli**, **6 doğru/yanlış**, **6 boşluk doldurma** soru; her birinde `"hafta": <N>`.
+> - Var olan soruları ve id'lerini **değiştirme**; yeni id'ler en büyük mevcut id'den devam etsin. Önceki haftalarla aynı bilgiyi tekrar soran soru yazma.
+> - Her soruya kısa bir `aciklama` ve 1–2 konu `etiketler`i ekle.
+> - Bitince `bun run dogrula` çalıştır; `0 hata` görmeden bitirme.
+>
+> Notlar:
+> ```
+> <notlar>
+> ```
+
+Deste henüz yoksa önce “Yeni deste” şablonuyla `haftalar` ve `"hafta": 1` içeren bir deste oluşturulur ve `index.json`'a eklenir.
+
 ### Kendi kendini denetleme listesi (üretimden sonra)
 
 - [ ] Çıktı tek bir JSON nesnesi; yorum/kod bloğu yok.
@@ -214,3 +255,4 @@ Kodda değişiklik gerekmez.
 - [ ] Her `bosluk`ta `___` sayısı = `cevaplar` uzunluğu; `cevaplar` dizi dizisi.
 - [ ] Her `dogru_yanlis`te `dogru` tırnaksız `true`/`false`.
 - [ ] Her soruda `aciklama` var.
+- [ ] Haftalı destede her soruda `hafta` var ve her hafta `haftalar` listesinde konusuyla yazılı.

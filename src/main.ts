@@ -1,14 +1,17 @@
-// Başlatma ve hash tabanlı yönlendirme (#/, #/deste/<id>, #/oturum, #/sonuc, #/ayarlar).
+// Başlatma ve hash tabanlı yönlendirme (#/, #/deste/<id>, #/deste/<id>/tumu,
+// #/deste/<id>/hafta/<n|diger>, #/oturum, #/sonuc, #/ayarlar).
 
 import "./stil.css";
 import { ayarlariOku, gorunumUygula } from "./ayarlar";
 import { katalogYukle } from "./desteler";
 import { el } from "./dom";
-import { durum, gezinti } from "./durum";
+import { desteBul, durum, gezinti } from "./durum";
 import { anaSayfaEkrani } from "./ekranlar/ana-sayfa";
 import { ayarlarEkrani } from "./ekranlar/ayarlar";
 import { ekran, ustBar } from "./ekranlar/ortak";
-import { oturumAyariEkrani } from "./ekranlar/oturum-ayari";
+import { haftaListesiEkrani } from "./ekranlar/haftalar";
+import { oturumAyariEkrani, type Kapsam } from "./ekranlar/oturum-ayari";
+import { haftaParcasiCoz, haftalaraAyir, haftaliMi } from "./haftalar";
 import { oturumdanCikisOnayi, soruEkrani } from "./ekranlar/soru";
 import { sonucEkrani } from "./ekranlar/sonuc";
 import { ilerlemeYukle } from "./ilerleme";
@@ -19,7 +22,7 @@ import { pwaBaslat } from "./pwa";
 
 type Rota =
   | { ad: "ana" }
-  | { ad: "deste"; id: string }
+  | { ad: "deste"; id: string; kapsam: Kapsam }
   | { ad: "oturum" }
   | { ad: "sonuc" }
   | { ad: "ayarlar" }
@@ -28,9 +31,17 @@ type Rota =
 function rotaCoz(hash: string): Rota {
   const yol = hash.replace(/^#/, "") || "/";
   const parcalar = yol.split("/").filter(Boolean);
-  const [ilk, ikinci] = parcalar;
+  const [ilk, ikinci, ucuncu, dorduncu] = parcalar;
   if (ilk === undefined) return { ad: "ana" };
-  if (ilk === "deste" && ikinci !== undefined && parcalar.length === 2) return { ad: "deste", id: decodeURIComponent(ikinci) };
+  if (ilk === "deste" && ikinci !== undefined) {
+    const id = decodeURIComponent(ikinci);
+    if (parcalar.length === 2) return { ad: "deste", id, kapsam: { tur: "deste" } };
+    if (parcalar.length === 3 && ucuncu === "tumu") return { ad: "deste", id, kapsam: { tur: "tumu" } };
+    if (parcalar.length === 4 && ucuncu === "hafta" && dorduncu !== undefined) {
+      const hafta = haftaParcasiCoz(dorduncu);
+      if (hafta !== undefined) return { ad: "deste", id, kapsam: { tur: "hafta", hafta } };
+    }
+  }
   if (ilk === "oturum" && parcalar.length === 1) return { ad: "oturum" };
   if (ilk === "sonuc" && parcalar.length === 1) return { ad: "sonuc" };
   if (ilk === "ayarlar" && parcalar.length === 1) return { ad: "ayarlar" };
@@ -42,7 +53,7 @@ function ekranOlustur(rota: Rota): HTMLElement {
     case "ana":
       return anaSayfaEkrani();
     case "deste":
-      return oturumAyariEkrani(rota.id);
+      return desteEkrani(rota.id, rota.kapsam);
     case "oturum":
       return soruEkrani();
     case "sonuc":
@@ -56,6 +67,13 @@ function ekranOlustur(rota: Rota): HTMLElement {
       return x;
     }
   }
+}
+
+/** Haftalı destenin kendi adresi hafta listesini, diğer adresler oturum ayarını gösterir. */
+function desteEkrani(id: string, kapsam: Kapsam): HTMLElement {
+  const deste = desteBul(id)?.deste;
+  if (deste && kapsam.tur === "deste" && haftaliMi(deste)) return haftaListesiEkrani(deste, haftalaraAyir(deste));
+  return oturumAyariEkrani(id, kapsam);
 }
 
 const kok = document.getElementById("uygulama");
