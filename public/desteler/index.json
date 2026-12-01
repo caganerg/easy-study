@@ -1,3 +1,5 @@
 {
-  "desteler": []
+  "desteler": [
+    { "dosya": "bit-final.json", "baslik": "Bit (Final)", "ders": "Bit" }
+  ]
 }
