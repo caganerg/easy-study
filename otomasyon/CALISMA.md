@@ -94,6 +94,7 @@ Aynı komutla derle: çıktı adı `<Ders> – Hafta NN – <Konu> – Özet.pdf
 - `haftalar` listesine `{ "hafta": N, "konu": "…" }` ekle, artan sırada.
 - Mevcut soru ve id'lere dokunma; id'ler en büyük mevcut numaradan devam eder.
 - Her sorunun cevabını slayt içeriğiyle tek tek doğrula.
+- **Görselli soru** (isteğe bağlı, haftada en fazla 3): bilgi yalnızca bir diyagramda, fotoğrafta ya da şekilde varsa (ör. bir organın yerini, bir hastalık belirtisini tanıma) görselli soru yaz. Görsel, haftalık soru sayısına dahildir. Kurallar [§6.1](#61-soru-görselleri)'de.
 
 Sonra:
 
@@ -104,6 +105,24 @@ bun test
 ```
 
 Biri başarısız olursa düzelt; düzeltemiyorsan soruları commit etme, raporda belirt (PDF'ler yine Drive'a yüklenir).
+
+### 6.1 Soru görselleri
+
+Biçim `SORU_FORMATI.md` → **Görseller** başlığındadır (soruya `gorsel`, şıklara `{ "gorsel": …, "metin"?: … }`). Görseli üretme, çizme ya da internetten alma; yalnızca girdideki görselleri kullan.
+
+1. **Kaynak:** önce `otomasyon/is/<ad>/gorseller/` içindeki orijinal görsel; yoksa slaytın `sayfalar/` görüntüsü ya da (§10) ekran görüntüsünün kendisi.
+2. **Kırp ve kaydet:**
+
+   ```sh
+   python3 otomasyon/kirp.py <kaynak> public/desteler/gorseller/<deste-id>/<ad>.png x0 y0 x1 y1
+   ```
+
+   Koordinatlar kaynağın pikselleridir (PDF kaynakta `--sayfa N`, 150 dpi). Fotoğraf için `.jpg`, çizim ve ekran görüntüsü için `.png`. Çıktıyı Read ile aç ve gözle kontrol et; gerekirse koordinatları düzeltip yeniden kırp.
+3. **Dosya adı:** küçük harf, rakam, tire; Türkçe karakter ve boşluk yok. Slayt sorularında `h<NN>-<kısa-ad>` (ör. `h03-basak-yapisi.png`), §10'da `<id>-soru.png`, `<id>-a.png`, `<id>-b.png` … (`<id>` soru id'si). Var olan bir görselin üzerine yazma; aynı ad varsa sonuna `-2` ekle.
+4. **Cevabı ele verme:** kırpılan bölgede doğru cevabı gösteren etiket, ok, başlık, açıklama yazısı ya da **seçili işaret** (§10 ekran görüntülerindeki dolu yuvarlak/kutu, renkli vurgu) kalmamalı. Şık görsellerinde şık harfini (a., b., …) de dışarıda bırak. Dışarıda bırakılamıyorsa o soruyu görselli yazma.
+5. **`alt`:** kısa ve tarafsız. Soru görselinde neyin göründüğünü cevabı söylemeden betimle; şık görsellerinde "Şekil A", "Şekil B" … yaz.
+6. Soru metni görsele atıf yapabilir ("Görseldeki …"); ama görsel yüklenemezse `alt` gösterileceği için soru yine de anlamsız olmamalı.
+7. `bun run dogrula` her görselin var olduğunu denetler; kullanılmayan görsel için uyarı verir, o dosyayı sil.
 
 ## 7. Drive'a yükle, orijinali Orijinaller klasörüne taşı
 
@@ -123,7 +142,7 @@ git push origin main
 
 ## 9. Rapor
 
-Kısa Türkçe rapor: işlenen dosyalar, oluşturulan PDF adları (Drive bağlantılarıyla), eklenen soru sayıları, düzeltilen yazım hataları (birkaç örnek), atlananlar ve nedenleri, taşınamayan dosyalar.
+Kısa Türkçe rapor: işlenen dosyalar, oluşturulan PDF adları (Drive bağlantılarıyla), eklenen soru sayıları (kaçı görselli), düzeltilen yazım hataları (birkaç örnek), atlananlar ve nedenleri, taşınamayan dosyalar.
 
 ## 10. Yalnızca soru klasörleri
 
@@ -131,7 +150,8 @@ Notu "yalnızca soruları geçir" diyen klasörler (ör. `Dersler/Bit (Final)/`)
 
 - **Girdiler:** `.png`, `.jpg`, `.jpeg` (ekran görüntüleri) ve nota göre `.pdf`. Her görseli `download_file_content` ile indirip **gözle oku**. `read_file_content`'in verdiği OCR metni yardımcıdır ama simgeleri, düğme adlarını ve şık harflerini kaçırabilir.
 - **Soruları aynen aktar:** soru kökü ve şıklar görseldeki metinle aynı olmalı; şık sırası korunur. Yalnızca "Lütfen birini seçin:" gibi arayüz yazılarını, şık harflerini (a., b., …) ve OCR artıklarını at. Görseldeki simge metinle anlatılmışsa (ör. "Ekle simgesi") kısa bir sözcükle yaz.
-- **Soru türü:** görseldeki biçime uy. Şıklı soru `coktan_secmeli`, doğru/yanlış soru `dogru_yanlis`, boşluklu soru `bosluk_doldurma`. Yeni soru üretme.
+- **Soru ya da şıklarda resim varsa** (ekran görüntüsü içinde bir tablo/pencere görüntüsü, şekil, şıkların kendisi resim): o bölümü ekran görüntüsünden kırpıp [§6.1](#61-soru-görselleri)'e göre `gorsel` olarak ekle. Soru kökündeki resim → sorunun `gorsel` alanı; resimli şık → `{ "gorsel": … }` şıkkı (şıkta metin de varsa `metin`). Resim yalnızca metinle anlatılabilecek bir simgeyse görsel ekleme, sözcükle yaz. Seçili işaret ya da doğru cevabı belli eden vurgu kırpılan bölgeye girmemeli; girmeden kırpılamıyorsa soruyu ekleme, raporda belirt.
+- **Soru türü:** görseldeki biçime uy. Şıklı soru `coktan_secmeli`, doğru/yanlış soru `dogru_yanlis`, boşluklu soru `bosluk`. Yeni soru üretme.
 - **Doğru cevap:** görsellerde doğru şık **işaretlidir** (seçili yuvarlak/kutu). İşaretli şıkkı doğru cevap olarak al. İşaretli şık sana yanlış görünüyorsa yine onu kullan, ama raporda görselin adıyla belirt. İşaret yoksa ya da okunmuyorsa soruyu ekleme, raporda belirt. Her soruya kısa bir `aciklama` yaz.
 - **Deste:** klasör adı deste adıdır (ör. "Bit (Final)" → `bit-final.json`). Bu desteler **haftasızdır**: `hafta` alanı ve `haftalar` listesi yazılmaz. Deste yoksa oluştur ve `index.json`'a ekle. Aynı soru zaten destede varsa tekrar ekleme.
 - **Etiket:** her soruya 1–2 `etiketler` (ör. "excel", "word").
