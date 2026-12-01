@@ -86,10 +86,10 @@ describe("diğer tipler", () => {
     expect(dogruCevapGorseli(s)).toBeUndefined();
   });
 
-  test("görselli doğru şık: metni yoksa alternatif metin, görseli ayrıca döner", () => {
+  test("görselli doğru şık: metni yoksa yalnızca görsel döner", () => {
     const g = { dosya: "a.png", alt: "Buğday başağı" };
     const s: Soru = { id: "q", tip: "coktan_secmeli", soru: "?", secenekler: ["x", { gorsel: g }, { metin: "Arpa", gorsel: g }], dogru: 1 };
-    expect(dogruCevapMetni(s)).toBe("Buğday başağı");
+    expect(dogruCevapMetni(s)).toBe("");
     expect(dogruCevapGorseli(s)).toEqual(g);
     expect(dogruCevapMetni({ ...s, dogru: 2 })).toBe("Arpa");
   });

@@ -78,10 +78,11 @@ export const coktanSecmeli: SoruTipiTanim<"coktan_secmeli"> = {
     return { dogru: cevap.secilen === soru.dogru };
   },
 
+  // Yalnızca görselli şıkta metin boştur: görsel ayrıca çizilir (dogruCevapGorseli),
+  // alternatif metni de ekran okuyucuya <img alt> üzerinden ulaşır.
   dogruCevapMetni(soru) {
     const s = soru.secenekler[soru.dogru];
-    if (s === undefined) return "";
-    return secenekMetni(s) ?? secenekGorseli(s)?.alt ?? "";
+    return s === undefined ? "" : (secenekMetni(s) ?? "");
   },
 
   ciz(soru, baglam) {
