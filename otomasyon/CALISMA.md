@@ -15,7 +15,8 @@ bun install --frozen-lockfile
 ## 1. Yeni dosyaları bul
 
 - Drive klasörü: **Dersler** (id `1j3rWXh8HDccmqwcIzy7nVYKUrTyMVluw`). Girdiler bu klasörde ya da bir alt klasöründe (`Dersler/<Ders adı>/`) durur.
-- `'1j3rWXh8HDccmqwcIzy7nVYKUrTyMVluw' in ancestors` ile ara; yalnızca `.pptx`, `.ppt`, `.odp`, `.pdf`.
+- `'1j3rWXh8HDccmqwcIzy7nVYKUrTyMVluw' in ancestors` ile ara; normalde yalnızca `.pptx`, `.ppt`, `.odp`, `.pdf`.
+- **Klasör notları:** bir alt klasörde `CLAUDE.md` (ya da başka bir `.md`) notu varsa, o klasördeki dosyaları işlemeden **önce** notu oku. Not, o klasör için bu belgedeki varsayılanlardan önce gelir (hangi dosya türlerinin alınacağı, hangi çıktıların üretileceği). Notun kendisi girdi değildir: işleme, taşıma, `islenenler.json`'a yazma. Not "yalnızca soru" diyorsa **§10'u** uygula.
 - **İşlenmiş sayılanlar** (atla):
   - id'si `otomasyon/islenenler.json` içinde olanlar,
   - **Orijinaller** klasöründekiler (id `1Ugp0kPLv_7ue8a0vBrAHDGc_yeoMrBte`),
@@ -123,3 +124,17 @@ git push origin main
 ## 9. Rapor
 
 Kısa Türkçe rapor: işlenen dosyalar, oluşturulan PDF adları (Drive bağlantılarıyla), eklenen soru sayıları, düzeltilen yazım hataları (birkaç örnek), atlananlar ve nedenleri, taşınamayan dosyalar.
+
+## 10. Yalnızca soru klasörleri
+
+Notu "yalnızca soruları geçir" diyen klasörler (ör. `Dersler/Bit (Final)/`) için §3–§5 ve §7'deki PDF üretimi **yapılmaz**.
+
+- **Girdiler:** `.png`, `.jpg`, `.jpeg` (ekran görüntüleri) ve nota göre `.pdf`. Her görseli `download_file_content` ile indirip **gözle oku**. `read_file_content`'in verdiği OCR metni yardımcıdır ama simgeleri, düğme adlarını ve şık harflerini kaçırabilir.
+- **Soruları aynen aktar:** soru kökü ve şıklar görseldeki metinle aynı olmalı; şık sırası korunur. Yalnızca "Lütfen birini seçin:" gibi arayüz yazılarını, şık harflerini (a., b., …) ve OCR artıklarını at. Görseldeki simge metinle anlatılmışsa (ör. "Ekle simgesi") kısa bir sözcükle yaz.
+- **Soru türü:** görseldeki biçime uy. Şıklı soru `coktan_secmeli`, doğru/yanlış soru `dogru_yanlis`, boşluklu soru `bosluk_doldurma`. Yeni soru üretme.
+- **Doğru cevap:** görselde işaretli bir cevap varsa onu kullan. Yoksa soruyu kendin çöz. Emin değilsen soruyu **ekleme**, raporda görselin adıyla belirt. Her soruya kısa bir `aciklama` yaz.
+- **Deste:** klasör adı deste adıdır (ör. "Bit (Final)" → `bit-final.json`). Bu desteler **haftasızdır**: `hafta` alanı ve `haftalar` listesi yazılmaz. Deste yoksa oluştur ve `index.json`'a ekle. Aynı soru zaten destede varsa tekrar ekleme.
+- **Etiket:** her soruya 1–2 `etiketler` (ör. "excel", "word").
+- Sonra §6'daki doğrulamalar (`bun run dogrula`, `check`, `test`), işlenen görsellerin id'lerini `islenenler.json`'a yazma ve §8'deki commit/push aynen uygulanır. Commit mesajı: `<Deste adı>: N soru eklendi`.
+- Görselleri Orijinaller'e taşımayı dene (§7.2); taşınamazsa yerinde kalsın, zaten `islenenler.json` sayesinde tekrar işlenmez.
+
