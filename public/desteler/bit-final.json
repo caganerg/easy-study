@@ -84,7 +84,7 @@
     {
       "id": "q005",
       "tip": "coktan_secmeli",
-      "soru": "I. Ctrl+O: Dosya Aç; II. Ctrl+N: Yeni Çalışma Kitabı; III. Ctrl+S: Farklı Kaydet; IV. Ctrl+P: Baskı Önizle ve Yazdır. Microsoft Excel programında yukarıdaki tuş bileşimi ve işlevi eşleştirmelerinden hangileri doğrudur?",
+      "soru": "I. Ctrl+O: Dosya Aç\nII. Ctrl+N: Yeni Çalışma Kitabı\nIII. Ctrl+S: Farklı Kaydet\nIV. Ctrl+P: Baskı Önizle ve Yazdır\n\nMicrosoft Excel programında yukarıdaki tuş bileşimi ve işlevi eşleştirmelerinden hangileri doğrudur?",
       "secenekler": [
         "I ve II",
         "I ve III",
@@ -102,7 +102,7 @@
     {
       "id": "q006",
       "tip": "coktan_secmeli",
-      "soru": "I. Çalışma sayfasının ismi üzerine çift tıklanır. Yeni bir isim verilir. Klavyeden \"Enter\" tuşuna basılır. II. \"Giriş\" sekmesine tıklanır. Görseldeki düğmeye tıklanır. \"Sayfayı Yeniden Adlandır\" seçilir. Yeni bir isim verilir. Klavyeden \"Enter\" tuşuna basılır. III. Çalışma sayfasının ismi üzerine tıklanır. F2 fonksiyon tuşuna basılır. Yeni isim verilir. Klavyeden \"Enter\" tuşuna basılır. Microsoft Excel programında yukarıdakilerden hangisi ya da hangileri ile çalışma sayfasının ismi değiştirilebilir?",
+      "soru": "I. Çalışma sayfasının ismi üzerine çift tıklanır. Yeni bir isim verilir. Klavyeden \"Enter\" tuşuna basılır.\nII. \"Giriş\" sekmesine tıklanır. Görseldeki düğmeye tıklanır. \"Sayfayı Yeniden Adlandır\" seçilir. Yeni bir isim verilir. Klavyeden \"Enter\" tuşuna basılır.\nIII. Çalışma sayfasının ismi üzerine tıklanır. F2 fonksiyon tuşuna basılır. Yeni isim verilir. Klavyeden \"Enter\" tuşuna basılır.\n\nMicrosoft Excel programında yukarıdakilerden hangisi ya da hangileri ile çalışma sayfasının ismi değiştirilebilir?",
       "gorsel": {
         "dosya": "bit-final/q006-soru.png",
         "alt": "Biçim düğmesi simgesi"
@@ -154,7 +154,7 @@
     {
       "id": "q008",
       "tip": "coktan_secmeli",
-      "soru": "I. Satır eklenebilir; II. Sütun eklenebilir; III. Hücrelere isim verilebilir; IV. Çalışma sayfası eklenebilir. Microsoft Excel programında görseldeki simge ile yukarıdakilerden hangileri yapılabilir?",
+      "soru": "I. Satır eklenebilir\nII. Sütun eklenebilir\nIII. Hücrelere isim verilebilir\nIV. Çalışma sayfası eklenebilir\n\nMicrosoft Excel programında görseldeki simge ile yukarıdakilerden hangileri yapılabilir?",
       "gorsel": {
         "dosya": "bit-final/q008-soru.png",
         "alt": "Ekle simgesi"

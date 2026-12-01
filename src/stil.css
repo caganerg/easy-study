@@ -375,6 +375,9 @@ a { color: var(--vurgu); }
 .secenek.yanlis .secenek-isaret { color: var(--yanlis); }
 .secenek:disabled:not(.dogru):not(.yanlis) { opacity: 0.6; }
 
+/* Deste metinlerindeki \n satır sonu olarak gösterilir (öncüllü sorular için). */
+.soru-metni, .secenek-metin, .soru-aciklama, .dogru-cevap, .yanlis-listesi p { white-space: pre-line; }
+
 /* ---- Görseller ---- */
 
 .gorsel { display: block; }

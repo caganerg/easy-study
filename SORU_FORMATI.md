@@ -58,7 +58,26 @@ Metinlerde (`soru`, `secenekler`, `aciklama`) yalnızca şu biçimlendirme deste
 - `**kalın**`
 - `*italik*` — bilimsel adlar için kullanın: `*Triticum aestivum*`
 
-HTML etiketi, markdown başlığı, liste, bağlantı **kullanılmaz** (düz metin olarak görünür). Görsel metnin içine yazılmaz (`![](…)` ya da `<img>` çalışmaz); [`gorsel` alanı](#görseller) kullanılır.
+HTML etiketi, markdown başlığı, markdown listesi (`- `, `* `), bağlantı **kullanılmaz** (düz metin olarak görünür). Görsel metnin içine yazılmaz (`![](…)` ya da `<img>` çalışmaz); [`gorsel` alanı](#görseller) kullanılır.
+
+### Satır sonu ve öncüllü sorular
+
+Metinlerde `\n` satır sonu olarak gösterilir; `\n\n` bir boş satır bırakır. Başka yerde satır sonu kullanmayın: düz bir soru tek satırda yazılır.
+
+Maddeli öncüllü sorularda (I, II, III …) **her öncül ayrı satırda** olmalı; öncülleri `;` ya da `.` ile tek satıra dizmeyin. Öncüllerden sonra boş satır bırakıp soru kökünü yazın:
+
+```json
+{
+  "id": "q012",
+  "tip": "coktan_secmeli",
+  "soru": "I. Ctrl+O: Dosya Aç\nII. Ctrl+N: Yeni Çalışma Kitabı\nIII. Ctrl+S: Farklı Kaydet\n\nYukarıdaki eşleştirmelerden hangileri doğrudur?",
+  "secenekler": ["Yalnız I", "I ve II", "I ve III", "I, II ve III"],
+  "dogru": 1,
+  "aciklama": "Ctrl+S “Kaydet” işlevini görür; Farklı Kaydet F12'dir."
+}
+```
+
+JSON'da satır sonu iki karakterlik `\n` kaçış dizisiyle yazılır; metnin içine gerçek satır sonu konmaz (geçersiz JSON olur).
 
 ### Görseller
 
@@ -313,5 +332,6 @@ Deste henüz yoksa önce “Yeni deste” şablonuyla `haftalar` ve `"hafta": 1`
 - [ ] Her `bosluk`ta `___` sayısı = `cevaplar` uzunluğu; `cevaplar` dizi dizisi.
 - [ ] Her `dogru_yanlis`te `dogru` tırnaksız `true`/`false`.
 - [ ] Her soruda `aciklama` var.
+- [ ] Öncüllü sorularda her öncül ayrı satırda (`\n`), öncüllerden sonra boş satır (`\n\n`).
 - [ ] Görsel varsa: `dosya` verilen dosya adlarından biri, `alt` dolu ve cevabı ele vermiyor.
 - [ ] Haftalı destede her soruda `hafta` var ve her hafta `haftalar` listesinde konusuyla yazılı.
