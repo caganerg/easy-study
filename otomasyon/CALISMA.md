@@ -104,14 +104,11 @@ bun test
 
 Biri başarısız olursa düzelt; düzeltemiyorsan soruları commit etme, raporda belirt (PDF'ler yine Drive'a yüklenir).
 
-## 7. Drive'a yükle, orijinali çöpe at
+## 7. Drive'a yükle, orijinali Orijinaller klasörüne taşı
 
 1. İki PDF'i, orijinalin bulunduğu klasöre yükle (`create_file`, `contentMimeType: application/pdf`, `disableConversionToGoogleType: true`). İçeriği base64 olarak yazma; **dosya referansı** kullan: `base64Content: "sha256:<sha256sum>:<mutlak yol>"`. Referans yalnızca oturumun çalışma klasörü altındaki dosyalarda çalışır (`/tmp` altında çalışmaz), bu yüzden PDF'leri önce çalışma klasörüne kopyala.
-2. Yükleme başarılıysa orijinali kaldır, bu sırayla:
-   1. `canTrash` true ise çöp kutusuna gönder (`trash_file`).
-   2. Değilse ya da Drive reddederse **Orijinaller** klasörüne taşı (`update_file`, `parentId: 1Ugp0kPLv_7ue8a0vBrAHDGc_yeoMrBte`). Önce `canMoveItemWithinDrive` değerine bak.
-   3. İkisi de olmazsa orijinali bırak ve raporda bağlantısıyla belirt.
-3. Orijinalin Drive id'sini, adını, ders, hafta ve çıktı adlarını `otomasyon/islenenler.json` dizisine ekle (çöpe atılamasa bile — böylece tekrar işlenmez).
+2. Yükleme başarılıysa orijinali **çöpe atmayı denemeden** doğrudan **Orijinaller** klasörüne taşı (`update_file`, `parentId: 1Ugp0kPLv_7ue8a0vBrAHDGc_yeoMrBte`). Önce `canMoveItemWithinDrive` değerine bak; `false` ise ya da Drive reddederse orijinali yerinde bırak ve raporda bağlantısıyla belirt. `trash_file` kullanma.
+3. Orijinalin Drive id'sini, adını, ders, hafta ve çıktı adlarını `otomasyon/islenenler.json` dizisine ekle (taşınamasa bile — böylece tekrar işlenmez).
 
 ## 8. Commit ve push
 
@@ -125,4 +122,4 @@ git push origin main
 
 ## 9. Rapor
 
-Kısa Türkçe rapor: işlenen dosyalar, oluşturulan PDF adları (Drive bağlantılarıyla), eklenen soru sayıları, düzeltilen yazım hataları (birkaç örnek), atlananlar ve nedenleri, çöpe atılamayan dosyalar.
+Kısa Türkçe rapor: işlenen dosyalar, oluşturulan PDF adları (Drive bağlantılarıyla), eklenen soru sayıları, düzeltilen yazım hataları (birkaç örnek), atlananlar ve nedenleri, taşınamayan dosyalar.
