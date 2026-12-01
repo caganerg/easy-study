@@ -3,6 +3,13 @@ name: Yayınla
 on:
   push:
     branches: [main]
+    # Siteyi etkilemeyen dosyalar tek başına değiştiyse yayın başlatılmaz.
+    # Push'ta bunların dışında bir dosya da varsa yayın yine çalışır.
+    paths-ignore:
+      - "otomasyon/**"
+      - "**.md"
+      - "LICENSE"
+      - ".gitignore"
   workflow_dispatch:
 
 permissions:
