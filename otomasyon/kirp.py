@@ -41,7 +41,12 @@ def ana() -> int:
         ap.error(f"sayfa 1–{belge.page_count} arasında olmalı")
     sayfa = belge[a.sayfa - 1]
     # Görsel dosyalarda sayfa birimi pikseldir; PDF'te 150 dpi'lık piksele çevrilir.
-    olcek = PDF_DPI / 72 if belge.is_pdf else 1.0
+    # PyMuPDF görselin sayfa boyutunu görselin dpi değerine göre (çoğunlukla 96)
+    # nokta cinsinden verir; bu yüzden ölçek gerçek piksel genişliğinden bulunur.
+    if belge.is_pdf:
+        olcek = PDF_DPI / 72
+    else:
+        olcek = pymupdf.Pixmap(str(a.girdi)).width / sayfa.rect.width
     if a.bolge:
         x0, y0, x1, y1 = (v / olcek for v in a.bolge)
         alan = pymupdf.Rect(x0, y0, x1, y1) & sayfa.rect

@@ -9,19 +9,41 @@
       "id": "q001",
       "tip": "coktan_secmeli",
       "soru": "Aşağıdakilerden hangisi Microsoft Excel'de oluşturulan bir dosyanın uzantısıdır?",
-      "secenekler": [".docx", ".pptx", ".xlsx", ".ods", ".mdb"],
+      "secenekler": [
+        ".docx",
+        ".pptx",
+        ".xlsx",
+        ".ods",
+        ".mdb"
+      ],
       "dogru": 2,
       "aciklama": "Excel çalışma kitapları .xlsx uzantısıyla kaydedilir; .docx Word, .pptx PowerPoint, .mdb Access dosyasıdır.",
-      "etiketler": ["excel", "dosya-uzantilari"]
+      "etiketler": [
+        "excel",
+        "dosya-uzantilari"
+      ]
     },
     {
       "id": "q002",
       "tip": "coktan_secmeli",
-      "soru": "Microsoft Excel programında açık olan çalışma kitaplarının gösterilmesini sağlayan \"Tümünü Yerleştir\" simgesine hangi sekmeden ulaşılmaktadır?",
-      "secenekler": ["Giriş", "Ekle", "Sayfa Düzeni", "Görünüm", "Gözden Geçir"],
+      "soru": "Microsoft Excel programında açık olan çalışma kitaplarının gösterilmesini sağlayan görseldeki \"Tümünü Yerleştir\" simgesine hangi sekmeden ulaşılmaktadır?",
+      "gorsel": {
+        "dosya": "bit-final/q002-soru.png",
+        "alt": "Tümünü Yerleştir simgesi"
+      },
+      "secenekler": [
+        "Giriş",
+        "Ekle",
+        "Sayfa Düzeni",
+        "Görünüm",
+        "Gözden Geçir"
+      ],
       "dogru": 3,
       "aciklama": "\"Tümünü Yerleştir\" pencere işlemleriyle ilgilidir ve Görünüm sekmesinin Pencere grubunda yer alır.",
-      "etiketler": ["excel", "sekmeler"]
+      "etiketler": [
+        "excel",
+        "sekmeler"
+      ]
     },
     {
       "id": "q003",
@@ -36,7 +58,10 @@
       ],
       "dogru": 0,
       "aciklama": "Dolgu rengi Giriş sekmesindedir; grafik ve resim Ekle, kâğıt boyutu Sayfa Düzeni, önizleme görünümü Görünüm sekmesindendir.",
-      "etiketler": ["excel", "giris-sekmesi"]
+      "etiketler": [
+        "excel",
+        "giris-sekmesi"
+      ]
     },
     {
       "id": "q004",
@@ -51,25 +76,50 @@
       ],
       "dogru": 3,
       "aciklama": "Çalışma kitabı görünümleri Görünüm sekmesinden değiştirilir; diğerleri Giriş sekmesindeki işlemlerdir.",
-      "etiketler": ["excel", "giris-sekmesi"]
+      "etiketler": [
+        "excel",
+        "giris-sekmesi"
+      ]
     },
     {
       "id": "q005",
       "tip": "coktan_secmeli",
       "soru": "I. Ctrl+O: Dosya Aç; II. Ctrl+N: Yeni Çalışma Kitabı; III. Ctrl+S: Farklı Kaydet; IV. Ctrl+P: Baskı Önizle ve Yazdır. Microsoft Excel programında yukarıdaki tuş bileşimi ve işlevi eşleştirmelerinden hangileri doğrudur?",
-      "secenekler": ["I ve II", "I ve III", "I, II ve III", "I, II ve IV", "I, II, III ve IV"],
+      "secenekler": [
+        "I ve II",
+        "I ve III",
+        "I, II ve III",
+        "I, II ve IV",
+        "I, II, III ve IV"
+      ],
       "dogru": 3,
       "aciklama": "Ctrl+S \"Farklı Kaydet\" değil \"Kaydet\" işlevini görür (Farklı Kaydet F12'dir); diğer eşleştirmeler doğrudur.",
-      "etiketler": ["excel", "kisayollar"]
+      "etiketler": [
+        "excel",
+        "kisayollar"
+      ]
     },
     {
       "id": "q006",
       "tip": "coktan_secmeli",
-      "soru": "I. Çalışma sayfasının ismi üzerine çift tıklanır. Yeni bir isim verilir. Klavyeden \"Enter\" tuşuna basılır. II. \"Giriş\" sekmesine tıklanır. \"Biçim\" düğmesine tıklanır. \"Sayfayı Yeniden Adlandır\" seçilir. Yeni bir isim verilir. Klavyeden \"Enter\" tuşuna basılır. III. Çalışma sayfasının ismi üzerine tıklanır. F2 fonksiyon tuşuna basılır. Yeni isim verilir. Klavyeden \"Enter\" tuşuna basılır. Microsoft Excel programında yukarıdakilerden hangisi ya da hangileri ile çalışma sayfasının ismi değiştirilebilir?",
-      "secenekler": ["Yalnız I", "Yalnız II", "I ve II", "I ve III", "I, II ve III"],
+      "soru": "I. Çalışma sayfasının ismi üzerine çift tıklanır. Yeni bir isim verilir. Klavyeden \"Enter\" tuşuna basılır. II. \"Giriş\" sekmesine tıklanır. Görseldeki düğmeye tıklanır. \"Sayfayı Yeniden Adlandır\" seçilir. Yeni bir isim verilir. Klavyeden \"Enter\" tuşuna basılır. III. Çalışma sayfasının ismi üzerine tıklanır. F2 fonksiyon tuşuna basılır. Yeni isim verilir. Klavyeden \"Enter\" tuşuna basılır. Microsoft Excel programında yukarıdakilerden hangisi ya da hangileri ile çalışma sayfasının ismi değiştirilebilir?",
+      "gorsel": {
+        "dosya": "bit-final/q006-soru.png",
+        "alt": "Biçim düğmesi simgesi"
+      },
+      "secenekler": [
+        "Yalnız I",
+        "Yalnız II",
+        "I ve II",
+        "I ve III",
+        "I, II ve III"
+      ],
       "dogru": 2,
       "aciklama": "Sayfa sekmesine çift tıklamak ve Giriş > Biçim > Sayfayı Yeniden Adlandır yolu sayfa adını değiştirir; F2 ise etkin hücreyi düzenleme moduna alır.",
-      "etiketler": ["excel", "calisma-sayfasi"]
+      "etiketler": [
+        "excel",
+        "calisma-sayfasi"
+      ]
     },
     {
       "id": "q007",
@@ -77,28 +127,60 @@
       "soru": "Microsoft Excel programında aşağıdakilerden hangisiyle bir çalışma kitabına yeni bir çalışma sayfası eklenebilir?",
       "secenekler": [
         "\"Ekle\" sekmesinden \"Yeni Çalışma Sayfası\" seçeneğine tıklanır",
-        "\"Giriş\" sekmesinden \"Ekle\" simgesi ve \"Sayfa Ekle\" seçeneği seçilir",
+        {
+          "gorsel": {
+            "dosya": "bit-final/q007-b.png",
+            "alt": "Şekil A"
+          },
+          "metin": "\"Giriş\" sekmesinden görseldeki simge ve \"Sayfa Ekle\" seçeneği seçilir"
+        },
         "\"Dosya\" sekmesinden \"Yeni\" seçeneği ve \"Boş Çalışma Kitabı\" düğmesine tıklanır",
-        "\"Gözden Geçir\" sekmesinden \"Ekle\" simgesi ve \"Sayfa Ekle\" seçeneği seçilir",
+        {
+          "gorsel": {
+            "dosya": "bit-final/q007-d.png",
+            "alt": "Şekil B"
+          },
+          "metin": "\"Gözden Geçir\" sekmesinden görseldeki simge ve \"Sayfa Ekle\" seçeneği seçilir"
+        },
         "\"Dosya\" sekmesinden \"Yeni\" seçeneği ve \"Boş Çalışma Sayfası\" düğmesine tıklanır"
       ],
       "dogru": 1,
       "aciklama": "Yeni çalışma sayfası Giriş sekmesinin Hücreler grubundaki Ekle > Sayfa Ekle ile eklenir; Dosya > Yeni ise yeni çalışma kitabı açar.",
-      "etiketler": ["excel", "calisma-sayfasi"]
+      "etiketler": [
+        "excel",
+        "calisma-sayfasi"
+      ]
     },
     {
       "id": "q008",
       "tip": "coktan_secmeli",
-      "soru": "I. Satır eklenebilir; II. Sütun eklenebilir; III. Hücrelere isim verilebilir; IV. Çalışma sayfası eklenebilir. Microsoft Excel programında \"Ekle\" simgesi ile yukarıdakilerden hangileri yapılabilir?",
-      "secenekler": ["I ve II", "I ve III", "I, II ve III", "I, II ve IV", "I, II, III ve IV"],
+      "soru": "I. Satır eklenebilir; II. Sütun eklenebilir; III. Hücrelere isim verilebilir; IV. Çalışma sayfası eklenebilir. Microsoft Excel programında görseldeki simge ile yukarıdakilerden hangileri yapılabilir?",
+      "gorsel": {
+        "dosya": "bit-final/q008-soru.png",
+        "alt": "Ekle simgesi"
+      },
+      "secenekler": [
+        "I ve II",
+        "I ve III",
+        "I, II ve III",
+        "I, II ve IV",
+        "I, II, III ve IV"
+      ],
       "dogru": 3,
       "aciklama": "Giriş sekmesindeki Ekle simgesiyle hücre, satır, sütun ve sayfa eklenir; hücrelere isim verme bu simgenin işlevi değildir.",
-      "etiketler": ["excel", "giris-sekmesi"]
+      "etiketler": [
+        "excel",
+        "giris-sekmesi"
+      ]
     },
     {
       "id": "q009",
       "tip": "coktan_secmeli",
-      "soru": "Microsoft Excel programında \"Ekle\" simgesi ile aşağıdakilerden hangisi **yapılamaz**?",
+      "soru": "Microsoft Excel programında görseldeki simge ile aşağıdakilerden hangisi **yapılamaz**?",
+      "gorsel": {
+        "dosya": "bit-final/q009-soru.png",
+        "alt": "Ekle simgesi"
+      },
       "secenekler": [
         "Satır eklenebilir",
         "Hücre eklenebilir",
@@ -108,12 +190,19 @@
       ],
       "dogru": 2,
       "aciklama": "Ekle simgesi hücre, satır, sütun ve sayfa ekler; yeni çalışma kitabı Dosya > Yeni ile oluşturulur.",
-      "etiketler": ["excel", "giris-sekmesi"]
+      "etiketler": [
+        "excel",
+        "giris-sekmesi"
+      ]
     },
     {
       "id": "q010",
       "tip": "coktan_secmeli",
-      "soru": "Microsoft Excel programında \"Sil\" simgesi ile aşağıdakilerden hangisi **yapılamaz**?",
+      "soru": "Microsoft Excel programında görseldeki simge ile aşağıdakilerden hangisi **yapılamaz**?",
+      "gorsel": {
+        "dosya": "bit-final/q010-soru.png",
+        "alt": "Sil simgesi"
+      },
       "secenekler": [
         "Hücre silinebilir",
         "Satır silinebilir",
@@ -123,7 +212,10 @@
       ],
       "dogru": 3,
       "aciklama": "Sil simgesi hücre, satır, sütun ve sayfa siler; çalışma kitabı (dosya) Excel içinden bu simgeyle silinemez.",
-      "etiketler": ["excel", "giris-sekmesi"]
+      "etiketler": [
+        "excel",
+        "giris-sekmesi"
+      ]
     }
   ]
 }
