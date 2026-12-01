@@ -1,5 +1,6 @@
 import { bicimliMetin } from "../bicim";
 import { el } from "../dom";
+import { gorselCiz } from "../gorsel";
 import { D, M } from "../metinler";
 import type { SoruTipiTanim } from "./ortak";
 import { secenekIsaretle } from "./secenek";
@@ -53,6 +54,7 @@ export const dogruYanlis: SoruTipiTanim<"dogru_yanlis"> = {
         "div",
         { class: "soru-govde" },
         el("p", { class: "soru-metni", id: "soru-metni" }, bicimliMetin(soru.soru)),
+        soru.gorsel ? gorselCiz(soru.gorsel, "soru-gorseli") : null,
         el("div", { class: "secenekler dy-secenekler", attr: { role: "group", "aria-labelledby": "soru-metni" } }, ...dugmeler),
       ),
       odakla: () => dugmeler[0].focus(),

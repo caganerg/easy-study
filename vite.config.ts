@@ -41,7 +41,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // Uygulama kabuğu önbelleğe alınır; desteler alınmaz.
+        // Uygulama kabuğu önbelleğe alınır; desteler ve görselleri alınmaz.
         globPatterns: ["**/*.{js,css,html,svg,png,ico}"],
         globIgnores: ["desteler/**"],
         navigateFallback: "index.html",
@@ -55,6 +55,16 @@ export default defineConfig({
               cacheName: "desteler",
               networkTimeoutSeconds: 5,
               expiration: { maxEntries: 200 },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
+          {
+            // Deste görselleri: önbellekte varsa oradan (dosya adı değişmeden içerik değiştirilmez).
+            urlPattern: /\/desteler\/gorseller\//,
+            handler: "CacheFirst",
+            options: {
+              cacheName: "deste-gorselleri",
+              expiration: { maxEntries: 1000 },
               cacheableResponse: { statuses: [200] },
             },
           },

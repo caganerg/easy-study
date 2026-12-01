@@ -1,9 +1,20 @@
 // Uygulamanın tüm ortak tipleri. Dışarıdan gelen veri bu tiplere ancak
 // doğrulamadan (dogrulama.ts, depo.ts, yedek.ts) geçtikten sonra dönüşür.
 
+/** Destelerin görseli: public/desteler/gorseller/ altındaki göreli yol ve alternatif metin. */
+export interface Gorsel {
+  dosya: string;
+  alt: string;
+}
+
+/** Çoktan seçmeli şık: düz metin ya da görselli şık (metni isteğe bağlı). */
+export type Secenek = string | { metin?: string; gorsel: Gorsel };
+
 export interface SoruTemel {
   id: string;
   soru: string;
+  /** Soru metninin altında gösterilen görsel. */
+  gorsel?: Gorsel;
   aciklama?: string;
   etiketler?: string[];
   /** Sorunun ait olduğu hafta (1, 2, …). Yoksa soru haftasızdır. */
@@ -11,7 +22,7 @@ export interface SoruTemel {
 }
 
 export type Soru =
-  | (SoruTemel & { tip: "coktan_secmeli"; secenekler: string[]; dogru: number })
+  | (SoruTemel & { tip: "coktan_secmeli"; secenekler: Secenek[]; dogru: number })
   | (SoruTemel & { tip: "dogru_yanlis"; dogru: boolean })
   | (SoruTemel & { tip: "bosluk"; cevaplar: string[][] });
 

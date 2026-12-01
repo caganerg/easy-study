@@ -118,6 +118,61 @@ describe("çoktan seçmeli", () => {
   });
 });
 
+describe("görseller", () => {
+  const g = (dosya = "bugday/basak.webp", alt = "Buğday başağı") => ({ dosya, alt });
+
+  test("soru görseli ve görselli şıklar yüklenir", () => {
+    const s = desteDogrula(
+      tekSoruluk(cs({ gorsel: g(), secenekler: [{ gorsel: g("a.png", "A") }, { metin: "B", gorsel: g("b.png", "B") }, "C"], dogru: 0 })),
+    );
+    expect(s.hatalar).toEqual([]);
+    expect(s.uyarilar).toEqual([]);
+    expect(s.deste?.sorular[0]).toMatchObject({
+      gorsel: g(),
+      secenekler: [{ gorsel: g("a.png", "A") }, { metin: "B", gorsel: g("b.png", "B") }, "C"],
+    });
+  });
+
+  test.each([
+    ["metin görsel", { gorsel: "a.png" }],
+    ["alt eksik", { gorsel: { dosya: "a.png" } }],
+    ["boş alt", { gorsel: { dosya: "a.png", alt: " " } }],
+    ["üst dizin", { gorsel: g("../index.json") }],
+    ["mutlak yol", { gorsel: g("/etc/a.png") }],
+    ["adres", { gorsel: g("https://ornek.com/a.png") }],
+    ["izinsiz uzantı", { gorsel: g("a.html") }],
+    ["bilinmeyen görsel alanı", { gorsel: { ...g(), genislik: 100 } }],
+    ["görselsiz şık nesnesi", { secenekler: [{ metin: "A" }, "B"], dogru: 0 }],
+    ["şıkta bilinmeyen alan", { secenekler: [{ gorsel: g(), not: "x" }, "B"], dogru: 0 }],
+    ["şıkta boş metin", { secenekler: [{ gorsel: g(), metin: "" }, "B"], dogru: 0 }],
+    ["tekrarlanan görselli şık", { secenekler: [{ gorsel: g() }, { gorsel: g() }], dogru: 0 }],
+  ])("%s hatalıdır", (_, ek) => {
+    const s = desteDogrula(tekSoruluk(cs(ek)));
+    expect(s.hatalar.length).toBeGreaterThan(0);
+    expect(s.deste?.sorular).toEqual([]);
+  });
+
+  test("aynı görsel farklı metinle ayrı şıktır", () => {
+    const s = desteDogrula(tekSoruluk(cs({ secenekler: [{ gorsel: g(), metin: "A" }, { gorsel: g(), metin: "B" }], dogru: 0 })));
+    expect(s.hatalar).toEqual([]);
+  });
+
+  test("soru görseli her tipte kullanılabilir", () => {
+    const s = desteDogrula({
+      surum: 1,
+      id: "test",
+      baslik: "T",
+      ders: "D",
+      sorular: [
+        { id: "q001", tip: "dogru_yanlis", soru: "S", gorsel: g(), dogru: true },
+        { id: "q002", tip: "bosluk", soru: "S ___", gorsel: g(), cevaplar: [["a"]] },
+      ],
+    });
+    expect(s.hatalar).toEqual([]);
+    expect(s.deste?.sorular.every((q) => q.gorsel?.dosya === "bugday/basak.webp")).toBe(true);
+  });
+});
+
 describe("deste listesi", () => {
   test("geçerli liste", () => {
     const s = listeDogrula({ desteler: [{ dosya: "a.json", baslik: "A", ders: "D" }] });

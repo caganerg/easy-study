@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { bicimAyristir, boslukSayisi } from "../src/bicim";
-import { cevapKontrol, dogruCevapMetni } from "../src/cevap";
+import { cevapKontrol, dogruCevapGorseli, dogruCevapMetni } from "../src/cevap";
 import { normallestir } from "../src/normallestir";
 import { boslukSonuclari } from "../src/soru-tipleri/bosluk";
 import type { Soru } from "../src/tipler";
@@ -83,6 +83,15 @@ describe("diğer tipler", () => {
     expect(cevapKontrol(s, { tip: "coktan_secmeli", secilen: 2 }, acik).dogru).toBe(true);
     expect(cevapKontrol(s, { tip: "coktan_secmeli", secilen: 0 }, acik).dogru).toBe(false);
     expect(dogruCevapMetni(s)).toBe("c");
+    expect(dogruCevapGorseli(s)).toBeUndefined();
+  });
+
+  test("görselli doğru şık: metni yoksa alternatif metin, görseli ayrıca döner", () => {
+    const g = { dosya: "a.png", alt: "Buğday başağı" };
+    const s: Soru = { id: "q", tip: "coktan_secmeli", soru: "?", secenekler: ["x", { gorsel: g }, { metin: "Arpa", gorsel: g }], dogru: 1 };
+    expect(dogruCevapMetni(s)).toBe("Buğday başağı");
+    expect(dogruCevapGorseli(s)).toEqual(g);
+    expect(dogruCevapMetni({ ...s, dogru: 2 })).toBe("Arpa");
   });
 
   test("doğru/yanlış", () => {

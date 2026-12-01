@@ -1,0 +1,1 @@
+{"surum":1,"id":"test","baslik":"Test","ders":"Ders","sorular":[{"id":"q001","tip":"coktan_secmeli","soru":"S","secenekler":[{"gorsel":{"dosya":"a.png","alt":"A"},"dogru":true},"B"],"dogru":0}]}

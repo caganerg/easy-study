@@ -5,6 +5,7 @@
 import { D } from "./metinler";
 import { SORU_TIPLERI, soruTipiMi } from "./soru-tipleri/kayit";
 import {
+  gorselOku,
   istegeBagliMetinOku,
   metinDizisiMi,
   metinOku,
@@ -19,7 +20,7 @@ export const SORU_ID_DESENI = /^[A-Za-z0-9_-]+$/;
 export const DOSYA_DESENI = /^[A-Za-z0-9_.-]+\.json$/;
 
 const DESTE_ALANLARI = ["surum", "id", "baslik", "ders", "aciklama", "haftalar", "sorular"];
-const ORTAK_SORU_ALANLARI = ["id", "tip", "soru", "aciklama", "etiketler", "hafta"];
+const ORTAK_SORU_ALANLARI = ["id", "tip", "soru", "gorsel", "aciklama", "etiketler", "hafta"];
 const HAFTA_ALANLARI = ["hafta", "konu"];
 
 function haftaNoMu(x: unknown): x is number {
@@ -41,6 +42,7 @@ export function soruDogrula(ham: unknown, hatalar: string[], uyarilar: string[])
   const id = metinOku(ham, "id", hatalar);
   if (id !== null && !SORU_ID_DESENI.test(id)) hatalar.push(D.idBicimi("id", SORU_ID_DESENI.source));
   const soru = metinOku(ham, "soru", hatalar);
+  const gorsel = gorselOku(ham, "gorsel", hatalar);
   const aciklama = istegeBagliMetinOku(ham, "aciklama", hatalar);
 
   let etiketler: string[] | undefined;
@@ -72,6 +74,7 @@ export function soruDogrula(ham: unknown, hatalar: string[], uyarilar: string[])
     return null;
   }
   const temel: SoruTemel = { id, soru };
+  if (gorsel !== undefined) temel.gorsel = gorsel;
   if (aciklama !== undefined) temel.aciklama = aciklama;
   if (etiketler !== undefined) temel.etiketler = etiketler;
   if (haftaNoMu(hafta)) temel.hafta = hafta;

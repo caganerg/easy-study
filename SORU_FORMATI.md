@@ -44,6 +44,7 @@ Makine tarafından okunabilir şema: [`sema/deste.schema.json`](sema/deste.schem
 | `id` | evet | metin | Harf, rakam, `_`, `-`: `^[A-Za-z0-9_-]+$`. Bu projede biçim **`q001`, `q002`, …** (üç haneli, sıralı). Deste içinde benzersiz, değişmez. |
 | `tip` | evet | metin | `coktan_secmeli`, `dogru_yanlis` ya da `bosluk`. |
 | `soru` | evet | metin | Boş olmayan soru metni. |
+| `gorsel` | hayır | nesne | Soru metninin altında gösterilen görsel. Bkz. [Görseller](#görseller). |
 | `aciklama` | hayır* | metin | Cevaptan sonra gösterilen kısa açıklama. *Bu projede **her soruya yazılmalıdır.* |
 | `etiketler` | hayır | metin dizisi | Konu etiketleri (ör. `["sitogenetik"]`). Oturumda etikete göre filtreleme yapılır. Küçük harf ve tutarlı yazım kullanın. |
 | `hafta` | hayır | tam sayı | Sorunun ait olduğu ders haftası: `1`, `2`, … (tırnaksız). Bkz. [Haftalık desteler](#5-haftalık-desteler). |
@@ -57,7 +58,62 @@ Metinlerde (`soru`, `secenekler`, `aciklama`) yalnızca şu biçimlendirme deste
 - `**kalın**`
 - `*italik*` — bilimsel adlar için kullanın: `*Triticum aestivum*`
 
-HTML etiketi, markdown başlığı, liste, bağlantı, görsel **kullanılmaz** (düz metin olarak görünür).
+HTML etiketi, markdown başlığı, liste, bağlantı **kullanılmaz** (düz metin olarak görünür). Görsel metnin içine yazılmaz (`![](…)` ya da `<img>` çalışmaz); [`gorsel` alanı](#görseller) kullanılır.
+
+### Görseller
+
+Soruya (her tipte) ve çoktan seçmeli şıklara görsel eklenebilir. Görsel nesnesi:
+
+```json
+{ "dosya": "bugday-temel/basak.webp", "alt": "Kılçıklı buğday başağı" }
+```
+
+| Alan | Zorunlu | Kural |
+|---|---|---|
+| `dosya` | evet | `public/desteler/gorseller/` klasörüne **göreli** yol. Klasör ayırıcısı `/`; her parça yalnızca harf, rakam, `_`, `-`; uzantı `png`, `jpg`, `jpeg`, `webp`, `gif` ya da `svg`. Desen: `^[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*\.(?:png\|jpe?g\|webp\|gif\|svg)$`. `..`, `/` ile başlayan yol ve internet adresi (`https://…`) **kullanılamaz**. |
+| `alt` | evet | Görselin kısa betimlemesi. Ekran okuyucu, görsel yüklenemediğinde ve doğru cevap gösterilirken kullanılır. **Cevabı ele vermemeli** (❌ `"Buğday başağı"` ama soru “Görseldeki başak hangi bitkiye aittir?” ise → ✅ `"Kılçıklı bir tahıl başağı"`). |
+
+Başka alan yazılmaz (hata sayılır).
+
+**Soru görseli** — ortak `gorsel` alanı:
+
+```json
+{
+  "id": "q010",
+  "tip": "coktan_secmeli",
+  "soru": "Görseldeki başak hangi bitkiye aittir?",
+  "gorsel": { "dosya": "tahillar/basak-1.webp", "alt": "Kılçıklı, sık daneli bir tahıl başağı" },
+  "secenekler": ["Buğday", "Arpa", "Çavdar", "Yulaf"],
+  "dogru": 0,
+  "aciklama": "…"
+}
+```
+
+**Görselli şık** — `secenekler` içinde metin yerine `{ "gorsel": …, "metin": … }` nesnesi. `gorsel` zorunlu, `metin` isteğe bağlıdır (görselin altında gösterilir). Aynı soruda düz metin şıklarla karışık kullanılabilir:
+
+```json
+{
+  "id": "q011",
+  "tip": "coktan_secmeli",
+  "soru": "Hangisi buğday başağıdır?",
+  "secenekler": [
+    { "gorsel": { "dosya": "tahillar/basak-1.webp", "alt": "Başak A" } },
+    { "gorsel": { "dosya": "tahillar/basak-2.webp", "alt": "Başak B" } },
+    { "gorsel": { "dosya": "tahillar/basak-3.webp", "alt": "Başak C" } },
+    { "gorsel": { "dosya": "tahillar/basak-4.webp", "alt": "Başak D" } }
+  ],
+  "dogru": 0,
+  "aciklama": "…"
+}
+```
+
+Kurallar:
+
+- Görsel dosyası **gerçekten var olmalı**; yapay zeka görsel üretmez, yalnızca kullanıcının verdiği dosya adlarını kullanır. Dosya adı bilinmiyorsa görselli soru yazılmaz.
+- Görselli şıklarda `alt` metinleri “Başak A”, “Başak B” gibi **tarafsız** olmalı; görseli betimleyen alt metin doğru şıkkı ele verebilir.
+- Görselleri deste id'siyle aynı adlı bir alt klasörde toplayın (`gorseller/<deste-id>/…`).
+- Dosyalar küçük tutulmalı: genişlik en fazla ~1200 px, tercihen `webp`, 500 KB'tan küçük (büyükse `bun run dogrula` uyarı verir).
+- Uygulama görselleri önbelleğe alır. Bir görseli değiştirirken **dosya adını da değiştirin** (ör. `basak-1-v2.webp`); aynı adla yüklenen yeni içerik, daha önce görmüş cihazlarda eski haliyle görünmeye devam eder.
 
 ## 4. Soru tipleri
 
@@ -75,7 +131,7 @@ HTML etiketi, markdown başlığı, liste, bağlantı, görsel **kullanılmaz** 
 }
 ```
 
-- `secenekler`: 2–6 adet, boş olmayan, **birbirinden farklı** metin. Tercihen 4 şık.
+- `secenekler`: 2–6 adet, boş olmayan, **birbirinden farklı** metin ya da [görselli şık](#görseller). Tercihen 4 şık.
 - `dogru`: doğru şıkkın **sıfırdan başlayan** indeksi (yukarıda `2` → `"2n=42"`).
 - Uygulama şıkları ekranda karıştırır; `dogru` her zaman dosyadaki sıraya göredir.
 
@@ -157,6 +213,7 @@ Bunlar `sema/deste.schema.json` ile ifade edilemez ama uygulama ve `bun run dogr
 5. **Şıklar baştaki/sondaki boşluk farkıyla bile tekrarlanmamalı** (`"A"` ile `"A "` aynı sayılır).
 6. **Metinler yalnızca boşluktan oluşamaz.**
 7. **`haftalar` listesinde bir hafta numarası yalnızca bir kez geçer.**
+8. **Görsel dosyaları `public/desteler/gorseller/` altında var olmalı** (yalnızca `bun run dogrula` denetler; uygulamada eksik görselin yerine `alt` metni görünür).
 
 ## 7. İçerik kuralları
 
@@ -188,6 +245,7 @@ Bunlar `sema/deste.schema.json` ile ifade edilemez ama uygulama ve `bun run dogr
    ```
 
    `baslik` ve `ders`, deste dosyasındakilerle aynı olmalı.
+   Görsel kullanıyorsanız dosyaları `public/desteler/gorseller/<deste-id>/` altına koyun.
 3. Push etmeden önce doğrulayın:
 
    ```sh
@@ -255,4 +313,5 @@ Deste henüz yoksa önce “Yeni deste” şablonuyla `haftalar` ve `"hafta": 1`
 - [ ] Her `bosluk`ta `___` sayısı = `cevaplar` uzunluğu; `cevaplar` dizi dizisi.
 - [ ] Her `dogru_yanlis`te `dogru` tırnaksız `true`/`false`.
 - [ ] Her soruda `aciklama` var.
+- [ ] Görsel varsa: `dosya` verilen dosya adlarından biri, `alt` dolu ve cevabı ele vermiyor.
 - [ ] Haftalı destede her soruda `hafta` var ve her hafta `haftalar` listesinde konusuyla yazılı.

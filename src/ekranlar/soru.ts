@@ -1,7 +1,8 @@
 import { bicimliMetin } from "../bicim";
-import { cevapKontrol, dogruCevapMetni } from "../cevap";
+import { cevapKontrol, dogruCevapGorseli, dogruCevapMetni } from "../cevap";
 import { el, gizliSimge, simgeliMetin } from "../dom";
 import { durum, gezinti } from "../durum";
+import { gorselCiz } from "../gorsel";
 import { cevabiKaydet, kayitBul } from "../ilerleme";
 import { M } from "../metinler";
 import { bittiMi, bosSayisi, cevapKaydet, dogruSay, karistir, mevcutSonuc, mevcutSoru, onceki, sonraki, yanlisSay } from "../oturum";
@@ -187,7 +188,17 @@ export function soruEkrani(): HTMLElement {
     durumuCiz(duzeltildi, false);
     const parcalar: HTMLElement[] = [baslik];
     if (!sonuc.dogru) {
-      parcalar.push(el("p", { class: "dogru-cevap" }, el("strong", null, M.dogruCevapNe), " ", bicimliMetin(dogruCevapMetni(soru))));
+      const g = dogruCevapGorseli(soru);
+      parcalar.push(
+        el(
+          "p",
+          { class: "dogru-cevap" },
+          el("strong", null, M.dogruCevapNe),
+          " ",
+          g ? gorselCiz(g, "cevap-gorseli") : null,
+          bicimliMetin(dogruCevapMetni(soru)),
+        ),
+      );
     }
     if (soru.aciklama) parcalar.push(el("p", { class: "soru-aciklama" }, bicimliMetin(soru.aciklama)));
     if (!sonuc.dogru) parcalar.push(dugmeler);

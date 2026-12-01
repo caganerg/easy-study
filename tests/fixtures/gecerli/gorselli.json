@@ -1,0 +1,6 @@
+{"surum":1,"id":"test","baslik":"Test","ders":"Ders","sorular":[
+{"id":"q001","tip":"coktan_secmeli","soru":"Görseldeki bitki hangisidir?","gorsel":{"dosya":"test/bitki.webp","alt":"Bir bitki"},"secenekler":["Buğday","Arpa","Yulaf"],"dogru":0},
+{"id":"q002","tip":"coktan_secmeli","soru":"Buğday başağı hangisidir?","secenekler":[{"gorsel":{"dosya":"test/a.png","alt":"Başak A"}},{"metin":"Arpa başağı","gorsel":{"dosya":"test/b.jpg","alt":"Başak B"}},"Hiçbiri değil"],"dogru":0},
+{"id":"q003","tip":"dogru_yanlis","soru":"Görseldeki bitki buğdaydır.","gorsel":{"dosya":"bitki.svg","alt":"Bir bitki"},"dogru":true},
+{"id":"q004","tip":"bosluk","soru":"Görseldeki bitkinin adı ___.","gorsel":{"dosya":"bitki.svg","alt":"Bir bitki"},"cevaplar":[["buğday"]]}
+]}

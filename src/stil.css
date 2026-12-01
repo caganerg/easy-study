@@ -375,6 +375,26 @@ a { color: var(--vurgu); }
 .secenek.yanlis .secenek-isaret { color: var(--yanlis); }
 .secenek:disabled:not(.dogru):not(.yanlis) { opacity: 0.6; }
 
+/* ---- Görseller ---- */
+
+.gorsel { display: block; }
+.gorsel img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: calc(var(--yaricap) / 2);
+  background: #fff; /* saydam görseller koyu temada da okunsun */
+}
+.gorsel-hata { display: block; font-size: 0.9em; color: var(--yanlis); }
+.soru-gorseli { margin: 0 0 1rem; }
+.soru-gorseli img { max-height: 45vh; margin: 0 auto; object-fit: contain; }
+.secenek-metin .secenek-gorseli + span { display: block; margin-top: 0.35rem; }
+.secenek-gorseli img { max-height: 30vh; object-fit: contain; }
+.secenekler.gorselli .secenek { align-items: flex-start; }
+.cevap-gorseli { margin: 0.35rem 0; }
+.cevap-gorseli img, .liste-gorseli img { max-height: 160px; object-fit: contain; }
+.liste-gorseli { margin: 0 0 0.25rem; }
+
 .geri-bildirim {
   display: none;
   border-radius: var(--yaricap);

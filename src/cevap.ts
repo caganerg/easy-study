@@ -2,8 +2,9 @@
 // (soru tipi modülleri de onu kullandığı için döngüsel içe aktarmayı önler).
 
 import { kapsamli, type KontrolAyarlari } from "./soru-tipleri/ortak";
+import { secenekGorseli } from "./soru-tipleri/coktan-secmeli";
 import { SORU_TIPLERI } from "./soru-tipleri/kayit";
-import type { Cevap, Degerlendirme, Soru } from "./tipler";
+import type { Cevap, Degerlendirme, Gorsel, Soru } from "./tipler";
 
 /** Cevabın tipi soruyla uyuşmazsa yanlış sayılır. */
 export function cevapKontrol(soru: Soru, cevap: Cevap, ayarlar: KontrolAyarlari): Degerlendirme {
@@ -30,4 +31,11 @@ export function dogruCevapMetni(soru: Soru): string {
     default:
       return kapsamli(soru);
   }
+}
+
+/** Doğru şık görselliyse görseli (çoktan seçmeli); diğer durumlarda undefined. */
+export function dogruCevapGorseli(soru: Soru): Gorsel | undefined {
+  if (soru.tip !== "coktan_secmeli") return undefined;
+  const s = soru.secenekler[soru.dogru];
+  return s === undefined ? undefined : secenekGorseli(s);
 }

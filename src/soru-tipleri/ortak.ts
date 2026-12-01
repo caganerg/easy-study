@@ -1,7 +1,7 @@
 // Soru tipi modüllerinin ortak sözleşmesi ve doğrulama yardımcıları.
 // Bu dosya DOM'a dokunmaz; yalnızca tipler ve saf fonksiyonlar içerir.
 
-import type { Ayarlar, CevapTuru, Degerlendirme, SoruTemel, SoruTipi, SoruTuru } from "../tipler";
+import type { Ayarlar, CevapTuru, Degerlendirme, Gorsel, SoruTemel, SoruTipi, SoruTuru } from "../tipler";
 import { D } from "../metinler";
 
 export type Nesne = Record<string, unknown>;
@@ -77,6 +77,29 @@ export function istegeBagliMetinOku(ham: Nesne, alan: string, hatalar: string[])
     return undefined;
   }
   return deger;
+}
+
+/**
+ * Görsel yolu: public/desteler/gorseller/ altına göreli; klasör ayırıcısı "/".
+ * ".." ve gizli dosya olamaz, böylece yol desteler klasörünün dışına çıkamaz.
+ */
+export const GORSEL_DOSYA_DESENI = /^[A-Za-z0-9_-]+(?:\/[A-Za-z0-9_-]+)*\.(?:png|jpe?g|webp|gif|svg)$/;
+
+/** İsteğe bağlı görsel alanını okur; yoksa undefined, hatalıysa hata ekler. */
+export function gorselOku(ham: Nesne, alan: string, hatalar: string[], ad = alan): Gorsel | undefined {
+  const deger = ham[alan];
+  if (deger === undefined) return undefined;
+  if (!nesneMi(deger)) {
+    hatalar.push(D.gorselNesne(ad));
+    return undefined;
+  }
+  const baslangic = hatalar.length;
+  const dosya = metinOku(deger, "dosya", hatalar);
+  if (dosya !== null && !GORSEL_DOSYA_DESENI.test(dosya)) hatalar.push(D.gorselDosya(ad, GORSEL_DOSYA_DESENI.source));
+  const alt = metinOku(deger, "alt", hatalar);
+  if (Object.keys(deger).some((k) => k !== "dosya" && k !== "alt")) hatalar.push(D.gorselNesne(ad));
+  if (hatalar.length > baslangic || dosya === null || alt === null) return undefined;
+  return { dosya, alt };
 }
 
 export function kapsamli(x: never): never {

@@ -1,7 +1,8 @@
 import { bicimliMetin } from "../bicim";
-import { dogruCevapMetni } from "../cevap";
+import { dogruCevapGorseli, dogruCevapMetni } from "../cevap";
 import { el, gizliSimge } from "../dom";
 import { durum } from "../durum";
+import { gorselCiz } from "../gorsel";
 import { M } from "../metinler";
 import { ozet } from "../oturum";
 import { ekran, ustBar } from "./ortak";
@@ -26,14 +27,23 @@ export function sonucEkrani(): HTMLElement {
           el(
             "ol",
             { class: "yanlis-listesi" },
-            ...oz.yanlislar.map(({ soru }) =>
-              el(
+            ...oz.yanlislar.map(({ soru }) => {
+              const g = dogruCevapGorseli(soru);
+              return el(
                 "li",
                 null,
                 el("p", null, bicimliMetin(soru.soru)),
-                el("p", { class: "dogru-cevap" }, el("strong", null, M.dogruCevapNe), " ", bicimliMetin(dogruCevapMetni(soru))),
-              ),
-            ),
+                soru.gorsel ? gorselCiz(soru.gorsel, "liste-gorseli") : null,
+                el(
+                  "p",
+                  { class: "dogru-cevap" },
+                  el("strong", null, M.dogruCevapNe),
+                  " ",
+                  g ? gorselCiz(g, "cevap-gorseli") : null,
+                  bicimliMetin(dogruCevapMetni(soru)),
+                ),
+              );
+            }),
           ),
         );
 

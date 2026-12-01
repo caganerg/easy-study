@@ -1,5 +1,6 @@
 import { bicimliMetin, boslukSayisi } from "../bicim";
 import { el } from "../dom";
+import { gorselCiz } from "../gorsel";
 import { D, M } from "../metinler";
 import { normallestir } from "../normallestir";
 import type { SoruTipiTanim } from "./ortak";
@@ -137,7 +138,7 @@ export const bosluk: SoruTipiTanim<"bosluk"> = {
     const dugme = el("button", { type: "button", class: "dugme birincil genis", onclick: kontrolEt }, M.kontrolEt);
 
     return {
-      el: el("div", { class: "soru-govde" }, metin, el("div", { class: "bosluklar" }, ...satirlar), dugme),
+      el: el("div", { class: "soru-govde" }, metin, soru.gorsel ? gorselCiz(soru.gorsel, "soru-gorseli") : null, el("div", { class: "bosluklar" }, ...satirlar), dugme),
       odakla: () => {
         // Dokunmatik cihazda klavyeyi kendiliğinden açma; masaüstünde odakla.
         if (window.matchMedia("(pointer: fine)").matches) kutular[0]?.focus();

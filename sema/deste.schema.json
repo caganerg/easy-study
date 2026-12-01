@@ -74,6 +74,10 @@
           "$ref": "#/$defs/metin",
           "description": "Soru metni. Yalnızca **kalın** ve *italik* biçimlendirme desteklenir."
         },
+        "gorsel": {
+          "$ref": "#/$defs/gorsel",
+          "description": "Soru metninin altında gösterilen görsel (isteğe bağlı)."
+        },
         "aciklama": {
           "$ref": "#/$defs/metin"
         },
@@ -153,9 +157,9 @@
           "maxItems": 6,
           "uniqueItems": true,
           "items": {
-            "$ref": "#/$defs/metin"
+            "$ref": "#/$defs/secenek"
           },
-          "description": "2–6 farklı şık."
+          "description": "2–6 farklı şık. Her şık metin ya da görselli şık nesnesidir."
         },
         "dogru": {
           "type": "integer",
@@ -220,6 +224,48 @@
           "$ref": "#/$defs/metin"
         }
       }
+    },
+    "secenek": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/metin"
+        },
+        {
+          "type": "object",
+          "required": [
+            "gorsel"
+          ],
+          "properties": {
+            "gorsel": {
+              "$ref": "#/$defs/gorsel"
+            },
+            "metin": {
+              "$ref": "#/$defs/metin"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Görselli şık; metin isteğe bağlıdır."
+        }
+      ]
+    },
+    "gorsel": {
+      "type": "object",
+      "required": [
+        "dosya",
+        "alt"
+      ],
+      "properties": {
+        "dosya": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*\\.(?:png|jpe?g|webp|gif|svg)$",
+          "description": "public/desteler/gorseller/ altına göreli yol (ör. bugday-temel/basak.webp). Dosya var olmalı (şemayla denetlenemez)."
+        },
+        "alt": {
+          "$ref": "#/$defs/metin",
+          "description": "Görselin kısa betimlemesi; ekran okuyucu ve görsel yüklenemediğinde kullanılır."
+        }
+      },
+      "additionalProperties": false
     }
   }
 }

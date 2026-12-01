@@ -1,6 +1,8 @@
 // Deste listesini ve desteleri ağdan yükler. Yollar BASE_URL'e göredir.
 
 import { listeDogrula, desteDogrula } from "./dogrulama";
+import { gorselleriOnYukle } from "./gorsel";
+import { secenekGorseli } from "./soru-tipleri/coktan-secmeli";
 import { D, M } from "./metinler";
 import type { Deste, DesteOzeti, Sorun } from "./tipler";
 
@@ -63,5 +65,20 @@ export async function katalogYukle(): Promise<DesteKatalogu> {
       y.deste = null;
     } else gorulen.set(y.deste.id, y.ozet.dosya);
   }
+  gorselleriOnYukle(desteler.flatMap((y) => (y.deste ? desteGorselleri(y.deste) : [])));
   return { desteler, listeSorunlari: [...hatalar, ...uyarilar], listeHatasi: null };
+}
+
+/** Destenin kullandığı tüm görsel dosyaları (soru ve şık görselleri). */
+export function desteGorselleri(deste: Deste): string[] {
+  return deste.sorular.flatMap((s) => {
+    const yollar = s.gorsel ? [s.gorsel.dosya] : [];
+    if (s.tip === "coktan_secmeli") {
+      for (const sc of s.secenekler) {
+        const g = secenekGorseli(sc);
+        if (g) yollar.push(g.dosya);
+      }
+    }
+    return yollar;
+  });
 }

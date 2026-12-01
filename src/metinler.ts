@@ -95,6 +95,7 @@ export const M = {
   dogruCevap: "Doğru!",
   yanlisCevap: "Yanlış",
   dogruCevapNe: "Doğru cevap:",
+  gorselYuklenemedi: (alt: string) => `Görsel yüklenemedi: ${alt}`,
   aslindaDogruydu: "Aslında doğruydu",
   aslindaYanlisti: "Aslında yanlıştı",
   dogruSayildi: "Doğru sayıldı",
@@ -168,6 +169,9 @@ export const D = {
   tekrarlananId: (id: string, ilkSira: number) => `“${id}” id'si daha önce ${ilkSira}. soruda kullanılmış.`,
   secenekSayisi: (min: number, max: number) => `“secenekler” ${min}–${max} eleman içermeli.`,
   secenekTekrar: "Aynı şık birden fazla kez yazılmış.",
+  secenekBicimi: "Her şık boş olmayan bir metin ya da { \"gorsel\": …, \"metin\"?: … } nesnesi olmalı.",
+  gorselNesne: (alan: string) => `“${alan}” { "dosya": …, "alt": … } biçiminde bir nesne olmalı.`,
+  gorselDosya: (alan: string, desen: string) => `“${alan}.dosya” şu biçime uymalı: ${desen}`,
   dogruIndeksSinirDisi: (n: number) => `“dogru” 0 ile ${n - 1} arasında olmalı.`,
   boslukYok: "Soru metninde boşluk (___) yok.",
   boslukSayisiUyumsuz: (bosluk: number, cevap: number) =>

@@ -1,16 +1,20 @@
 // public/desteler altındaki index.json'u ve listelenen tüm desteleri doğrular.
-// Hem dogrulama.ts hem de JSON Şeması (ajv) ile denetler. Hata varsa çıkış kodu 1.
+// Hem dogrulama.ts hem de JSON Şeması (ajv) ile denetler; kullanılan görsellerin
+// public/desteler/gorseller/ altında var olduğunu da denetler. Hata varsa çıkış kodu 1.
 //
 // Kullanım: bun run dogrula
 
-import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { join, relative, sep } from "node:path";
 import Ajv2020 from "ajv/dist/2020";
+import { desteGorselleri } from "../src/desteler";
 import { desteDogrula, listeDogrula } from "../src/dogrulama";
 import type { Sorun } from "../src/tipler";
 
 const KOK = join(import.meta.dir, "..");
 const DESTE_DIZINI = join(KOK, "public", "desteler");
+const GORSEL_DIZINI = join(DESTE_DIZINI, "gorseller");
+const GORSEL_UYARI_BOYUTU = 500 * 1024;
 
 let hataSayisi = 0;
 let uyariSayisi = 0;
@@ -47,6 +51,7 @@ for (const h of hatalar) hata("index.json", `${yer(h)} ${h.mesaj}`.trim());
 for (const u of uyarilar) uyari("index.json", `${yer(u)} ${u.mesaj}`.trim());
 
 const listelenen = new Set<string>();
+const kullanilanGorseller = new Set<string>();
 const desteIdleri = new Map<string, string>();
 
 for (const ozet of liste?.desteler ?? []) {
@@ -72,6 +77,12 @@ for (const ozet of liste?.desteler ?? []) {
     else desteIdleri.set(s.deste.id, ozet.dosya);
     if (s.deste.baslik !== ozet.baslik) uyari(ozet.dosya, `başlık index.json'dakinden farklı (“${ozet.baslik}”).`);
     if (s.deste.ders !== ozet.ders) uyari(ozet.dosya, `ders index.json'dakinden farklı (“${ozet.ders}”).`);
+    for (const g of new Set(desteGorselleri(s.deste))) {
+      kullanilanGorseller.add(g);
+      const yol = join(GORSEL_DIZINI, g);
+      if (!existsSync(yol)) hata(ozet.dosya, `görsel bulunamadı: gorseller/${g}`);
+      else if (statSync(yol).size > GORSEL_UYARI_BOYUTU) uyari(ozet.dosya, `görsel 500 KB'tan büyük: gorseller/${g} (küçültün)`);
+    }
     const temiz = s.hatalar.length === 0 && semaGecerli;
     console.log(`  ${temiz ? "✓" : "~"} ${ozet.dosya}: ${s.deste.sorular.length} geçerli soru`);
   }
@@ -80,6 +91,18 @@ for (const ozet of liste?.desteler ?? []) {
 for (const dosya of readdirSync(DESTE_DIZINI)) {
   if (dosya.endsWith(".json") && dosya !== "index.json" && !listelenen.has(dosya)) {
     hata(dosya, "dosya var ama index.json'da listelenmiyor.");
+  }
+}
+
+function dosyalariListele(dizin: string): string[] {
+  return readdirSync(dizin, { withFileTypes: true }).flatMap((g) =>
+    g.isDirectory() ? dosyalariListele(join(dizin, g.name)) : [join(dizin, g.name)],
+  );
+}
+if (existsSync(GORSEL_DIZINI)) {
+  for (const yol of dosyalariListele(GORSEL_DIZINI)) {
+    const g = relative(GORSEL_DIZINI, yol).split(sep).join("/");
+    if (!kullanilanGorseller.has(g)) uyari("gorseller", `${g} hiçbir destede kullanılmıyor.`);
   }
 }
 
