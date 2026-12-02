@@ -21,7 +21,7 @@ bun install --frozen-lockfile
   - id'si `otomasyon/islenenler.json` içinde olanlar — **istisna: sayfa aralıklı dosyalar** (aşağıya bak),
   - **Orijinaller** klasöründekiler (id `1Ugp0kPLv_7ue8a0vBrAHDGc_yeoMrBte`),
   - bu rutinin ürettiği çıktılar (adı ` – Slaytlar.pdf` ya da ` – Özet.pdf` ile bitenler).
-- **Sayfa aralıklı dosyalar:** klasör notu tek bir ders dosyasının her hafta farklı bir sayfa aralığının işleneceğini söylüyorsa (ör. `10. Hafta işlenen aralık: 1-26`), o dosya `islenenler.json`'da olsa bile atlanmaz. Nottaki her hafta/aralık satırını, `islenenler.json`'da **aynı id ve aynı `sayfalar` değeriyle** kaydı olanlarla karşılaştır; kaydı olmayan her aralık yeni girdidir. Yalnızca o sayfaları ayrı bir PDF'e çıkarıp (§3'ten önce, ör. pymupdf `insert_pdf(from_page, to_page)`) işle; hafta numarasını nottan al. İşledikten sonra `islenenler.json`'a o aralık için ayrı bir kayıt ekle (`"hafta"` ve `"sayfalar": "27-50"` gibi). Nottaki tüm aralıkların kaydı varsa dosya işlenmiş sayılır. Bu dosyalar her hafta yeniden kullanıldığı için orijinal **Orijinaller'e taşınmaz**, yerinde kalır.
+- **Sayfa aralıklı dosyalar:** klasör notu tek bir ders dosyasının her hafta farklı bir sayfa aralığının işleneceğini söylüyorsa (ör. `10. Hafta işlenen aralık: 1-26`), o dosya `islenenler.json`'da olsa bile atlanmaz. Nottaki her hafta/aralık satırını, `islenenler.json`'da **aynı id ve aynı `sayfalar` değeriyle** kaydı olanlarla karşılaştır; kaydı olmayan her aralık yeni girdidir. Yalnızca o sayfaları ayrı bir PDF'e çıkarıp (§3'ten önce, ör. pymupdf `insert_pdf(from_page, to_page)`) işle; hafta numarasını nottan al. İşledikten sonra `islenenler.json`'a o aralık için ayrı bir kayıt ekle (`"hafta"` ve `"sayfalar": "27-50"` gibi). Nottaki tüm aralıkların kaydı varsa dosya işlenmiş sayılır.
 - Yeni dosya yoksa hiçbir şey yapma, commit atma; tek satırlık "yeni dosya yok" raporu ver.
 - Birden fazla yeni dosya varsa her birini ayrı ayrı, eskiden yeniye işle.
 
@@ -125,11 +125,11 @@ Biçim `SORU_FORMATI.md` → **Görseller** başlığındadır (soruya `gorsel`,
 6. Soru metni görsele atıf yapabilir ("Görseldeki …"); ama görsel yüklenemezse `alt` gösterileceği için soru yine de anlamsız olmamalı.
 7. `bun run dogrula` her görselin var olduğunu denetler; kullanılmayan görsel için uyarı verir, o dosyayı sil.
 
-## 7. Drive'a yükle, orijinali Orijinaller klasörüne taşı
+## 7. Drive'a yükle
 
 1. İki PDF'i, orijinalin bulunduğu klasöre yükle (`create_file`, `contentMimeType: application/pdf`, `disableConversionToGoogleType: true`). İçeriği base64 olarak yazma; **dosya referansı** kullan: `base64Content: "sha256:<sha256sum>:<mutlak yol>"`. Referans yalnızca oturumun çalışma klasörü altındaki dosyalarda çalışır (`/tmp` altında çalışmaz), bu yüzden PDF'leri önce çalışma klasörüne kopyala.
-2. Yükleme başarılıysa orijinali **çöpe atmayı denemeden** doğrudan **Orijinaller** klasörüne taşı (`update_file`, `parentId: 1Ugp0kPLv_7ue8a0vBrAHDGc_yeoMrBte`). Önce `canMoveItemWithinDrive` değerine bak; `false` ise ya da Drive reddederse orijinali yerinde bırak ve raporda bağlantısıyla belirt. `trash_file` kullanma.
-3. Orijinalin Drive id'sini, adını, ders, hafta ve çıktı adlarını `otomasyon/islenenler.json` dizisine ekle (taşınamasa bile — böylece tekrar işlenmez). Sayfa aralıklı dosyalarda `hafta` ve `sayfalar` alanlarını da yaz.
+2. Orijinale dokunma: taşıma, silme ya da çöpe atma; olduğu yerde kalır.
+3. Orijinalin Drive id'sini, adını, ders, hafta ve çıktı adlarını `otomasyon/islenenler.json` dizisine ekle (böylece tekrar işlenmez). Sayfa aralıklı dosyalarda `hafta` ve `sayfalar` alanlarını da yaz.
 
 ## 8. Commit ve push
 
@@ -143,7 +143,7 @@ git push origin main
 
 ## 9. Rapor
 
-Kısa Türkçe rapor: işlenen dosyalar, oluşturulan PDF adları (Drive bağlantılarıyla), eklenen soru sayıları (kaçı görselli), düzeltilen yazım hataları (birkaç örnek), atlananlar ve nedenleri, taşınamayan dosyalar.
+Kısa Türkçe rapor: işlenen dosyalar, oluşturulan PDF adları (Drive bağlantılarıyla), eklenen soru sayıları (kaçı görselli), düzeltilen yazım hataları (birkaç örnek), atlananlar ve nedenleri.
 
 ## 10. Yalnızca soru klasörleri
 
@@ -158,5 +158,4 @@ Notu "yalnızca soruları geçir" diyen klasörler (ör. `Dersler/Bit (Final)/`)
 - **Deste:** klasör adı deste adıdır (ör. "Bit (Final)" → `bit-final.json`). Bu desteler **haftasızdır**: `hafta` alanı ve `haftalar` listesi yazılmaz. Deste yoksa oluştur ve `index.json`'a ekle. Aynı soru zaten destede varsa tekrar ekleme.
 - **Etiket:** her soruya 1–2 `etiketler` (ör. "excel", "word").
 - Sonra §6'daki doğrulamalar (`bun run dogrula`, `check`, `test`), işlenen görsellerin id'lerini `islenenler.json`'a yazma ve §8'deki commit/push aynen uygulanır. Commit mesajı: `<Deste adı>: N soru eklendi`.
-- Görselleri Orijinaller'e taşımayı dene (§7.2); taşınamazsa yerinde kalsın, zaten `islenenler.json` sayesinde tekrar işlenmez.
 
