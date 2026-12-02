@@ -1,0 +1,326 @@
+{
+  "surum": 1,
+  "id": "tarla-bitkileri-genel-hastaliklari",
+  "baslik": "Tarla Bitkileri Genel Hastalıkları",
+  "ders": "Tarla Bitkileri Genel Hastalıkları",
+  "aciklama": "Haftalık ders slaytlarından hazırlanan sorular.",
+  "haftalar": [
+    {
+      "hafta": 10,
+      "konu": "Kök çürüklükleri"
+    }
+  ],
+  "sorular": [
+    {
+      "id": "q001",
+      "tip": "coktan_secmeli",
+      "soru": "*Pythium* kök çürüklüğü etmeni hangi gruptandır?",
+      "secenekler": [
+        "Oomycetes",
+        "Ascomycetes",
+        "Basidiomycetes",
+        "Zygomycetes"
+      ],
+      "dogru": 0,
+      "aciklama": "*Pythium* Oomycetes grubundandır; sporangium ve zoospor oluşturur.",
+      "etiketler": [
+        "pythium"
+      ],
+      "hafta": 10
+    },
+    {
+      "id": "q002",
+      "tip": "coktan_secmeli",
+      "soru": "*Fusarium culmorum*'un konidiosporu genellikle kaç bölmelidir?",
+      "secenekler": [
+        "2–3 bölmeli",
+        "3–5 bölmeli",
+        "5–6 bölmeli",
+        "7–9 bölmeli"
+      ],
+      "dogru": 1,
+      "aciklama": "*F. culmorum* konidiosporu genellikle 3–5 bölmelidir; 5–6 bölmeli makrokonidi *F. graminearum*'a aittir.",
+      "etiketler": [
+        "fusarium",
+        "morfoloji"
+      ],
+      "hafta": 10
+    },
+    {
+      "id": "q003",
+      "tip": "coktan_secmeli",
+      "soru": "Fusarium başak yanıklığında enfeksiyon için en uygun sıcaklık aralığı hangisidir?",
+      "secenekler": [
+        "10–12 °C",
+        "15–20 °C",
+        "23–25 °C",
+        "30–32 °C"
+      ],
+      "dogru": 2,
+      "aciklama": "En uygun şartlar 48–72 saat süren nemli hava ve 23–25 °C sıcaklıktır.",
+      "etiketler": [
+        "fusarium",
+        "basak-yanikligi"
+      ],
+      "hafta": 10
+    },
+    {
+      "id": "q004",
+      "tip": "coktan_secmeli",
+      "soru": "*Fusarium* kök çürüklüğüne karşı konukçu olmayan ayçiçeği, kanola veya baklagillerle en az kaç yıl münavebe uygulanmalıdır?",
+      "secenekler": [
+        "1 yıl",
+        "4–5 yıl",
+        "6–7 yıl",
+        "2–3 yıl"
+      ],
+      "dogru": 3,
+      "aciklama": "Konukçu olmayan bitkilerle en az 2–3 yıl münavebe önerilir; yoğun tarlalarda yulaf da ekilebilir.",
+      "etiketler": [
+        "fusarium",
+        "mucadele"
+      ],
+      "hafta": 10
+    },
+    {
+      "id": "q005",
+      "tip": "coktan_secmeli",
+      "soru": "Fusarium başak yanıklığının şiddetini artırmada etkisi en büyük olan etken hangisidir?",
+      "secenekler": [
+        "Çiçeklenme dönemindeki yağışlar",
+        "Kış aylarındaki don olayları",
+        "Hasat dönemindeki kuraklık",
+        "Ekim sırasındaki yüksek sıcaklık"
+      ],
+      "dogru": 0,
+      "aciklama": "Hastalığın şiddetinin artmasında özellikle çiçeklenme dönemindeki yağışların etkisi büyüktür.",
+      "etiketler": [
+        "fusarium",
+        "basak-yanikligi"
+      ],
+      "hafta": 10
+    },
+    {
+      "id": "q006",
+      "tip": "coktan_secmeli",
+      "soru": "Buğday köklerinde kahverengi sınırla çevrilmiş göz şeklinde renk bozulması yapan ve “keskin göz lekesi” olarak da bilinen etmen hangisidir?",
+      "secenekler": [
+        "*Rhizoctonia solani*",
+        "*Rhizoctonia cerealis*",
+        "*Pythium* spp.",
+        "*Fusarium nivale*"
+      ],
+      "dogru": 1,
+      "aciklama": "*R. cerealis* göz şeklinde renk bozulması yapar; ağır enfeksiyonda bitki saptan kırılarak yatabilir.",
+      "etiketler": [
+        "rhizoctonia"
+      ],
+      "hafta": 10
+    },
+    {
+      "id": "q007",
+      "tip": "coktan_secmeli",
+      "soru": "Take-all etmeni *Gaeumannomyces graminis*'in yulaf ve çimlerde hastalık oluşturan varyetesi hangisidir?",
+      "secenekler": [
+        "var. *tritici*",
+        "var. *graminis*",
+        "var. *avenae*",
+        "var. *hordei*"
+      ],
+      "dogru": 2,
+      "aciklama": "var. *avenae* yulaf ve çimlerde; var. *tritici* buğday ve arpada hastalık yapar; var. *graminis* genellikle zayıf patojendir.",
+      "etiketler": [
+        "take-all"
+      ],
+      "hafta": 10
+    },
+    {
+      "id": "q008",
+      "tip": "coktan_secmeli",
+      "soru": "Hangi hastalıkta enfeksiyon sırasında kökler sağlam kaldığı hâlde etmen toprak kaynaklı kabul edilir?",
+      "secenekler": [
+        "*Rhizoctonia solani* kök çürüklüğü",
+        "Take-all",
+        "*Pythium* kök çürüklüğü",
+        "Eyespot (*Pseudocercosporella herpotrichoides*)"
+      ],
+      "dogru": 3,
+      "aciklama": "Eyespot kök boğazı ve sap çürüklüğüdür; enfeksiyonda kökler sağlam kalır ama etmen toprak kaynaklı kabul edilir.",
+      "etiketler": [
+        "eyespot"
+      ],
+      "hafta": 10
+    },
+    {
+      "id": "q009",
+      "tip": "dogru_yanlis",
+      "soru": "*Fusarium culmorum* sporodokiyum oluşturur ancak mikrokonidiyum ve perites oluşturmaz.",
+      "dogru": true,
+      "aciklama": "Slayta göre *F. culmorum* sporodokiyum oluşturur; mikrokonidiyum ve perites oluşturmaz.",
+      "etiketler": [
+        "fusarium",
+        "morfoloji"
+      ],
+      "hafta": 10
+    },
+    {
+      "id": "q010",
+      "tip": "dogru_yanlis",
+      "soru": "Eyespot hastalığında yazlık buğdaylar kışlık buğdaylardan daha çok zarar görür.",
+      "dogru": false,
+      "aciklama": "Tersine, kışlık buğdaylar yazlık buğdaylardan daha çok zarar görür.",
+      "etiketler": [
+        "eyespot"
+      ],
+      "hafta": 10
+    },
+    {
+      "id": "q011",
+      "tip": "dogru_yanlis",
+      "soru": "*Rhizoctonia* kök çürüklüğünde erkenci çeşitler hastalığa daha duyarlıdır.",
+      "dogru": true,
+      "aciklama": "Mücadele başlığında erkenci çeşitlerin hastalığa daha duyarlı olduğu belirtilir.",
+      "etiketler": [
+        "rhizoctonia",
+        "mucadele"
+      ],
+      "hafta": 10
+    },
+    {
+      "id": "q012",
+      "tip": "dogru_yanlis",
+      "soru": "*Pythium* kök çürüklüğü, organik madde ve fosfor bakımından zengin, nemli topraklarda yaygındır.",
+      "dogru": false,
+      "aciklama": "*Pythium* organik madde ve fosfor bakımından **zayıf**, nemli topraklarda yaygındır.",
+      "etiketler": [
+        "pythium"
+      ],
+      "hafta": 10
+    },
+    {
+      "id": "q013",
+      "tip": "dogru_yanlis",
+      "soru": "Take-all hastalığı alkali, sıkışmış ve drenajı iyi olmayan topraklarda daha iyi gelişir.",
+      "dogru": true,
+      "aciklama": "Hastalık alkali, sıkışmış, verimsiz (özellikle azot ve fosforca zayıf), drenajı iyi olmayan topraklarda daha iyi gelişir.",
+      "etiketler": [
+        "take-all"
+      ],
+      "hafta": 10
+    },
+    {
+      "id": "q014",
+      "tip": "dogru_yanlis",
+      "soru": "*Fusarium graminearum* askosporları bitki yüzeyine indikten sonra ancak 48 saat içinde çimlenebilir.",
+      "dogru": false,
+      "aciklama": "Askosporlar bitki yüzeyine indikten sonra altı saat içinde çimlenebilir.",
+      "etiketler": [
+        "fusarium",
+        "yasam-dongusu"
+      ],
+      "hafta": 10
+    },
+    {
+      "id": "q015",
+      "tip": "bosluk",
+      "soru": "Kök çürüklüğünde tarlada solgunluk ilerleyen dönemde ___ görüntüsü oluşturur.",
+      "cevaplar": [
+        [
+          "ayna"
+        ]
+      ],
+      "aciklama": "Tarlada solgunluk ilerleyen dönemde ayna görüntüsü oluşturur.",
+      "etiketler": [
+        "kok-curuklugu"
+      ],
+      "hafta": 10
+    },
+    {
+      "id": "q016",
+      "tip": "bosluk",
+      "soru": "*F. graminearum* enfeksiyonunda tanede biriken, protein biyosentezini inhibe eden mikotoksin ___, östrojenik mikotoksin ise ___'dur.",
+      "cevaplar": [
+        [
+          "deoksinivalenol",
+          "DON",
+          "deoksinivalenol (DON)"
+        ],
+        [
+          "zearalenon",
+          "zearalenone"
+        ]
+      ],
+      "aciklama": "Tane esas olarak deoksinivalenol (DON) ve östrojenik zearalenon ile kirlenir.",
+      "etiketler": [
+        "fusarium",
+        "mikotoksin"
+      ],
+      "hafta": 10
+    },
+    {
+      "id": "q017",
+      "tip": "bosluk",
+      "soru": "*Rhizoctonia solani*'nin şiddetli enfeksiyonlarında tarlada yer yer oluşan boşluklara ___ denir.",
+      "cevaplar": [
+        [
+          "çıplak yama",
+          "ciplak yama"
+        ]
+      ],
+      "aciklama": "Tohum hiç çimlenmezse çökerten, yer yer boşluk oluşursa çıplak yama görülür.",
+      "etiketler": [
+        "rhizoctonia"
+      ],
+      "hafta": 10
+    },
+    {
+      "id": "q018",
+      "tip": "bosluk",
+      "soru": "*Pythium* toprakta enfekteli bitki kısımlarında ___ olarak 5 yıl veya daha fazla canlı kalabilir.",
+      "cevaplar": [
+        [
+          "oospor",
+          "oospore",
+          "oosporlar"
+        ]
+      ],
+      "aciklama": "*Pythium* oospor olarak 5 yıl veya daha fazla canlı kalabilir.",
+      "etiketler": [
+        "pythium"
+      ],
+      "hafta": 10
+    },
+    {
+      "id": "q019",
+      "tip": "bosluk",
+      "soru": "*Fusarium* türleri daha çok taç bölgesinden çıkan ___ kökleri hastalandırır.",
+      "cevaplar": [
+        [
+          "ikincil",
+          "sekonder"
+        ]
+      ],
+      "aciklama": "*Fusarium* türleri daha çok taç bölgesinden çıkan ikincil kökleri hastalandırır.",
+      "etiketler": [
+        "fusarium",
+        "kok-curuklugu"
+      ],
+      "hafta": 10
+    },
+    {
+      "id": "q020",
+      "tip": "bosluk",
+      "soru": "*Gibberella zeae*'nin anamorf adı *Fusarium* ___ olarak bilinir.",
+      "cevaplar": [
+        [
+          "graminearum"
+        ]
+      ],
+      "aciklama": "*Gibberella zeae*, anamorf adı *Fusarium graminearum* olarak da bilinir.",
+      "etiketler": [
+        "fusarium"
+      ],
+      "hafta": 10
+    }
+  ]
+}
