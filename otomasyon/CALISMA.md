@@ -18,10 +18,9 @@ bun install --frozen-lockfile
 - `'1j3rWXh8HDccmqwcIzy7nVYKUrTyMVluw' in ancestors` ile ara. **Sonuçlar sayfalıdır:** yanıtta `nextPageToken` olduğu sürece sonraki sayfayı iste; tüm sayfaları almadan dosya listesini tamamlanmış sayma. Normalde yalnızca `.pptx`, `.ppt`, `.odp`, `.pdf`.
 - **Klasör notları:** bir alt klasörde `CLAUDE.md` (ya da başka bir `.md`) notu varsa, o klasördeki dosyaları işlemeden **önce** notu oku. Not, o klasör için bu belgedeki varsayılanlardan önce gelir (hangi dosya türlerinin alınacağı, hangi çıktıların üretileceği). Notun kendisi girdi değildir: işleme, taşıma, `islenenler.json`'a yazma. Not "yalnızca soru" diyorsa **§10'u** uygula.
 - **İşlenmiş sayılanlar** (atla):
-  - id'si `otomasyon/islenenler.json` içinde olanlar — **istisna: sayfa aralıklı dosyalar** (aşağıya bak),
+  - id'si `otomasyon/islenenler.json` içinde olanlar,
   - **Orijinaller** klasöründekiler (id `1Ugp0kPLv_7ue8a0vBrAHDGc_yeoMrBte`),
   - bu rutinin ürettiği çıktılar (adı ` – Slaytlar.pdf` ya da ` – Özet.pdf` ile bitenler).
-- **Sayfa aralıklı dosyalar:** klasör notu tek bir ders dosyasının her hafta farklı bir sayfa aralığının işleneceğini söylüyorsa (ör. `10. Hafta işlenen aralık: 1-26`), o dosya `islenenler.json`'da olsa bile atlanmaz. Nottaki her hafta/aralık satırını, `islenenler.json`'da **aynı id ve aynı `sayfalar` değeriyle** kaydı olanlarla karşılaştır; kaydı olmayan her aralık yeni girdidir. Yalnızca o sayfaları ayrı bir PDF'e çıkarıp (§3'ten önce, ör. pymupdf `insert_pdf(from_page, to_page)`) işle; hafta numarasını nottan al. İşledikten sonra `islenenler.json`'a o aralık için ayrı bir kayıt ekle (`"hafta"` ve `"sayfalar": "27-50"` gibi). Nottaki tüm aralıkların kaydı varsa dosya işlenmiş sayılır.
 - Yeni dosya yoksa hiçbir şey yapma, commit atma; tek satırlık "yeni dosya yok" raporu ver.
 - Birden fazla yeni dosya varsa her birini ayrı ayrı, eskiden yeniye işle.
 
@@ -30,7 +29,7 @@ bun install --frozen-lockfile
 - **Ders adı:** dosya `Dersler/<Ders adı>/` altındaysa o alt klasörün adı. Doğrudan `Dersler` içindeyse dosya adından ve slayt içeriğinden çıkar; `public/desteler/index.json`'daki mevcut ders adlarından biriyle eşleşiyorsa **aynı yazımı** kullan. Emin olamıyorsan dosyayı işleme, raporda nedenini yaz.
 - **Hafta:** dosya adında ya da kapak slaytında hafta numarası (`3. hafta`, `Hafta 3`, `H3`, `hafta3` …) varsa onu kullan. Yoksa o dersin destesindeki en büyük `hafta` + 1; deste yoksa 1.
 - **Konu:** slaytların ana başlığı; kısa ve düzgün yazımlı.
-- Aynı ders ve hafta zaten destede varsa (aynı haftanın ikinci dosyası): soruları aynı haftaya ekle, `haftalar` konusunu gerekirse birleştir.
+- Aynı ders ve hafta zaten destede varsa önce dosyanın **daha önce işlenmiş bir girdinin yeniden yüklenmiş hali** olup olmadığına bak: `islenenler.json`'daki aynı ders ve haftanın orijinalini indirip sayfa sayısını ve sayfa metinlerini karşılaştır. Aynıysa işleme (PDF üretme, soru ekleme); yalnızca `islenenler.json`'a `"ciktilar": []` ve hangi kaydın kopyası olduğunu söyleyen bir `"not"` ile ekle, commit/push et ve raporda belirt. Farklıysa (aynı haftanın ikinci dosyası) soruları aynı haftaya ekle, önceki sorularla aynı bilgiyi tekrar sorma, `haftalar` konusunu gerekirse birleştir.
 
 ## 3. İçeriği çıkar
 
@@ -127,9 +126,9 @@ Biçim `SORU_FORMATI.md` → **Görseller** başlığındadır (soruya `gorsel`,
 
 ## 7. Drive'a yükle
 
-1. İki PDF'i, orijinalin bulunduğu klasöre yükle (`create_file`, `contentMimeType: application/pdf`, `disableConversionToGoogleType: true`). İçeriği base64 olarak yazma; **dosya referansı** kullan: `base64Content: "sha256:<sha256sum>:<mutlak yol>"`. Referans yalnızca oturumun çalışma klasörü altındaki dosyalarda çalışır (`/tmp` altında çalışmaz), bu yüzden PDF'leri önce çalışma klasörüne kopyala.
+1. İki PDF'i, orijinalin bulunduğu klasöre yükle (`create_file`, `contentMimeType: application/pdf`, `disableConversionToGoogleType: true`). İçeriği base64 olarak yazma; **dosya referansı** kullan: `base64Content: "sha256:<sha256sum>:<mutlak yol>"`. Referans yalnızca oturumun çalışma klasörü altındaki dosyalarda çalışır (`/tmp` altında çalışmaz), bu yüzden PDF'leri önce çalışma klasörüne kopyala. Yükleme sınırı **10 MB**'tır: PDF büyükse slayt görsellerini en fazla 1400 px, kalite 85 JPEG'e çevirip (`gorseller-jpg/` gibi ayrı bir klasöre) `slaytlar.typ`'deki yolları güncelle, yeniden derle ve önizlemeyi tekrar kontrol et.
 2. Orijinale dokunma: taşıma, silme ya da çöpe atma; olduğu yerde kalır.
-3. Orijinalin Drive id'sini, adını, ders, hafta ve çıktı adlarını `otomasyon/islenenler.json` dizisine ekle (böylece tekrar işlenmez). Sayfa aralıklı dosyalarda `hafta` ve `sayfalar` alanlarını da yaz.
+3. Orijinalin Drive id'sini, adını, ders, hafta ve çıktı adlarını `otomasyon/islenenler.json` dizisine ekle (böylece tekrar işlenmez).
 
 ## 8. Commit ve push
 
