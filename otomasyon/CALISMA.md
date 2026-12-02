@@ -18,9 +18,10 @@ bun install --frozen-lockfile
 - `'1j3rWXh8HDccmqwcIzy7nVYKUrTyMVluw' in ancestors` ile ara. **Sonuçlar sayfalıdır:** yanıtta `nextPageToken` olduğu sürece sonraki sayfayı iste; tüm sayfaları almadan dosya listesini tamamlanmış sayma. Normalde yalnızca `.pptx`, `.ppt`, `.odp`, `.pdf`.
 - **Klasör notları:** bir alt klasörde `CLAUDE.md` (ya da başka bir `.md`) notu varsa, o klasördeki dosyaları işlemeden **önce** notu oku. Not, o klasör için bu belgedeki varsayılanlardan önce gelir (hangi dosya türlerinin alınacağı, hangi çıktıların üretileceği). Notun kendisi girdi değildir: işleme, taşıma, `islenenler.json`'a yazma. Not "yalnızca soru" diyorsa **§10'u** uygula.
 - **İşlenmiş sayılanlar** (atla):
-  - id'si `otomasyon/islenenler.json` içinde olanlar,
+  - id'si `otomasyon/islenenler.json` içinde olanlar — **istisna: sayfa aralıklı dosyalar** (aşağıya bak),
   - **Orijinaller** klasöründekiler (id `1Ugp0kPLv_7ue8a0vBrAHDGc_yeoMrBte`),
   - bu rutinin ürettiği çıktılar (adı ` – Slaytlar.pdf` ya da ` – Özet.pdf` ile bitenler).
+- **Sayfa aralıklı dosyalar:** klasör notu tek bir ders dosyasının her hafta farklı bir sayfa aralığının işleneceğini söylüyorsa (ör. `10. Hafta işlenen aralık: 1-26`), o dosya `islenenler.json`'da olsa bile atlanmaz. Nottaki her hafta/aralık satırını, `islenenler.json`'da **aynı id ve aynı `sayfalar` değeriyle** kaydı olanlarla karşılaştır; kaydı olmayan her aralık yeni girdidir. Yalnızca o sayfaları ayrı bir PDF'e çıkarıp (§3'ten önce, ör. pymupdf `insert_pdf(from_page, to_page)`) işle; hafta numarasını nottan al. İşledikten sonra `islenenler.json`'a o aralık için ayrı bir kayıt ekle (`"hafta"` ve `"sayfalar": "27-50"` gibi). Nottaki tüm aralıkların kaydı varsa dosya işlenmiş sayılır. Bu dosyalar her hafta yeniden kullanıldığı için orijinal **Orijinaller'e taşınmaz**, yerinde kalır.
 - Yeni dosya yoksa hiçbir şey yapma, commit atma; tek satırlık "yeni dosya yok" raporu ver.
 - Birden fazla yeni dosya varsa her birini ayrı ayrı, eskiden yeniye işle.
 
@@ -128,7 +129,7 @@ Biçim `SORU_FORMATI.md` → **Görseller** başlığındadır (soruya `gorsel`,
 
 1. İki PDF'i, orijinalin bulunduğu klasöre yükle (`create_file`, `contentMimeType: application/pdf`, `disableConversionToGoogleType: true`). İçeriği base64 olarak yazma; **dosya referansı** kullan: `base64Content: "sha256:<sha256sum>:<mutlak yol>"`. Referans yalnızca oturumun çalışma klasörü altındaki dosyalarda çalışır (`/tmp` altında çalışmaz), bu yüzden PDF'leri önce çalışma klasörüne kopyala.
 2. Yükleme başarılıysa orijinali **çöpe atmayı denemeden** doğrudan **Orijinaller** klasörüne taşı (`update_file`, `parentId: 1Ugp0kPLv_7ue8a0vBrAHDGc_yeoMrBte`). Önce `canMoveItemWithinDrive` değerine bak; `false` ise ya da Drive reddederse orijinali yerinde bırak ve raporda bağlantısıyla belirt. `trash_file` kullanma.
-3. Orijinalin Drive id'sini, adını, ders, hafta ve çıktı adlarını `otomasyon/islenenler.json` dizisine ekle (taşınamasa bile — böylece tekrar işlenmez).
+3. Orijinalin Drive id'sini, adını, ders, hafta ve çıktı adlarını `otomasyon/islenenler.json` dizisine ekle (taşınamasa bile — böylece tekrar işlenmez). Sayfa aralıklı dosyalarda `hafta` ve `sayfalar` alanlarını da yaz.
 
 ## 8. Commit ve push
 
