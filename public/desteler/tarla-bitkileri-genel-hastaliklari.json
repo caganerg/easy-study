@@ -8,6 +8,10 @@
     {
       "hafta": 10,
       "konu": "Kök çürüklükleri"
+    },
+    {
+      "hafta": 11,
+      "konu": "Çavdar mahmuzu, yulaf ve yonca hastalıkları"
     }
   ],
   "sorular": [
@@ -321,6 +325,322 @@
         "fusarium"
       ],
       "hafta": 10
+    },
+    {
+      "id": "q021",
+      "tip": "coktan_secmeli",
+      "soru": "Görseldeki çavdar başağında danelerin yerinde görülen koyu renkli, uzun yapılar nedir?",
+      "gorsel": {
+        "dosya": "tarla-bitkileri-genel-hastaliklari/h11-cavdar-basak.jpg",
+        "alt": "Bazı danelerin yerinde koyu renkli, uzun yapılar bulunan bir çavdar başağı"
+      },
+      "secenekler": [
+        "Stroma",
+        "Peritesyum",
+        "Sklerot",
+        "Üredospor püstülü"
+      ],
+      "dogru": 2,
+      "aciklama": "*Claviceps purpurea* ile bulaşmış çiçekler normal daneler yerine sklerotlar oluşturur.",
+      "etiketler": [
+        "cavdar-mahmuzu"
+      ],
+      "hafta": 11
+    },
+    {
+      "id": "q022",
+      "tip": "coktan_secmeli",
+      "soru": "*Claviceps purpurea* sklerotlarındaki zehirli maddeler hangi adla bilinir?",
+      "secenekler": [
+        "Ergot alkaloidleri",
+        "Aflatoksinler",
+        "Trikotesenler",
+        "Fumonisinler"
+      ],
+      "dogru": 0,
+      "aciklama": "Sklerotlar zehirli alkaloidler içerir; bunlar ergot alkaloidleri olarak tanınır ve farmakoloji ile toksikolojide önemlidir.",
+      "etiketler": [
+        "cavdar-mahmuzu"
+      ],
+      "hafta": 11
+    },
+    {
+      "id": "q023",
+      "tip": "coktan_secmeli",
+      "soru": "Çavdar mahmuzunda askosporların oluşumu ve dağılması çavdarın hangi dönemine denk gelir?",
+      "secenekler": [
+        "Çimlenme",
+        "Kardeşlenme",
+        "Sapa kalkma",
+        "Çiçeklenme"
+      ],
+      "dogru": 3,
+      "aciklama": "Askosporlar çavdarın çiçeklenme dönemine denk gelecek şekilde yayılır; hastalık bir çiçek enfeksiyonudur.",
+      "etiketler": [
+        "cavdar-mahmuzu"
+      ],
+      "hafta": 11
+    },
+    {
+      "id": "q024",
+      "tip": "coktan_secmeli",
+      "soru": "Yulafta taçlı pasın alternatif konukçusu hangisidir?",
+      "secenekler": [
+        "*Berberis* (Kadıntuzluğu)",
+        "*Rhamnus* (Cehri)",
+        "*Mahonia* (Mahonya)",
+        "*Oxalis* (Ekşi yonca)"
+      ],
+      "dogru": 1,
+      "aciklama": "Taçlı pasın alternatif konukçuları *Rhamnus* (Cehri) türleridir; ana konukçu yulaftır.",
+      "etiketler": [
+        "tacli-pas"
+      ],
+      "hafta": 11
+    },
+    {
+      "id": "q025",
+      "tip": "coktan_secmeli",
+      "soru": "Taçlı pas etmeninin hangi sporunun üst kısmında karakteristik çıkıntılar bulunur?",
+      "secenekler": [
+        "Üredospor",
+        "Ekzidiospor",
+        "Basidiospor",
+        "Teliospor"
+      ],
+      "dogru": 3,
+      "aciklama": "*Puccinia coronata* f. sp. *avenae*'nin teliosporlarının üst kısmında karakteristik çıkıntılar (taç) vardır.",
+      "etiketler": [
+        "tacli-pas",
+        "morfoloji"
+      ],
+      "hafta": 11
+    },
+    {
+      "id": "q026",
+      "tip": "coktan_secmeli",
+      "soru": "Görseldeki yulaf salkımında danelerin yerini siyah spor kütleleri almıştır. Bu belirti hangi hastalığa aittir?",
+      "gorsel": {
+        "dosya": "tarla-bitkileri-genel-hastaliklari/h11-yulaf-salkim.jpg",
+        "alt": "Başakçıkları siyah renkli bir yulaf salkımı"
+      },
+      "secenekler": [
+        "Rastık",
+        "Taçlı pas",
+        "Kara pas",
+        "Çavdar mahmuzu"
+      ],
+      "dogru": 0,
+      "aciklama": "Yulaf rastıklarında danelerin yerini ince bir zar içindeki siyah sporlar doldurur; zar yırtılınca sporlar dökülür.",
+      "etiketler": [
+        "rastik"
+      ],
+      "hafta": 11
+    },
+    {
+      "id": "q027",
+      "tip": "coktan_secmeli",
+      "soru": "Yulaf kapalı rastığının etmeni hangisidir?",
+      "secenekler": [
+        "*Ustilago avenae*",
+        "*Ustilago kolleri*",
+        "*Puccinia coronata*",
+        "*Claviceps purpurea*"
+      ],
+      "dogru": 1,
+      "aciklama": "Yulaf kapalı rastığı *Ustilago kolleri*, açık rastığı ise *Ustilago avenae*'dir.",
+      "etiketler": [
+        "rastik"
+      ],
+      "hafta": 11
+    },
+    {
+      "id": "q028",
+      "tip": "coktan_secmeli",
+      "soru": "Yonca mildiyösünde hastalıklı yaprakçıkların alt kısmındaki fungal gelişme ne renktedir?",
+      "secenekler": [
+        "Portakal rengi-sarı",
+        "Koyu kırmızımsı kahverengi",
+        "Beyazımsı gri-morumsu",
+        "Siyah ve tozlu"
+      ],
+      "dogru": 2,
+      "aciklama": "Yonca mildiyösünde yaprakçıkların alt kısmında beyazımsı gri-morumsu fungal gelişme görülür; bu, sporangium ve sporangioforlardan oluşur.",
+      "etiketler": [
+        "yonca-mildiyosu"
+      ],
+      "hafta": 11
+    },
+    {
+      "id": "q029",
+      "tip": "dogru_yanlis",
+      "soru": "*Claviceps purpurea* sklerotları soğuğa ve kuraklığa dayanıklıdır ve toprakta kışı geçirebilir.",
+      "dogru": true,
+      "aciklama": "Dökülen sklerotlar toprakta kışı geçirir ve uzun süre zarar görmeden kalır.",
+      "etiketler": [
+        "cavdar-mahmuzu"
+      ],
+      "hafta": 11
+    },
+    {
+      "id": "q030",
+      "tip": "dogru_yanlis",
+      "soru": "Çavdar mahmuzu etmeninin konidileri çok hücreli ve koyu renklidir.",
+      "dogru": false,
+      "aciklama": "Konidiler tek hücreli, yumurta şeklinden küresele kadar şekilli ve renksizdir.",
+      "etiketler": [
+        "cavdar-mahmuzu",
+        "morfoloji"
+      ],
+      "hafta": 11
+    },
+    {
+      "id": "q031",
+      "tip": "dogru_yanlis",
+      "soru": "Taçlı pas püstülleri koyu kırmızımsı kahverengi renktedir.",
+      "dogru": false,
+      "aciklama": "Taçlı pas püstülleri portakal rengi-sarıdır; koyu renkli püstüller kara pasa aittir.",
+      "etiketler": [
+        "tacli-pas"
+      ],
+      "hafta": 11
+    },
+    {
+      "id": "q032",
+      "tip": "dogru_yanlis",
+      "soru": "Yonca mildiyösü etmeninin miselyumu bölmesizdir.",
+      "dogru": true,
+      "aciklama": "*Peronospora trifoliorum*'un miselyumları bölmesizdir; hastalıklı dokuda oosporlar da oluşur.",
+      "etiketler": [
+        "yonca-mildiyosu"
+      ],
+      "hafta": 11
+    },
+    {
+      "id": "q033",
+      "tip": "dogru_yanlis",
+      "soru": "Yonca mildiyösü kuru ve sıcak bölgelerde daha yaygındır.",
+      "dogru": false,
+      "aciklama": "Hastalık nemli ve serin bölgelerde daha yaygındır; genç yapraklar daha hassastır.",
+      "etiketler": [
+        "yonca-mildiyosu"
+      ],
+      "hafta": 11
+    },
+    {
+      "id": "q034",
+      "tip": "dogru_yanlis",
+      "soru": "Yulafta taçlı pas, kışı kendi gelen yulaf bitkilerinde veya yabani yulaflarda geçirir.",
+      "dogru": true,
+      "aciklama": "Taçlı pas kışı kendi gelen yulaflarda veya yabani yulaflarda geçirir; sporlar rüzgârla yayılır.",
+      "etiketler": [
+        "tacli-pas"
+      ],
+      "hafta": 11
+    },
+    {
+      "id": "q035",
+      "tip": "bosluk",
+      "soru": "Çavdar mahmuzu hastalığı bir ___ enfeksiyonudur.",
+      "cevaplar": [
+        [
+          "çiçek"
+        ]
+      ],
+      "aciklama": "Askosporlar çiçeklenme döneminde yayılır ve çiçekleri enfekte eder; bulaşan çiçekler dane yerine sklerot oluşturur.",
+      "etiketler": [
+        "cavdar-mahmuzu"
+      ],
+      "hafta": 11
+    },
+    {
+      "id": "q036",
+      "tip": "bosluk",
+      "soru": "*Claviceps purpurea*; konidi, ___ ve peritesyumlar içeren başcık olmak üzere üç morfolojik yapı oluşturur. Bu başcığa ___ da denir.",
+      "cevaplar": [
+        [
+          "sklerot",
+          "sklerotlar",
+          "sklerotium",
+          "sklerotiyum"
+        ],
+        [
+          "stroma"
+        ]
+      ],
+      "aciklama": "Etmen konidi, sklerot ve peritesyumlar içeren başcık (stroma) oluşturur; stromalar sklerottan gelişir.",
+      "etiketler": [
+        "cavdar-mahmuzu",
+        "morfoloji"
+      ],
+      "hafta": 11
+    },
+    {
+      "id": "q037",
+      "tip": "bosluk",
+      "soru": "Yulaf açık rastığının etmeni *Ustilago* ___ olarak bilinir.",
+      "cevaplar": [
+        [
+          "avenae"
+        ]
+      ],
+      "aciklama": "Açık rastık *Ustilago avenae*, kapalı rastık *Ustilago kolleri*'dir.",
+      "etiketler": [
+        "rastik"
+      ],
+      "hafta": 11
+    },
+    {
+      "id": "q038",
+      "tip": "bosluk",
+      "soru": "Yonca mildiyösünün etmeni *Peronospora* ___ adlı fungustur.",
+      "cevaplar": [
+        [
+          "trifoliorum"
+        ]
+      ],
+      "aciklama": "Etmen *Peronospora trifoliorum*'dur; yoncada *Peronospora viciae* da rapor edilmiştir.",
+      "etiketler": [
+        "yonca-mildiyosu"
+      ],
+      "hafta": 11
+    },
+    {
+      "id": "q039",
+      "tip": "bosluk",
+      "soru": "Yonca mildiyösü etmeninin sporangioforları ___ biçimde dallanma gösterir.",
+      "cevaplar": [
+        [
+          "ikili",
+          "iki",
+          "dikotom",
+          "dikotomik"
+        ]
+      ],
+      "aciklama": "Sporangioforlar ikili biçimde dallanır.",
+      "etiketler": [
+        "yonca-mildiyosu",
+        "morfoloji"
+      ],
+      "hafta": 11
+    },
+    {
+      "id": "q040",
+      "tip": "bosluk",
+      "soru": "Yonca mildiyösü yaygın olarak görülüyorsa ___ biçim geciktirilmemelidir.",
+      "cevaplar": [
+        [
+          "ilk",
+          "birinci",
+          "1"
+        ]
+      ],
+      "aciklama": "Hastalık özellikle ilk biçim öncesi büyük zarar yapabildiği için yaygınsa ilk biçim geciktirilmemelidir.",
+      "etiketler": [
+        "yonca-mildiyosu",
+        "mucadele"
+      ],
+      "hafta": 11
     }
   ]
 }
