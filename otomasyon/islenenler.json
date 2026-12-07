@@ -136,5 +136,94 @@
     ],
     "tasindi": false,
     "tarih": "2026-12-04"
+  },
+  {
+    "id": "1xtY3oaoikN1r0C3OfAcRt4dL6xB4iSuo",
+    "ad": "12. Agrobacterium tumefaciens tarafından bitkilerde tümör oluşumunun moleküler mekanizması.ppt",
+    "deste": "molekuler-biyoloji",
+    "ders": "Moleküler Biyoloji",
+    "hafta": 12,
+    "ciktilar": [
+      "Moleküler Biyoloji – Hafta 12 – Agrobacterium ile Tümör Oluşumunun Moleküler Mekanizması – Slaytlar.pdf",
+      "Moleküler Biyoloji – Hafta 12 – Agrobacterium ile Tümör Oluşumunun Moleküler Mekanizması – Özet.pdf"
+    ],
+    "tasindi": false,
+    "tarih": "2026-12-07"
+  },
+  {
+    "id": "1rW8MzsM3mggnfGAxt7l8RxXHx9L9jajx",
+    "ad": "13. Agrobacterium tumefaciens aracılığıyla bitkilere gen aktarımı.ppt",
+    "deste": "molekuler-biyoloji",
+    "ders": "Moleküler Biyoloji",
+    "hafta": 13,
+    "ciktilar": [
+      "Moleküler Biyoloji – Hafta 13 – Agrobacterium Aracılığıyla Bitkilere Gen Aktarımı – Slaytlar.pdf",
+      "Moleküler Biyoloji – Hafta 13 – Agrobacterium Aracılığıyla Bitkilere Gen Aktarımı – Özet.pdf"
+    ],
+    "tasindi": false,
+    "tarih": "2026-12-07"
+  },
+  {
+    "id": "1dhAne4yNuxK3JP0qPgKcFg7NQa1AnM2A",
+    "ad": "14. Doğrudan gen aktarım teknikleri ile bitkilere gen aktarımı.ppt",
+    "deste": "molekuler-biyoloji",
+    "ders": "Moleküler Biyoloji",
+    "hafta": 14,
+    "ciktilar": [
+      "Moleküler Biyoloji – Hafta 14 – Doğrudan Gen Aktarım Teknikleri – Slaytlar.pdf",
+      "Moleküler Biyoloji – Hafta 14 – Doğrudan Gen Aktarım Teknikleri – Özet.pdf"
+    ],
+    "tasindi": false,
+    "tarih": "2026-12-07"
+  },
+  {
+    "id": "1SDJ9GaFNbw1f9Ym-5D83AiszyJxwvPFc",
+    "ad": "Ekran Görüntüsü_20261206_154947.png",
+    "deste": "bit-final",
+    "ders": "Bit",
+    "soru": "q011",
+    "ciktilar": [],
+    "tasindi": false,
+    "tarih": "2026-12-07"
+  },
+  {
+    "id": "1DjMy9aBxQnWMTEDkGsCQxf2_RSJXf_Nz",
+    "ad": "Ekran Görüntüsü_20261206_155019.png",
+    "deste": "bit-final",
+    "ders": "Bit",
+    "soru": "q012",
+    "ciktilar": [],
+    "tasindi": false,
+    "tarih": "2026-12-07"
+  },
+  {
+    "id": "19tjHZhzREQHe2kcw_5nBnfl76CB8RZgh",
+    "ad": "Ekran Görüntüsü_20261206_155047.png",
+    "deste": "bit-final",
+    "ders": "Bit",
+    "soru": "q013",
+    "ciktilar": [],
+    "tasindi": false,
+    "tarih": "2026-12-07"
+  },
+  {
+    "id": "14tlXQMb2S9eZjXTJm3pwPRDY7vFJi6H2",
+    "ad": "Ekran Görüntüsü_20261206_155114.png",
+    "deste": "bit-final",
+    "ders": "Bit",
+    "soru": "q014",
+    "ciktilar": [],
+    "tasindi": false,
+    "tarih": "2026-12-07"
+  },
+  {
+    "id": "1QieacyXKoqXiaelWRX794vpT2po2Cf22",
+    "ad": "Ekran Görüntüsü_20261206_155139.png",
+    "deste": "bit-final",
+    "ders": "Bit",
+    "soru": "q015",
+    "ciktilar": [],
+    "tasindi": false,
+    "tarih": "2026-12-07"
   }
 ]

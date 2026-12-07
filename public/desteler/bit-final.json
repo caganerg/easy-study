@@ -216,6 +216,179 @@
         "excel",
         "giris-sekmesi"
       ]
+    },
+    {
+      "id": "q011",
+      "tip": "coktan_secmeli",
+      "soru": "Microsoft Excel programında aşağıdaki simgelerden hangisi ile hücre içeriğindeki bilgiler dikey eksende ortalanır?",
+      "secenekler": [
+        {
+          "gorsel": {
+            "dosya": "bit-final/q011-a.png",
+            "alt": "Şekil A"
+          }
+        },
+        {
+          "gorsel": {
+            "dosya": "bit-final/q011-b.png",
+            "alt": "Şekil B"
+          }
+        },
+        {
+          "gorsel": {
+            "dosya": "bit-final/q011-c.png",
+            "alt": "Şekil C"
+          }
+        },
+        {
+          "gorsel": {
+            "dosya": "bit-final/q011-d.png",
+            "alt": "Şekil D"
+          }
+        },
+        {
+          "gorsel": {
+            "dosya": "bit-final/q011-e.png",
+            "alt": "Şekil E"
+          }
+        }
+      ],
+      "dogru": 1,
+      "aciklama": "Giriş sekmesinin Hizalama grubundaki \"Ortala\" (dikey) simgesi metni hücrenin üst ve alt kenarı arasında ortalar; diğerleri üste/alta hizalama, yönlendirme ve yatay ortalama simgeleridir.",
+      "etiketler": [
+        "excel",
+        "hizalama"
+      ]
+    },
+    {
+      "id": "q012",
+      "tip": "coktan_secmeli",
+      "soru": "Microsoft Excel programında aşağıdaki simgelerden hangisi ile seçilen hücrelerdeki sayısal verilere para birimi simgesi eklenir?",
+      "secenekler": [
+        {
+          "gorsel": {
+            "dosya": "bit-final/q012-a.png",
+            "alt": "Şekil A"
+          }
+        },
+        {
+          "gorsel": {
+            "dosya": "bit-final/q012-b.png",
+            "alt": "Şekil B"
+          }
+        },
+        {
+          "gorsel": {
+            "dosya": "bit-final/q012-c.png",
+            "alt": "Şekil C"
+          }
+        },
+        {
+          "gorsel": {
+            "dosya": "bit-final/q012-d.png",
+            "alt": "Şekil D"
+          }
+        },
+        {
+          "gorsel": {
+            "dosya": "bit-final/q012-e.png",
+            "alt": "Şekil E"
+          }
+        }
+      ],
+      "dogru": 1,
+      "aciklama": "Banknot ve madeni para görünümlü \"Finans Sayı Biçimi\" simgesi sayılara para birimi simgesi ekler.",
+      "etiketler": [
+        "excel",
+        "sayi-bicimi"
+      ]
+    },
+    {
+      "id": "q013",
+      "tip": "coktan_secmeli",
+      "soru": "Microsoft Excel programında aşağıdaki simgelerden hangisi ile seçilen hücrelerdeki sayısal verilere yüzde simgesi eklenir?",
+      "secenekler": [
+        {
+          "gorsel": {
+            "dosya": "bit-final/q013-a.png",
+            "alt": "Şekil A"
+          }
+        },
+        {
+          "gorsel": {
+            "dosya": "bit-final/q013-b.png",
+            "alt": "Şekil B"
+          }
+        },
+        {
+          "gorsel": {
+            "dosya": "bit-final/q013-c.png",
+            "alt": "Şekil C"
+          }
+        },
+        {
+          "gorsel": {
+            "dosya": "bit-final/q013-d.png",
+            "alt": "Şekil D"
+          }
+        },
+        {
+          "gorsel": {
+            "dosya": "bit-final/q013-e.png",
+            "alt": "Şekil E"
+          }
+        }
+      ],
+      "dogru": 2,
+      "aciklama": "% simgesi (Yüzde Stili) seçili sayıları yüzde biçiminde gösterir.",
+      "etiketler": [
+        "excel",
+        "sayi-bicimi"
+      ]
+    },
+    {
+      "id": "q014",
+      "tip": "coktan_secmeli",
+      "soru": "I. Satırların yüksekliği ayarlanabilir.\nII. Sütunların genişliği ayarlanabilir.\nIII. Sayfadaki veriler sıralanabilir.\n\nMicrosoft Excel programında görseldeki \"Biçim\" simgesi ile yukarıdaki işlemlerden hangisi ya da hangileri yapılabilir?",
+      "gorsel": {
+        "dosya": "bit-final/q014-soru.png",
+        "alt": "Biçim düğmesi simgesi"
+      },
+      "secenekler": [
+        "Yalnız I",
+        "I ve II",
+        "I ve III",
+        "II ve III",
+        "I, II ve III"
+      ],
+      "dogru": 1,
+      "aciklama": "Giriş > Biçim menüsünden satır yüksekliği ve sütun genişliği ayarlanır; sıralama \"Sırala ve Filtre Uygula\" ya da Veri sekmesiyle yapılır.",
+      "etiketler": [
+        "excel",
+        "giris-sekmesi"
+      ]
+    },
+    {
+      "id": "q015",
+      "tip": "coktan_secmeli",
+      "soru": "Microsoft Excel programında görseldeki simge tıklandığında aşağıdaki işlemlerden hangisi gerçekleşir?",
+      "gorsel": {
+        "dosya": "bit-final/q015-soru.png",
+        "alt": "Virgül işaretli simge"
+      },
+      "secenekler": [
+        "Sayısal verilere yüzde işareti eklenir",
+        "Sayısal verilerin ondalık basamak sayısı azaltılır",
+        "Sayısal verilerin ondalık basamak sayısı artırılır",
+        "Sayısal verilere binde ayracı eklenir",
+        "Sayısal verilere para birimi simgesi eklenir"
+      ],
+      "dogru": 3,
+      "aciklama": "Virgül simgesi \"Binlik Ayırıcı Stili\"dir; sayılara binde ayracı ekler.",
+      "etiketler": [
+        "excel",
+        "sayi-bicimi"
+      ]
     }
   ]
 }

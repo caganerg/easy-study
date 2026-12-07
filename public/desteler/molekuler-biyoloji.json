@@ -1,0 +1,947 @@
+{
+  "surum": 1,
+  "id": "molekuler-biyoloji",
+  "baslik": "Moleküler Biyoloji",
+  "ders": "Moleküler Biyoloji",
+  "aciklama": "Hoca slaytlarından üretilen haftalık sorular.",
+  "haftalar": [
+    {
+      "hafta": 12,
+      "konu": "Agrobacterium ile tümör oluşumunun moleküler mekanizması"
+    },
+    {
+      "hafta": 13,
+      "konu": "Agrobacterium aracılığıyla bitkilere gen aktarımı"
+    },
+    {
+      "hafta": 14,
+      "konu": "Doğrudan gen aktarım teknikleri"
+    }
+  ],
+  "sorular": [
+    {
+      "id": "q001",
+      "tip": "coktan_secmeli",
+      "soru": "*Agrobacterium* hangi bakteri familyasının üyesidir?",
+      "secenekler": [
+        "Rhizobiaceae",
+        "Pseudomonadaceae",
+        "Enterobacteriaceae",
+        "Bacillaceae"
+      ],
+      "dogru": 0,
+      "aciklama": "*Agrobacterium*, Rhizobiaceae familyasından, toprakta yaşayan gram-negatif bir bakteridir.",
+      "etiketler": [
+        "agrobacterium"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q002",
+      "tip": "coktan_secmeli",
+      "soru": "İki çenekli bitkilerde *Agrobacterium rhizogenes* enfeksiyonu hangi belirtiye yol açar?",
+      "secenekler": [
+        "Kök boğazında ur oluşumu",
+        "Enfeksiyon bölgesinde saçak kök oluşumu",
+        "Yapraklarda klorotik lekeler",
+        "Gövdede iletim demeti tıkanması"
+      ],
+      "dogru": 1,
+      "aciklama": "*A. tumefaciens* kök boğazı uruna, *A. rhizogenes* ise saçak kök oluşumuna neden olur.",
+      "etiketler": [
+        "agrobacterium"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q003",
+      "tip": "coktan_secmeli",
+      "soru": "T-DNA bölgesini her iki uçtan sınırlayan düzensiz nükleotid dizilerinin uzunluğu kaç baz çiftidir?",
+      "secenekler": [
+        "12 bp",
+        "18 bp",
+        "24 bp",
+        "36 bp"
+      ],
+      "dogru": 2,
+      "aciklama": "T-DNA bölgesi sağ (RB) ve sol (LB) sınırlardan 24 bp uzunluğundaki dizilerle sınırlandırılmıştır.",
+      "etiketler": [
+        "t-dna"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q004",
+      "tip": "coktan_secmeli",
+      "soru": "T-DNA aktarımında mutlak gerekli olan vir operonlarının sayısı kaçtır?",
+      "secenekler": [
+        "2",
+        "3",
+        "4",
+        "6"
+      ],
+      "dogru": 3,
+      "aciklama": "vir bölgesi, aktarım için mutlak gerekli 6 ana operon (VirA, VirB, VirC, VirD, VirE, VirG) ile gerekli olmayan VirF ve VirH operonlarından oluşur.",
+      "etiketler": [
+        "vir-bolgesi"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q005",
+      "tip": "coktan_secmeli",
+      "soru": "T-DNA'nın sınır dizilerinde çentik (kesik) oluşturan protein hangisidir?",
+      "secenekler": [
+        "VirD2",
+        "VirE2",
+        "VirG",
+        "VirB"
+      ],
+      "dogru": 0,
+      "aciklama": "VirD1 proteini sınır dizilerinde DNA'yı gevşetir, çentiği ise VirD2 proteini oluşturur.",
+      "etiketler": [
+        "vir-bolgesi",
+        "t-dna"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q006",
+      "tip": "coktan_secmeli",
+      "soru": "Serbest kalan T-iplikciğini sararak onu nükleaz enzimlerinden koruyan 69 kDa'luk protein hangisidir?",
+      "secenekler": [
+        "VirC1",
+        "VirE2",
+        "VirA",
+        "VirD1"
+      ],
+      "dogru": 1,
+      "aciklama": "VirE operonunca kodlanan 69 kDa'luk tek sarmal DNA bağlanma proteini VirE2, T-iplikciğini kaplayarak korur ve çapını 2 nm'ye düşürür.",
+      "etiketler": [
+        "vir-bolgesi"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q007",
+      "tip": "coktan_secmeli",
+      "soru": "Optimum T-DNA aktarımı için ortam sıcaklığı hangi aralıkta olmalıdır?",
+      "secenekler": [
+        "4-10 °C",
+        "12-18 °C",
+        "20-30 °C",
+        "35-40 °C"
+      ],
+      "dogru": 2,
+      "aciklama": "Optimum aktarım 20-30 °C arasında gerçekleşir; 32 °C'den yüksek sıcaklıklar vir genlerinin ifadesini engeller.",
+      "etiketler": [
+        "t-dna"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q008",
+      "tip": "coktan_secmeli",
+      "soru": "Kromozomal *chvB* geninin kodladığı 235 kDa'luk protein hangi bileşiğin oluşumunda etkilidir?",
+      "secenekler": [
+        "Asetosringon",
+        "Oktopin",
+        "İndol-3-asetik asit",
+        "beta-1,2 glukan"
+      ],
+      "dogru": 3,
+      "aciklama": "8.5 kb büyüklüğündeki chvB geni, beta-1,2 glukanın oluşumunda etkili olan 235 kDa'luk bir proteini şifreler.",
+      "etiketler": [
+        "kromozomal-genler"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q009",
+      "tip": "dogru_yanlis",
+      "soru": "T-DNA'nın sağ sınır nükleotid dizisi, bakteriden bitki hücresine gen aktarımı için mutlak gereklidir.",
+      "dogru": true,
+      "aciklama": "Sağ sınır dizisi aktarım için mutlak gereklidir; sol sınırdaki delesyonlar aktarımı etkilemez.",
+      "etiketler": [
+        "t-dna"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q010",
+      "tip": "dogru_yanlis",
+      "soru": "Nopalin tipi Ti plazmidlerinde tek bir T-DNA bölgesi bulunur.",
+      "dogru": true,
+      "aciklama": "Oktopin tipi plazmidlerde TL, TC ve TR olmak üzere birden çok bölge varken, nopalin tipinde tek T-DNA bölgesi bulunur.",
+      "etiketler": [
+        "t-dna",
+        "opin"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q011",
+      "tip": "dogru_yanlis",
+      "soru": "VirA ve VirG operonları konstitütif, yani daima aktif operonlardır.",
+      "dogru": true,
+      "aciklama": "VirA ve VirG konstitütiftir; bu ikili diğer vir genlerinin ifadesini düzenleyen pozitif düzenleyici sistemi kodlar.",
+      "etiketler": [
+        "vir-bolgesi"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q012",
+      "tip": "dogru_yanlis",
+      "soru": "VirH operonu T-DNA transferi için mutlak gereklidir.",
+      "dogru": false,
+      "aciklama": "VirH transfer için gerekli değildir; kodladığı enzimler bakteriyi bitkinin bakteriyosidal ve bakteriyostatik bileşiklerinden korur.",
+      "etiketler": [
+        "vir-bolgesi"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q013",
+      "tip": "dogru_yanlis",
+      "soru": "*Agrobacterium* tarafından oluşturulan tümör dokusu, steril kültürde büyüyebilmek için ortama oksin ve sitokinin eklenmesini zorunlu kılar.",
+      "dogru": false,
+      "aciklama": "Tümör ve saçak kök dokuları, bir kez oluştuktan sonra bakteri olmadan ve dışarıdan hormon verilmeden büyütülebilmektedir.",
+      "etiketler": [
+        "tumor"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q014",
+      "tip": "dogru_yanlis",
+      "soru": "T-iplikcik sentezi sol sınır bölgesinden başlar.",
+      "dogru": false,
+      "aciklama": "Sentez sağ sınırdan başlar, 5'-3' yönünde ilerler ve sol sınır bulunmasa bile sonuçlanır.",
+      "etiketler": [
+        "t-dna"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q015",
+      "tip": "bosluk",
+      "soru": "Enfekte dokunun sentezlediği, bakterinin karbon ve nitrojen kaynağı olarak kullandığı şeker türevlerine ___ adı verilir.",
+      "cevaplar": [
+        [
+          "opin",
+          "opinler"
+        ]
+      ],
+      "aciklama": "Nopalin, oktopin, agrosinopin ve agropin gibi bileşikler opin olarak adlandırılır.",
+      "etiketler": [
+        "opin"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q016",
+      "tip": "bosluk",
+      "soru": "Yaralanmış bitki hücrelerinden salgılanan ve vir genlerini uyaran fenolik bileşiklerin en bilinen örneği ___'dur.",
+      "cevaplar": [
+        [
+          "asetosringon",
+          "asetosiringon",
+          "as"
+        ]
+      ],
+      "aciklama": "Fitoaleksin ve lignin biyosentezinde rol alan asetosringon (AS), bakteri hücresine girerek vir genlerini uyarır.",
+      "etiketler": [
+        "vir-bolgesi"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q017",
+      "tip": "bosluk",
+      "soru": "T-DNA üzerinde sitokinin üretiminden sorumlu gen ___, oksin üretiminde görev alan mono-oksijenazı kodlayan gen ise ___ genidir.",
+      "cevaplar": [
+        [
+          "ipt",
+          "cyt",
+          "tmr"
+        ],
+        [
+          "iaaM",
+          "aux1",
+          "tms1"
+        ]
+      ],
+      "aciklama": "ipt (cyt/tmr) geni sitokinin üretimini, iaaM (aux1/tms1) geni ise L-triptofanı indol-asetamide çeviren mono-oksijenazı kodlar.",
+      "etiketler": [
+        "onkogen"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q018",
+      "tip": "bosluk",
+      "soru": "*A. tumefaciens* kök boğazında ___ oluştururken, *A. rhizogenes* ___ oluşumuna neden olur.",
+      "cevaplar": [
+        [
+          "ur",
+          "tümör",
+          "ur (tümör)"
+        ],
+        [
+          "saçak kök",
+          "saçak kökler"
+        ]
+      ],
+      "aciklama": "*A. tumefaciens* kök boğazı uru (tümör), *A. rhizogenes* ise saçak kök oluşturur.",
+      "etiketler": [
+        "agrobacterium"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q019",
+      "tip": "bosluk",
+      "soru": "Ti plazmidi üzerinde, T-DNA aktarımı için gerekli ürünlerin önemli bir kısmını kodlayan bölgeye ___ bölgesi denir.",
+      "cevaplar": [
+        [
+          "vir",
+          "virülens",
+          "virulens"
+        ]
+      ],
+      "aciklama": "T-DNA'nın dışında, sol sınıra yakın yaklaşık 30-40 kb uzunluğundaki virülens (vir) bölgesidir.",
+      "etiketler": [
+        "vir-bolgesi"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q020",
+      "tip": "bosluk",
+      "soru": "T-iplikciğinin 5' ucunda bağlı kalarak aktarımda pilot görevi gören protein ___'dir.",
+      "cevaplar": [
+        [
+          "VirD2",
+          "vird2"
+        ]
+      ],
+      "aciklama": "VirD2, alt sarmalı sağ sınırdan kestikten sonra 5' ucunda bağlı kalır, degradasyonu engeller ve pilot görevi yapar.",
+      "etiketler": [
+        "vir-bolgesi"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q021",
+      "tip": "coktan_secmeli",
+      "soru": "Bitkiye aktarılan işaret genlerini çalışır duruma getirmek için en yaygın kullanılan konstitütif CaMV 35S promotoru hangi kaynaktan izole edilmiştir?",
+      "secenekler": [
+        "Karnabahar mozaik virüsünden",
+        "Tütün mozaik virüsünden",
+        "Ti plazmidinin vir bölgesinden",
+        "*Escherichia coli* ColE1 plazmidinden"
+      ],
+      "dogru": 0,
+      "aciklama": "En yaygın kullanılan promotor, karnabahar mozaik virüsünden izole edilen konstitütif CaMV 35S promotorudur.",
+      "etiketler": [
+        "secici-markorler"
+      ],
+      "hafta": 13
+    },
+    {
+      "id": "q022",
+      "tip": "coktan_secmeli",
+      "soru": "*nptII* geninin kodladığı enzim ve bitkiye kazandırdığı dayanıklılık aşağıdakilerden hangisidir?",
+      "secenekler": [
+        "Higromisin fosfotransferaz – higromisin",
+        "Neomisin fosfotransferaz – kanamisin",
+        "Fosfinotrisin asetil transferaz – fosfinotrisin",
+        "EPSP sentaz – glifosat"
+      ],
+      "dogru": 1,
+      "aciklama": "*nptII* geni neomisin fosfotransferaz enzimini kodlar ve kanamisin ile neomisine karşı dayanıklılık sağlar.",
+      "etiketler": [
+        "secici-markorler"
+      ],
+      "hafta": 13
+    },
+    {
+      "id": "q023",
+      "tip": "coktan_secmeli",
+      "soru": "Aktarılmak istenen genlerin doğrudan Ti plazmidinin T-DNA bölgesine klonlanması pratikte neden mümkün olmamaktadır?",
+      "secenekler": [
+        "T-DNA sınır dizileri klonlama sırasında kaybolduğu için",
+        "*vir* genleri yalnızca *trans* konumda çalıştığı için",
+        "Ti plazmidleri çok büyük ve kopya sayıları düşük olduğu için",
+        "Opin sentez genleri yabancı genlerin ifadesini durdurduğu için"
+      ],
+      "dogru": 2,
+      "aciklama": "Ti plazmidlerinin büyüklükleri ve düşük kopya sayıları doğrudan klonlamayı engeller; bu yüzden ko-entegratif ve ikili vektör sistemleri geliştirilmiştir.",
+      "etiketler": [
+        "vektor-sistemleri"
+      ],
+      "hafta": 13
+    },
+    {
+      "id": "q024",
+      "tip": "coktan_secmeli",
+      "soru": "Ko-entegratif sistemde kullanılan aracı vektörün replikasyon orijini ile ilgili olarak aşağıdakilerden hangisi doğrudur?",
+      "secenekler": [
+        "Hem *E. coli*'de hem *Agrobacterium*'da replike olmasını sağlar",
+        "Yalnızca *Agrobacterium* içinde replike olmasını sağlar",
+        "Yalnızca bitki hücresi içinde replike olmasını sağlar",
+        "Yalnızca *E. coli* içinde replike olmasını sağlar"
+      ],
+      "dogru": 3,
+      "aciklama": "Aracı plazmid sadece *E. coli* içinde replike olabilmeli, *Agrobacterium* içinde replike olmamalıdır; böylece ancak alıcı vektöre entegre olarak korunur.",
+      "etiketler": [
+        "vektor-sistemleri"
+      ],
+      "hafta": 13
+    },
+    {
+      "id": "q025",
+      "tip": "coktan_secmeli",
+      "soru": "İkili (binari) vektör sisteminde *vir* genleri nerede bulunur?",
+      "secenekler": [
+        "T-DNA bölgesi çıkartılmış yardımcı Ti plazmidinde",
+        "İkili vektörün T-DNA sınırları arasında",
+        "Bitki hücresinin kromozomal DNA'sında",
+        "Aracı vektörün çoklu klonlama bölgesinde"
+      ],
+      "dogru": 0,
+      "aciklama": "İkili sistemde *vir* genleri, T-DNA'sı çıkartılmış yardımcı Ti plazmidinde (vir helper) bulunur ve *trans*-hareketle ikili vektörün T-DNA'sını aktarır.",
+      "etiketler": [
+        "vektor-sistemleri"
+      ],
+      "hafta": 13
+    },
+    {
+      "id": "q026",
+      "tip": "coktan_secmeli",
+      "soru": "Ko-entegratif vektör nasıl oluşur?",
+      "secenekler": [
+        "İki ayrı plazmidin bitki hücresinde birleşmesiyle",
+        "Aracı vektörün alıcı vektöre tek homolog rekombinasyonla entegre olmasıyla",
+        "T-DNA'nın bitki kromozomuna rastgele entegre olmasıyla",
+        "*vir* genlerinin *trans*-hareketle ikili plazmide geçmesiyle"
+      ],
+      "dogru": 1,
+      "aciklama": "Aracı plazmid, alıcı vektörü taşıyan *A. tumefaciens*'e aktarıldığında homolog bölgeler üzerinden tek homolog rekombinasyonla T-DNA bölgesine entegre olur.",
+      "etiketler": [
+        "vektor-sistemleri"
+      ],
+      "hafta": 13
+    },
+    {
+      "id": "q027",
+      "tip": "coktan_secmeli",
+      "soru": "Bir ikili vektörde bulunan RK2 dizisinin işlevi nedir?",
+      "secenekler": [
+        "Bitkide işlev gören seçici işaret geni olmak",
+        "T-DNA'nın sağ sınır dizisini oluşturmak",
+        "Hem *E. coli*'de hem *Agrobacterium*'da çalışan replikasyon orijini olmak",
+        "Aktarılan genin bitkide ifadesini başlatan promotor olmak"
+      ],
+      "dogru": 2,
+      "aciklama": "İkili vektör her iki bakteride de bağımsız replike olmalıdır; RK2 bu amaçla kullanılan replikasyon orijinine örnektir.",
+      "etiketler": [
+        "vektor-sistemleri"
+      ],
+      "hafta": 13
+    },
+    {
+      "id": "q028",
+      "tip": "coktan_secmeli",
+      "soru": "*Agrobacterium* ile gen aktarımının başarısını en fazla etkileyen faktör aşağıdakilerden hangisidir?",
+      "secenekler": [
+        "Besin ortamındaki antibiyotiğin derişimi",
+        "Kullanılan Ti plazmidinin kopya sayısı",
+        "Aktarılan genin nükleotid uzunluğu",
+        "Gen aktarılan hücrelerin rejenerasyon kabiliyeti"
+      ],
+      "dogru": 3,
+      "aciklama": "Gen aktarımının başarısını en fazla etkileyen faktör, gen aktarılan hücrelerin rejenerasyon kabiliyetidir.",
+      "etiketler": [
+        "gen-aktarimi"
+      ],
+      "hafta": 13
+    },
+    {
+      "id": "q029",
+      "tip": "dogru_yanlis",
+      "soru": "Ko-entegratif sistemde kullanılan aracı plazmidlerin önemli bir kısmı *E. coli*'nin ColE1 plazmidinden türetilmiştir.",
+      "dogru": true,
+      "aciklama": "Aracı vektörlerin önemli bir kısmı *E. coli*'nin ColE1 plazmidinden türetilmiştir.",
+      "etiketler": [
+        "vektor-sistemleri"
+      ],
+      "hafta": 13
+    },
+    {
+      "id": "q030",
+      "tip": "dogru_yanlis",
+      "soru": "İkili vektör sisteminde *vir* genleri ile aktarılacak genleri taşıyan T-DNA bölgesi aynı plazmid üzerinde bulunur.",
+      "dogru": false,
+      "aciklama": "İkili sistem, *Agrobacterium* içinde bağımsız replike olan iki ayrı plazmitten oluşur: *vir* yardımcı Ti plazmidi ve T-DNA'yı taşıyan ikili plazmid.",
+      "etiketler": [
+        "vektor-sistemleri"
+      ],
+      "hafta": 13
+    },
+    {
+      "id": "q031",
+      "tip": "dogru_yanlis",
+      "soru": "Bir ikili vektörde gen aktarımı için sınır bölgelerinden sadece sağ sınırın bulunması yeterli olabilir.",
+      "dogru": true,
+      "aciklama": "İkili vektörün standart özellikleri arasında T-DNA sınır bölgeleri sayılır; sadece sağ sınır yeterli olabilmektedir.",
+      "etiketler": [
+        "vektor-sistemleri"
+      ],
+      "hafta": 13
+    },
+    {
+      "id": "q032",
+      "tip": "dogru_yanlis",
+      "soru": "Kanamisinli seçici besin ortamında gen aktarılmamış normal bitki hücreleri, transgenik hücrelerden daha hızlı gelişir.",
+      "dogru": false,
+      "aciklama": "Normal hücreler antibiyotiğe duyarlı olduğundan gelişemez; yalnızca seçici işaret geni aktarılmış hücreler gelişip çoğalabilir.",
+      "etiketler": [
+        "secici-markorler"
+      ],
+      "hafta": 13
+    },
+    {
+      "id": "q033",
+      "tip": "dogru_yanlis",
+      "soru": "Asetosiringon, *vir* genlerini uyararak *Agrobacterium* ile gen aktarımının başarısını artıran bileşiklerden biridir.",
+      "dogru": true,
+      "aciklama": "Gen aktarımını etkileyen faktörler arasında asetosiringon gibi *vir* genlerini uyarıcı bileşikler sayılmaktadır.",
+      "etiketler": [
+        "gen-aktarimi"
+      ],
+      "hafta": 13
+    },
+    {
+      "id": "q034",
+      "tip": "dogru_yanlis",
+      "soru": "T-DNA bölgesindeki *onc* genleri ile opin sentezini sağlayan genler, T-DNA'nın bitkiye aktarılması için mutlak gereklidir.",
+      "dogru": false,
+      "aciklama": "Aktarım için sağ sınır dizisi ile *vir* ve *chv* genleri gereklidir; *onc* ve opin genlerinin aktarımda işlevi yoktur, çıkartılıp yerlerine yabancı gen klonlanabilir.",
+      "etiketler": [
+        "gen-aktarimi"
+      ],
+      "hafta": 13
+    },
+    {
+      "id": "q035",
+      "tip": "bosluk",
+      "soru": "Bitkilerde işaret genlerini çalıştırmak için en yaygın kullanılan konstitütif promotor, karnabahar mozaik virüsünden izole edilen ___ 35S promotorudur.",
+      "cevaplar": [
+        [
+          "CaMV",
+          "KMV"
+        ]
+      ],
+      "aciklama": "Konstitütif CaMV 35S promotoru en yaygın kullanılan promotordur.",
+      "etiketler": [
+        "secici-markorler"
+      ],
+      "hafta": 13
+    },
+    {
+      "id": "q036",
+      "tip": "bosluk",
+      "soru": "Ko-entegratif sistemde T-DNA bölgesinin büyük kısmı çıkartılmış Ti plazmidine ___ vektör, buna homolog bölge taşıyan küçük *E. coli* plazmidine ise ___ vektör adı verilir.",
+      "cevaplar": [
+        [
+          "alıcı",
+          "reseptör"
+        ],
+        [
+          "aracı"
+        ]
+      ],
+      "aciklama": "Sınırları korunarak T-DNA'sı çıkartılan plazmid alıcı (reseptör) vektör, ona homolog bölge taşıyan küçük klonlama plazmidi ise aracı vektördür.",
+      "etiketler": [
+        "vektor-sistemleri"
+      ],
+      "hafta": 13
+    },
+    {
+      "id": "q037",
+      "tip": "bosluk",
+      "soru": "*bar* geni ___ asetil transferaz enzimini kodlayarak bitkiye ___ herbisitine karşı dayanıklılık kazandırır.",
+      "cevaplar": [
+        [
+          "fosfinotrisin"
+        ],
+        [
+          "fosfinotrisin",
+          "bialafos"
+        ]
+      ],
+      "aciklama": "*bar* geni fosfinotrisin asetil transferaz enzimini kodlar ve fosfinotrisin (bialafos) dayanıklılığı sağlar.",
+      "etiketler": [
+        "secici-markorler"
+      ],
+      "hafta": 13
+    },
+    {
+      "id": "q038",
+      "tip": "bosluk",
+      "soru": "Yaprak diski yönteminde *Agrobacterium* ile inokule edilen diskler, seçici besin ortamında 10–12 gün sonra ___ oluşturur.",
+      "cevaplar": [
+        [
+          "kallus"
+        ]
+      ],
+      "aciklama": "Seçici ortamda 10–12 gün sonra kallus, yaklaşık 3 hafta sonra ise sürgün oluşumu görülür.",
+      "etiketler": [
+        "doku-kulturu"
+      ],
+      "hafta": 13
+    },
+    {
+      "id": "q039",
+      "tip": "bosluk",
+      "soru": "Maliyeti ve ___ varyasyonu en düşük seviyede tutmak için doku kültüründe geçen süre mümkün olduğunca kısaltılmalıdır.",
+      "cevaplar": [
+        [
+          "somaklonal"
+        ]
+      ],
+      "aciklama": "Doku kültüründe uzun süre kalan dokularda somaklonal varyasyon artar.",
+      "etiketler": [
+        "doku-kulturu"
+      ],
+      "hafta": 13
+    },
+    {
+      "id": "q040",
+      "tip": "bosluk",
+      "soru": "İkili vektörün hem *E. coli* hem de *Agrobacterium* içinde replike olabilmesini sağlayan replikasyon orijinine örnek olarak ___ verilebilir.",
+      "cevaplar": [
+        [
+          "RK2"
+        ]
+      ],
+      "aciklama": "İkili vektörlerde her iki bakteride de işlev gören replikasyon orijini bulunur; RK2 bunun tipik örneğidir.",
+      "etiketler": [
+        "vektor-sistemleri"
+      ],
+      "hafta": 13
+    },
+    {
+      "id": "q041",
+      "tip": "coktan_secmeli",
+      "soru": "Biyolistik yöntemde DNA'nın hedef dokulara taşınmasını sağlayan 1–2 μm çapındaki metal partiküllere ne ad verilir?",
+      "secenekler": [
+        "Mikro-taşıyıcı",
+        "Makro-taşıyıcı",
+        "Mikropipet",
+        "Kırılıcı disk"
+      ],
+      "dogru": 0,
+      "aciklama": "DNA ile kaplanan altın ya da tungsten partiküller mikro-taşıyıcı olarak adlandırılır; makro-taşıyıcı bunları taşıyan plastik silindirdir.",
+      "etiketler": [
+        "biyolistik"
+      ],
+      "hafta": 14
+    },
+    {
+      "id": "q042",
+      "tip": "coktan_secmeli",
+      "soru": "Biyolistik yöntemde mikro-taşıyıcıların hızlandırılmasında çoğu hücre tipi için optimal kabul edilen basınç değeri hangisidir?",
+      "secenekler": [
+        "450 psi",
+        "1000 psi",
+        "1500 psi",
+        "2200 psi"
+      ],
+      "dogru": 1,
+      "aciklama": "Dokuya göre 450–2200 psi uygulanabilir, ancak çoğu hücre tipi için optimal basınç 1000 psi olarak belirlenmiştir.",
+      "etiketler": [
+        "biyolistik"
+      ],
+      "hafta": 14
+    },
+    {
+      "id": "q043",
+      "tip": "coktan_secmeli",
+      "soru": "Tungsten partiküllerin kullanımının dezavantajları arasında aşağıdakilerden hangisi sayılır?",
+      "secenekler": [
+        "Hedef dokuya ulaşamayacak kadar hafif olmaları",
+        "Helyum gazıyla hızlandırılamamaları",
+        "DNA çökelmesine yol açan yüzey oksidasyonuna neden olmaları",
+        "Altın partiküllerden çok daha pahalı olmaları"
+      ],
+      "dogru": 2,
+      "aciklama": "Tungsten partiküller düzensiz şekil ve boyutta olmaları, bazı hücre tipleri için toksik olmaları ve DNA çökelmesiyle sonuçlanabilecek yüzey oksidasyonuna yol açmalarıyla dezavantajlıdır.",
+      "etiketler": [
+        "biyolistik"
+      ],
+      "hafta": 14
+    },
+    {
+      "id": "q044",
+      "tip": "coktan_secmeli",
+      "soru": "Biyolistik yöntemde \"uçuş mesafesi\" olarak adlandırılan parametre neyi ifade eder?",
+      "secenekler": [
+        "Vakum odasının yüksekliğini",
+        "Gaz hızlandırma tüpünün uzunluğunu",
+        "Partiküllerin doku içinde kat ettiği derinliği",
+        "Makro-taşıyıcı ile hedef doku arasındaki uzaklığı"
+      ],
+      "dogru": 3,
+      "aciklama": "Uçuş mesafesi makro-taşıyıcı ile hedef doku arasındaki uzaklıktır; pek çok örnekte 10 mm ile yüksek transformasyon frekansı elde edilmiştir.",
+      "etiketler": [
+        "biyolistik"
+      ],
+      "hafta": 14
+    },
+    {
+      "id": "q045",
+      "tip": "coktan_secmeli",
+      "soru": "Mikroenjeksiyonda alıcı hücre veya dokuların sabitlenmesinde aşağıdakilerden hangisi kullanılır?",
+      "secenekler": [
+        "Sodyum alginat",
+        "Polietilen glikol",
+        "Spermidin",
+        "Helyum gazı"
+      ],
+      "dogru": 0,
+      "aciklama": "Alıcı hücre ve dokular sodyum alginat, agaroz veya poli-L-lisin ile ya da kapiler sistem kullanılarak sabitlenir.",
+      "etiketler": [
+        "mikroenjeksiyon"
+      ],
+      "hafta": 14
+    },
+    {
+      "id": "q046",
+      "tip": "coktan_secmeli",
+      "soru": "Mikroenjeksiyon yönteminde DNA, kapiler mikropipet aracılığıyla hücrenin hangi kısmına aktarılır?",
+      "secenekler": [
+        "Hücre duvarına",
+        "Çekirdeğe",
+        "Kloroplasta",
+        "Hücre zarının dış yüzeyine"
+      ],
+      "dogru": 1,
+      "aciklama": "DNA, mikromanipülatör sistemine bağlı kapiler bir mikropipetle doğrudan hücrenin çekirdeğine aktarılır.",
+      "etiketler": [
+        "mikroenjeksiyon"
+      ],
+      "hafta": 14
+    },
+    {
+      "id": "q047",
+      "tip": "coktan_secmeli",
+      "soru": "Kimyasal yöntemlerle protoplastlara gen aktarımında hücre zarının geçirgenliğini geri dönüşümlü olarak artırmak için aşağıdakilerden hangisi kullanılır?",
+      "secenekler": [
+        "Sodyum alginat",
+        "Tungsten partikülleri",
+        "Polietilen glikol",
+        "Agaroz jel"
+      ],
+      "dogru": 2,
+      "aciklama": "Polietilen glikol (PEG), polivinil alkol veya kalsiyum fosfat gibi kimyasallar protoplast zarının geçirgenliğini geri dönüşümlü olarak artırır.",
+      "etiketler": [
+        "protoplast",
+        "kimyasal-yontemler"
+      ],
+      "hafta": 14
+    },
+    {
+      "id": "q048",
+      "tip": "coktan_secmeli",
+      "soru": "I. Genotipten bağımsız olarak kullanılabilmesi\nII. Uygulamada görsel kontrol olanağı sunması\nIII. Çok çeşitli hedef hücre ve dokulara uygulanabilmesi\n\nYukarıdakilerden hangileri mikroenjeksiyon yönteminin avantajları arasında sayılmıştır?",
+      "secenekler": [
+        "Yalnız I",
+        "Yalnız II",
+        "I ve III",
+        "I, II ve III"
+      ],
+      "dogru": 3,
+      "aciklama": "Karşılaştırma tablosunda mikroenjeksiyonun avantajları genotipten bağımsız kullanım, çok çeşitli hedef hücre ve dokulara uygulanabilirlik ve görsel kontrol olanağı olarak verilmiştir.",
+      "etiketler": [
+        "mikroenjeksiyon",
+        "karsilastirma"
+      ],
+      "hafta": 14
+    },
+    {
+      "id": "q049",
+      "tip": "dogru_yanlis",
+      "soru": "Biyolistik yöntemde ateşleme, sürüklenmeyi ve hücre parçalanmasını engellemek için vakum altında yapılır.",
+      "dogru": true,
+      "aciklama": "Ateşleme; mikro-taşıyıcıların sürtünmesinden doğan sürüklenmeyi, gaz şokundan doğabilecek hücre parçalanmasını ve sesi engellemek için vakum altında gerçekleştirilir.",
+      "etiketler": [
+        "biyolistik"
+      ],
+      "hafta": 14
+    },
+    {
+      "id": "q050",
+      "tip": "dogru_yanlis",
+      "soru": "Altın partiküller tungsten partiküllerden daha ucuzdur, ancak hücrelere daha toksik etki gösterir.",
+      "dogru": false,
+      "aciklama": "Tam tersidir: altın partiküller tungstenden daha pahalı, buna karşın daha az toksiktir.",
+      "etiketler": [
+        "biyolistik"
+      ],
+      "hafta": 14
+    },
+    {
+      "id": "q051",
+      "tip": "dogru_yanlis",
+      "soru": "Protoplastlar, hücre duvarları enzimatik yollarla uzaklaştırılmış bitki hücreleridir.",
+      "dogru": true,
+      "aciklama": "Protoplastlar hücre süspansiyon kültürü, kallus kültürü ve farklılaşmış dokulardan izole edilir ve yalnızca hücre zarıyla çevrilidir.",
+      "etiketler": [
+        "protoplast"
+      ],
+      "hafta": 14
+    },
+    {
+      "id": "q052",
+      "tip": "dogru_yanlis",
+      "soru": "Elektroporasyonda uygulanan akım şiddeti kritik noktanın altında kalırsa hücre zarları tamamen parçalanır.",
+      "dogru": false,
+      "aciklama": "Kritik noktanın üzerine çıkıldığında zarlar parçalanır; altındaki akım şiddetlerinde ise por oluşumu gerçekleşmeyebilir.",
+      "etiketler": [
+        "elektroporasyon"
+      ],
+      "hafta": 14
+    },
+    {
+      "id": "q053",
+      "tip": "dogru_yanlis",
+      "soru": "Doğrudan gen aktarım yöntemlerinde biyolojik vektör kullanılmadığından konukçu sınırı engeli ortadan kalkar.",
+      "dogru": true,
+      "aciklama": "DNA'nın hücre içine alınması fiziksel bir süreç olduğundan, *Agrobacterium*'daki gibi bir konukçu sınırlaması söz konusu değildir.",
+      "etiketler": [
+        "protoplast",
+        "gen-aktarimi"
+      ],
+      "hafta": 14
+    },
+    {
+      "id": "q054",
+      "tip": "dogru_yanlis",
+      "soru": "Elektroporasyonda düşük voltaj/uzun süreli akım genellikle yüksek düzeyde stabil entegrasyona neden olur.",
+      "dogru": false,
+      "aciklama": "Düşük voltaj/uzun akım genellikle geçici gen ifadesine; yüksek voltaj/kısa akım ise yüksek düzeyde stabil entegrasyona yol açar.",
+      "etiketler": [
+        "elektroporasyon"
+      ],
+      "hafta": 14
+    },
+    {
+      "id": "q055",
+      "tip": "bosluk",
+      "soru": "Biyolistik yöntemde mikro-taşıyıcılar, ___ adı verilen plastik bir silindir üzerinden hedef dokuya doğru hızlandırılır.",
+      "cevaplar": [
+        [
+          "makro-taşıyıcı",
+          "makrotaşıyıcı"
+        ]
+      ],
+      "aciklama": "Mikro-taşıyıcıları taşıyan plastik silindire makro-taşıyıcı denir.",
+      "etiketler": [
+        "biyolistik"
+      ],
+      "hafta": 14
+    },
+    {
+      "id": "q056",
+      "tip": "bosluk",
+      "soru": "Biyolistikte partikülleri hızlandırmak için kullanılan gaz ___ gazıdır.",
+      "cevaplar": [
+        [
+          "helyum",
+          "He"
+        ]
+      ],
+      "aciklama": "Mikro-taşıyıcılar helyum gazı basıncıyla hızlandırılır.",
+      "etiketler": [
+        "biyolistik"
+      ],
+      "hafta": 14
+    },
+    {
+      "id": "q057",
+      "tip": "bosluk",
+      "soru": "DNA'nın mikro-taşıyıcı partiküllere yapışmasını sağlamak için ___ ve CaCl2 kullanılır.",
+      "cevaplar": [
+        [
+          "spermidin"
+        ]
+      ],
+      "aciklama": "DNA'nın partiküllere çökelmesinde spermidin ve CaCl2 konsantrasyonu etkilidir.",
+      "etiketler": [
+        "biyolistik"
+      ],
+      "hafta": 14
+    },
+    {
+      "id": "q058",
+      "tip": "bosluk",
+      "soru": "Kimyasal yöntemlerde zar geçirgenliğini artırmak için kullanılan kimyasalın kısaltması ___, membran geçirgenliğinin elektrik akımıyla değiştirildiği yöntem ise ___ olarak adlandırılır.",
+      "cevaplar": [
+        [
+          "PEG",
+          "polietilen glikol"
+        ],
+        [
+          "elektroporasyon"
+        ]
+      ],
+      "aciklama": "Kimyasal yöntemlerde en yaygın madde polietilen glikoldür (PEG); elektrik akımıyla por açma yöntemi elektroporasyondur.",
+      "etiketler": [
+        "protoplast",
+        "elektroporasyon"
+      ],
+      "hafta": 14
+    },
+    {
+      "id": "q059",
+      "tip": "bosluk",
+      "soru": "Tütün mezofil hücrelerinde düşük voltaj/uzun akım için tipik gerilim değeri ___ V/cm, yüksek voltaj/kısa akım için ise ___ V/cm aralığıdır.",
+      "cevaplar": [
+        [
+          "300-400",
+          "300–400"
+        ],
+        [
+          "1.000-15.000",
+          "1000-15000",
+          "1.000–15.000",
+          "1000–15000"
+        ]
+      ],
+      "aciklama": "Tütün mezofil hücreleri için tipik değerler düşük voltaj/uzun akımda 300–400 V/cm, yüksek voltaj/kısa akımda 1.000–15.000 V/cm'dir.",
+      "etiketler": [
+        "elektroporasyon"
+      ],
+      "hafta": 14
+    },
+    {
+      "id": "q060",
+      "tip": "bosluk",
+      "soru": "Mikroenjeksiyonda kapiler mikropipetin yönlendirilmesini sağlayan sisteme ___ sistemi denir.",
+      "cevaplar": [
+        [
+          "mikromanipülatör",
+          "mikro-manipülatör"
+        ]
+      ],
+      "aciklama": "DNA, mikromanipülatör sistemine bağlı kapiler bir mikropipetle hücreye aktarılır.",
+      "etiketler": [
+        "mikroenjeksiyon"
+      ],
+      "hafta": 14
+    }
+  ]
+}

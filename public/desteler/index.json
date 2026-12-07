@@ -1,6 +1,19 @@
 {
   "desteler": [
-    { "dosya": "bit-final.json", "baslik": "Bit (Final)", "ders": "Bit" },
-    { "dosya": "tarla-bitkileri-genel-hastaliklari.json", "baslik": "Tarla Bitkileri Genel Hastalıkları", "ders": "Tarla Bitkileri Genel Hastalıkları" }
+    {
+      "dosya": "bit-final.json",
+      "baslik": "Bit (Final)",
+      "ders": "Bit"
+    },
+    {
+      "dosya": "tarla-bitkileri-genel-hastaliklari.json",
+      "baslik": "Tarla Bitkileri Genel Hastalıkları",
+      "ders": "Tarla Bitkileri Genel Hastalıkları"
+    },
+    {
+      "dosya": "molekuler-biyoloji.json",
+      "baslik": "Moleküler Biyoloji",
+      "ders": "Moleküler Biyoloji"
+    }
   ]
 }
