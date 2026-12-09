@@ -1,0 +1,369 @@
+{
+  "surum": 1,
+  "id": "gida-guvenligi-cikmislar",
+  "baslik": "Gıda Güvenliği (Çıkmışlar)",
+  "ders": "Gıda Güvenliği",
+  "aciklama": "Gıda Güvenliği yarıyıl sonu sınavının çıkmış soruları; cevaplar kâğıttaki yeşil işaretlere göre.",
+  "sorular": [
+    {
+      "id": "q001",
+      "tip": "coktan_secmeli",
+      "soru": "Aşağıdakilerden ifadelerden hangisi DOĞRUDUR?",
+      "secenekler": [
+        "Sebze ve meyveler sürekli aynı kapta işlenmelidir.",
+        "Gıda işleme ekipmanlarının fekal yolla kontamine olma olasılığı bulunmamaktadır.",
+        "Bakteriler fekal yolla bulaşmada önem taşıyan mikroorganizma grubudur.",
+        "Gıda işçilerinden gıda maddelerine doğrudan bulaşma söz konusu değildir."
+      ],
+      "dogru": 2,
+      "aciklama": "Fekal yolla bulaşmada en önemli grup bakterilerdir; ekipman da işçiler de gıdayı kontamine edebilir.",
+      "etiketler": [
+        "kontaminasyon"
+      ]
+    },
+    {
+      "id": "q002",
+      "tip": "coktan_secmeli",
+      "soru": "Aşağıdaki gıda gruplarından hangisi hayvan yemleri ile kontamine olma olasılığı en yüksek olan gıda grubudur?",
+      "secenekler": [
+        "Elma",
+        "Kırmızı et",
+        "Marul",
+        "Karanfil"
+      ],
+      "dogru": 1,
+      "aciklama": "Yemdeki etkenler hayvana, oradan da kırmızı ete geçebilir; bu yüzden yemle kontaminasyon riski en yüksek grup hayvansal gıdalardır.",
+      "etiketler": [
+        "kontaminasyon"
+      ]
+    },
+    {
+      "id": "q003",
+      "tip": "coktan_secmeli",
+      "soru": "*Clostridium botulinum* ile ilgili aşağıdaki ifadelerden hangisi DOĞRUDUR?",
+      "secenekler": [
+        "Gram negatif ve sporsuz bir bakteridir.",
+        "Fakültatif anaerob özellik gösterir.",
+        "pH 4,5'in altında rahatlıkla gelişebilir.",
+        "Bir yaşın altındaki bebeklere *Clostridium botulinum* zehirlenmesi bakımından bal yedirilmesi önerilmez."
+      ],
+      "dogru": 3,
+      "aciklama": "*C. botulinum* Gram pozitif, sporlu ve zorunlu anaerobdur; pH 4,5'in altında gelişemez. Baldaki sporlar bebeklerde botulizme yol açabilir.",
+      "etiketler": [
+        "clostridium-botulinum",
+        "patojenler"
+      ]
+    },
+    {
+      "id": "q004",
+      "tip": "coktan_secmeli",
+      "soru": "Aşağıdaki patojenlerden hangisi açık yaralarda daha fazla bulunabilir?",
+      "secenekler": [
+        "*Listeria monocytogenes*",
+        "*Escherichia coli*",
+        "*Clostridium botulinum*",
+        "*Staphylococcus aureus*"
+      ],
+      "dogru": 3,
+      "aciklama": "*S. aureus* deride, burunda ve özellikle açık yara ve iltihaplı bölgelerde bulunur.",
+      "etiketler": [
+        "staphylococcus-aureus",
+        "patojenler"
+      ]
+    },
+    {
+      "id": "q005",
+      "tip": "coktan_secmeli",
+      "soru": "Fekal kontaminasyon denildiği zaman akla ilk gelen bakteri aşağıdakilerden hangisidir?",
+      "secenekler": [
+        "*Listeria monocytogenes*",
+        "*Escherichia coli*",
+        "*Clostridium botulinum*",
+        "*Staphylococcus aureus*"
+      ],
+      "dogru": 1,
+      "aciklama": "*E. coli* bağırsak florasında bulunur ve fekal kontaminasyonun klasik göstergesidir.",
+      "etiketler": [
+        "escherichia-coli",
+        "kontaminasyon"
+      ]
+    },
+    {
+      "id": "q006",
+      "tip": "coktan_secmeli",
+      "soru": "Aşağıdaki bakterilerden hangisi gıda üzerinde toksin oluşturup, toksinli gıda tüketildiği zaman sağlık açısından risk oluşturur?",
+      "secenekler": [
+        "*Listeria monocytogenes*",
+        "*Escherichia coli*",
+        "*Clostridium botulinum*",
+        "Hiçbiri"
+      ],
+      "dogru": 2,
+      "aciklama": "*C. botulinum* gıdada botulinum toksini üretir; zehirlenme toksinli gıdanın tüketilmesiyle olur (intoksikasyon).",
+      "etiketler": [
+        "clostridium-botulinum",
+        "patojenler"
+      ]
+    },
+    {
+      "id": "q007",
+      "tip": "coktan_secmeli",
+      "soru": "Aşağıdakilerden hangisi gazlı kangrene neden olan bakteridir?",
+      "secenekler": [
+        "*Clostridium perfringens*",
+        "*Escherichia coli*",
+        "*Clostridium botulinum*",
+        "*Staphylococcus aureus*"
+      ],
+      "dogru": 0,
+      "aciklama": "Gazlı kangren etkeni *Clostridium perfringens*'tir.",
+      "etiketler": [
+        "clostridium-perfringens",
+        "patojenler"
+      ]
+    },
+    {
+      "id": "q008",
+      "tip": "coktan_secmeli",
+      "soru": "Hangisi dezenfeksiyon yöntemlerinden biri değildir?",
+      "secenekler": [
+        "Basınçla dezenfeksiyon",
+        "Isıyla dezenfeksiyon",
+        "Radyasyonla dezenfeksiyon",
+        "Kimyasal dezenfeksiyon"
+      ],
+      "dogru": 0,
+      "aciklama": "Dezenfeksiyon ısı, radyasyon ya da kimyasal maddelerle yapılır; basınç bir dezenfeksiyon yöntemi olarak sayılmaz.",
+      "etiketler": [
+        "dezenfeksiyon"
+      ]
+    },
+    {
+      "id": "q009",
+      "tip": "coktan_secmeli",
+      "soru": "HACCP ile ilgili tanımlardan hangisi yanlıştır?",
+      "secenekler": [
+        "Karar ağacı: Belirlenen bir tehlikenin kontrol edileceği aşamanın “kritik kontrol noktası” olup olmadığını bulmak üzere kullanılan mantıksal soru-cevap dizisidir.",
+        "Risk: Sağlık üzerinde olumsuz etki yapma potansiyeli taşıyan biyolojik, fiziksel veya kimyasal ajanlarla ortaya çıkabilen zararlardır.",
+        "Kritik kontrol noktası (CCP): Gıda zincirinde oluşması muhtemel tehlikelerin tespit edilerek önlenebilmesi, kabul edilebilir sınırlara indirilebilmesi ya da ortadan kaldırılabilmesi amacıyla kontrol uygulanabilen işlem basamağıdır.",
+        "Uygunsuzluğun düzeltilmesi: Uygunsuzluğun giderilmesi amacıyla uygun olmayan duruma (ürün, proses, organizasyon) uygulanan önceden belirlenmiş yazılı faaliyettir."
+      ],
+      "dogru": 1,
+      "aciklama": "Verilen tanım “tehlike”nin tanımıdır; risk, tehlikenin ortaya çıkma olasılığı ve etkisinin ciddiyetidir.",
+      "etiketler": [
+        "haccp"
+      ]
+    },
+    {
+      "id": "q010",
+      "tip": "coktan_secmeli",
+      "soru": "“Gıdalarda olabilecek fiziksel, kimyasal, biyolojik ve her türlü zararların bertaraf edilmesi için alınan tedbirler bütünüdür.” Tanımı aşağıdaki kavramlardan hangisini ifade eder?",
+      "secenekler": [
+        "HACCP Hijyeni",
+        "Gıda Güvenliği",
+        "ISO 22000",
+        "Gıda Hijyeni"
+      ],
+      "dogru": 1,
+      "aciklama": "Gıdadaki her türlü zararın bertaraf edilmesi için alınan tedbirlerin bütünü gıda güvenliğidir.",
+      "etiketler": [
+        "temel-kavramlar"
+      ]
+    },
+    {
+      "id": "q011",
+      "tip": "coktan_secmeli",
+      "soru": "Aşağıdaki tanımlardan hangisi İnsan Hakları Evrensel Beyannamesine göre, “Gıda Güvencesi Hakkı”nı ifade eder?",
+      "secenekler": [
+        "Alınan gıdanın sağlıklı olmasının her bir devlet tarafından güvence altına alınması",
+        "Gıdaların sağlıklı olmasının Bakanlık tarafından denetlenerek piyasaya sunumu",
+        "Yeterli gıdaya ulaşabilme hakkı",
+        "Uluslararası Gıda Güvenliği Mutabakatı'na Dahil ülkelerde sağlıklı gıdaya ulaşma hakkı"
+      ],
+      "dogru": 2,
+      "aciklama": "Gıda güvencesi, herkesin yeterli gıdaya ulaşabilme hakkıdır.",
+      "etiketler": [
+        "temel-kavramlar"
+      ]
+    },
+    {
+      "id": "q012",
+      "tip": "coktan_secmeli",
+      "soru": "ISO 22000 ile ilgili tanımlardan hangisi yanlıştır?",
+      "secenekler": [
+        "ISO 22000, Gıda Güvenliği Yönetim Sistemi'nin kurulması esnasında uygulanması gereken şartları tanımlayan ve belgelendirilmesi yapılan standarttır.",
+        "Bu kapsamda yayımlanmış olan kılavuz standartlar da vardır ve bunların tamamı ISO 22000 serisi olarak adlandırılmaktadır.",
+        "HACCP kavramını tamamen kapsayan bir gıda güvenliği standardıdır.",
+        "ISO 9001'in gıda güvenliği sistemi için bir uyarlamasıdır. Dolayısıyla ISO 9001'de yerine ikame edilebilir."
+      ],
+      "dogru": 3,
+      "aciklama": "ISO 22000 ISO 9001 ile uyumlu yapıdadır ama onun yerine geçmez; ikisi ayrı standartlardır.",
+      "etiketler": [
+        "iso-22000"
+      ]
+    },
+    {
+      "id": "q013",
+      "tip": "coktan_secmeli",
+      "soru": "ISO 22000 standardını **kimler uygulayamaz**?",
+      "secenekler": [
+        "Et, balık ve gıda işletmeleri",
+        "Gıda hukuku üzerine çalışan tercüme büroları",
+        "Gıda muhafaza ve dağıtım şirketleri",
+        "Çiftlikler"
+      ],
+      "dogru": 1,
+      "aciklama": "ISO 22000'i gıda zincirindeki (üretimden dağıtıma) kuruluşlar uygular; tercüme bürosu gıda zincirinde yer almaz.",
+      "etiketler": [
+        "iso-22000"
+      ]
+    },
+    {
+      "id": "q014",
+      "tip": "coktan_secmeli",
+      "soru": "Genetiği değiştirilmiş organizmalar (GDO) ile ilgili aşağıdakilerden hangisi yanlıştır?",
+      "secenekler": [
+        "Genetiği değiştirilmiş organizmalar (GDO), organizmanın gen diziliminin değiştirilmesi ya da gen aktarımı ile kendi doğasında bulunmayan bir özellik kazandırılmasıyla oluşan ürünlerdir.",
+        "Bu ürünlerde kullanılan teknolojiye rekombinant DNA teknolojisi denir.",
+        "Bu ürünlere ayrıca transgenik ürünler adı verilemez. Çünkü, doğal yolla da gen aktarımı gerçekleşebilir.",
+        "Bu ürünler, özellikle II. Dünya Savaşından sonra dünya nüfusunun hızla artmaya başlamasına bağlı olarak nüfusun beslenme gereksinimlerinin karşılanması için “Yeşil Devrim” olarak adlandırılan bir gelişmeyle gündeme gelmiştir."
+      ],
+      "dogru": 2,
+      "aciklama": "GDO'lara transgenik ürünler de denir; bu ifade yanlıştır.",
+      "etiketler": [
+        "gdo"
+      ]
+    },
+    {
+      "id": "q015",
+      "tip": "coktan_secmeli",
+      "soru": "Genetiği değiştirilmiş organizmalar (GDO) ile üretilen ürünlerde potansiyel faydalarına ilişkin hangisi yanlıştır?",
+      "secenekler": [
+        "Mikrobiyel açıdan sağlıklı gıda üretimi",
+        "Besin kalitesinin ve sağlığa yönelik faydalarının artırılması",
+        "Meyve ve sebzelerin raf ömrü ve organoleptik kalitelerinin artırılması",
+        "Bitkisel ve hayvansal ürün veriminin artırılması"
+      ],
+      "dogru": 0,
+      "aciklama": "Verim, besin kalitesi ve raf ömrü GDO'nun potansiyel faydaları arasında sayılır; mikrobiyel açıdan sağlıklı gıda üretimi sayılmaz.",
+      "etiketler": [
+        "gdo"
+      ]
+    },
+    {
+      "id": "q016",
+      "tip": "coktan_secmeli",
+      "soru": "Gıda güvenliğinde “ön gereksinim programı” içinde aşağıdaki tanımlardan **hangisi yer almaz**",
+      "secenekler": [
+        "GMP (Good Manufacuring Practice): İyi Üretim Uygulamaları",
+        "GAP (Good Agricultural Practice): İyi Tarım Uygulamaları",
+        "GHP (Good Hygiene Practice): İyi Hijyen Uygulamaları",
+        "GSP (Good Sanitation Practice): İyi Sanitasyon Uygulamaları"
+      ],
+      "dogru": 3,
+      "aciklama": "Cevap anahtarına göre ön gereksinim programları GMP, GAP ve GHP'dir; GSP bu listede yer almaz.",
+      "etiketler": [
+        "on-gereksinim-programlari"
+      ]
+    },
+    {
+      "id": "q017",
+      "tip": "coktan_secmeli",
+      "soru": "Kritik Kontrol Nokta Prosedürlerinin (CCP) belirlenmesindeki tanım aşağıdakilerden hangisidir?",
+      "secenekler": [
+        "CCP; tehlikelerin önlendiği, elemine edildiği, kabul edilen sınırlara indirilebildiği nokta, basamak ve prosedürlerdir.",
+        "CCP; patojenlerin veya ilaç kalıntılarının kabul aşamasında yapılan kontroller ile önlenebilir olduğunu tanımlayan kritik kontrol nokta prosedürüdür.",
+        "CCP; son üründeki patojen ve ilaç kalıntılarının tamamen yok edildiğini tanımlayan prosdürlerdir.",
+        "CCP; gıdalarda tüm mikrobiyel ve kimyasal zararlıların tamamen yok edildiğini ifade eden prosedürlerdir."
+      ],
+      "dogru": 0,
+      "aciklama": "CCP, tehlikenin önlendiği, giderildiği ya da kabul edilebilir sınıra indirildiği nokta, basamak ya da prosedürdür; tamamen yok etmeyi gerektirmez.",
+      "etiketler": [
+        "haccp"
+      ]
+    },
+    {
+      "id": "q018",
+      "tip": "coktan_secmeli",
+      "soru": "Mikroorganizmaların çevreye ve cansız materyale bulaşmasına ne ad verilir?",
+      "secenekler": [
+        "Kontaminasyon",
+        "Enfeksiyon",
+        "İntoksikasyon",
+        "İdentifikasyon"
+      ],
+      "dogru": 0,
+      "aciklama": "Mikroorganizmanın çevreye ve cansız materyale bulaşması kontaminasyondur; canlıya bulaşması ise enfeksiyondur.",
+      "etiketler": [
+        "kontaminasyon"
+      ]
+    },
+    {
+      "id": "q019",
+      "tip": "coktan_secmeli",
+      "soru": "Aşağıdaki bakterilerden hangisi biyoterörizm bakımından risk taşımaktadır?",
+      "secenekler": [
+        "*Listeria monocytogenes*",
+        "*Escherichia coli*",
+        "*Clostridium botulinum*",
+        "*Shigella*"
+      ],
+      "dogru": 2,
+      "aciklama": "Botulinum toksini bilinen en güçlü toksinlerdendir ve biyoterörizm ajanı olarak risk taşır.",
+      "etiketler": [
+        "clostridium-botulinum",
+        "patojenler"
+      ]
+    },
+    {
+      "id": "q020",
+      "tip": "coktan_secmeli",
+      "soru": "Aşağıdaki bakterilerden hangisi gıda işletmelerinde izole edildiği zaman, hijyen eksikliğinin göstergesi olarak kabul edilir?",
+      "secenekler": [
+        "*Listeria monocytogenes*",
+        "*Escherichia coli*",
+        "*Clostridium perfringens*",
+        "*Staphylococcus aureus*"
+      ],
+      "dogru": 3,
+      "aciklama": "Cevap anahtarına göre doğru şık *S. aureus*'tur: insan derisi ve burnunda bulunduğu için gıdada bulunması personel hijyeni eksikliğini gösterir.",
+      "etiketler": [
+        "staphylococcus-aureus",
+        "hijyen"
+      ]
+    },
+    {
+      "id": "q021",
+      "tip": "coktan_secmeli",
+      "soru": "*Listeria monocytogenes* ile ilgili aşağıdaki ifadelerden hangisi YANLIŞTIR?",
+      "secenekler": [
+        "Buzdolabı sıcaklığında gelişebilir.",
+        "Doğada yaygın olarak bulunur.",
+        "Bu bakteri açısından en riskli gıda tüketime hazır gıdalardır.",
+        "Tüketime hazır gıdaların 25 gramında bulunmasına izin verilir."
+      ],
+      "dogru": 3,
+      "aciklama": "Tüketime hazır gıdaların 25 gramında *L. monocytogenes* bulunmamalıdır; bakteri buzdolabı sıcaklığında da gelişebilir.",
+      "etiketler": [
+        "listeria",
+        "patojenler"
+      ]
+    },
+    {
+      "id": "q022",
+      "tip": "coktan_secmeli",
+      "soru": "Mikroorganizmaların canlıya bulaşmasına ne ad verilir?",
+      "secenekler": [
+        "Kontaminasyon",
+        "Enfeksiyon",
+        "İntoksikasyon",
+        "İdentifikasyon"
+      ],
+      "dogru": 1,
+      "aciklama": "Mikroorganizmanın canlıya bulaşması enfeksiyondur; çevreye ve cansız materyale bulaşması kontaminasyondur.",
+      "etiketler": [
+        "kontaminasyon"
+      ]
+    }
+  ]
+}

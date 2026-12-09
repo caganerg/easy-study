@@ -225,5 +225,63 @@
     "ciktilar": [],
     "tasindi": false,
     "tarih": "2026-12-07"
+  },
+  {
+    "id": "1noDRav2zHAJMgKuaTfZ1FJqn-yHwnwqN",
+    "ad": "IMG-20261209-WA0003.jpg",
+    "deste": "gida-guvenligi-cikmislar",
+    "ders": "Gıda Güvenliği",
+    "sorular": [
+      "q001",
+      "q002",
+      "q003",
+      "q004",
+      "q005",
+      "q006",
+      "q007",
+      "q008",
+      "q009",
+      "q010",
+      "q011"
+    ],
+    "ciktilar": [],
+    "tasindi": false,
+    "tarih": "2026-12-09",
+    "not": "Sınav 1-11. sorular."
+  },
+  {
+    "id": "1LITCM8fvdhsUDEcy54syXbzjxd3Gfh1S",
+    "ad": "IMG-20261209-WA0005.jpg",
+    "deste": "gida-guvenligi-cikmislar",
+    "ders": "Gıda Güvenliği",
+    "sorular": [
+      "q012",
+      "q013",
+      "q014",
+      "q015",
+      "q016",
+      "q017",
+      "q018",
+      "q019",
+      "q020"
+    ],
+    "ciktilar": [],
+    "tasindi": false,
+    "tarih": "2026-12-09",
+    "not": "Sınav 12-20. sorular; 21 ve 22. soruların başı ve a şıkkı fotoğrafta kesik olduğu için eklenmedi."
+  },
+  {
+    "id": "1gadVKhs2LVmjNJumESinrV4F0wHlQE_8",
+    "ad": "IMG-20261209-WA0004.jpg",
+    "deste": "gida-guvenligi-cikmislar",
+    "ders": "Gıda Güvenliği",
+    "sorular": [
+      "q021",
+      "q022"
+    ],
+    "ciktilar": [],
+    "tasindi": false,
+    "tarih": "2026-12-09",
+    "not": "Sınav 23-24. sorular; 25. soru 1. sorunun aynısı olduğu için eklenmedi."
   }
 ]
