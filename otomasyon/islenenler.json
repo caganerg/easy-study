@@ -100,83 +100,6 @@
     "tarih": "2026-12-01"
   },
   {
-    "id": "1vU-IfMId61OHRl_Zei_jwiIS5AJ3yCBb",
-    "ad": "Tarla Bitkileri Hastalıkları sunu - Atkinson Next (133-son).pdf",
-    "deste": "tarla-bitkileri-genel-hastaliklari",
-    "ders": "Tarla Bitkileri Genel Hastalıkları",
-    "hafta": 10,
-    "sayfalar": "1-26",
-    "ciktilar": [
-      "Tarla Bitkileri Genel Hastalıkları – Hafta 10 – Kök Çürüklükleri – Slaytlar.pdf",
-      "Tarla Bitkileri Genel Hastalıkları – Hafta 10 – Kök Çürüklükleri – Özet.pdf"
-    ],
-    "tasindi": false,
-    "tarih": "2026-12-02"
-  },
-  {
-    "id": "1WWNTcb5BWj9VQIiTYQ8UrngqOVijVJka",
-    "ad": "Tarla Bitkileri Hastalıkları 10. Hafta.pdf",
-    "deste": "tarla-bitkileri-genel-hastaliklari",
-    "ders": "Tarla Bitkileri Genel Hastalıkları",
-    "hafta": 10,
-    "not": "Ana sunudaki (1vU-IfMId61OHRl_Zei_jwiIS5AJ3yCBb) 1-26. sayfalarla aynı; 10. hafta zaten işlendi, tekrar işlenmedi.",
-    "ciktilar": [],
-    "tasindi": false,
-    "tarih": "2026-12-02"
-  },
-  {
-    "id": "14TioM6FcJC_KpjioKBBa_c9n8nF1M1Is",
-    "ad": "Tarla Bitkileri Hastalıkları 11. Hafta.pdf",
-    "deste": "tarla-bitkileri-genel-hastaliklari",
-    "ders": "Tarla Bitkileri Genel Hastalıkları",
-    "hafta": 11,
-    "ciktilar": [
-      "Tarla Bitkileri Genel Hastalıkları – Hafta 11 – Çavdar Mahmuzu, Yulaf ve Yonca Hastalıkları – Slaytlar.pdf",
-      "Tarla Bitkileri Genel Hastalıkları – Hafta 11 – Çavdar Mahmuzu, Yulaf ve Yonca Hastalıkları – Özet.pdf"
-    ],
-    "tasindi": false,
-    "tarih": "2026-12-04"
-  },
-  {
-    "id": "1xtY3oaoikN1r0C3OfAcRt4dL6xB4iSuo",
-    "ad": "12. Agrobacterium tumefaciens tarafından bitkilerde tümör oluşumunun moleküler mekanizması.ppt",
-    "deste": "molekuler-biyoloji",
-    "ders": "Moleküler Biyoloji",
-    "hafta": 12,
-    "ciktilar": [
-      "Moleküler Biyoloji – Hafta 12 – Agrobacterium ile Tümör Oluşumunun Moleküler Mekanizması – Slaytlar.pdf",
-      "Moleküler Biyoloji – Hafta 12 – Agrobacterium ile Tümör Oluşumunun Moleküler Mekanizması – Özet.pdf"
-    ],
-    "tasindi": false,
-    "tarih": "2026-12-07"
-  },
-  {
-    "id": "1rW8MzsM3mggnfGAxt7l8RxXHx9L9jajx",
-    "ad": "13. Agrobacterium tumefaciens aracılığıyla bitkilere gen aktarımı.ppt",
-    "deste": "molekuler-biyoloji",
-    "ders": "Moleküler Biyoloji",
-    "hafta": 13,
-    "ciktilar": [
-      "Moleküler Biyoloji – Hafta 13 – Agrobacterium Aracılığıyla Bitkilere Gen Aktarımı – Slaytlar.pdf",
-      "Moleküler Biyoloji – Hafta 13 – Agrobacterium Aracılığıyla Bitkilere Gen Aktarımı – Özet.pdf"
-    ],
-    "tasindi": false,
-    "tarih": "2026-12-07"
-  },
-  {
-    "id": "1dhAne4yNuxK3JP0qPgKcFg7NQa1AnM2A",
-    "ad": "14. Doğrudan gen aktarım teknikleri ile bitkilere gen aktarımı.ppt",
-    "deste": "molekuler-biyoloji",
-    "ders": "Moleküler Biyoloji",
-    "hafta": 14,
-    "ciktilar": [
-      "Moleküler Biyoloji – Hafta 14 – Doğrudan Gen Aktarım Teknikleri – Slaytlar.pdf",
-      "Moleküler Biyoloji – Hafta 14 – Doğrudan Gen Aktarım Teknikleri – Özet.pdf"
-    ],
-    "tasindi": false,
-    "tarih": "2026-12-07"
-  },
-  {
     "id": "1SDJ9GaFNbw1f9Ym-5D83AiszyJxwvPFc",
     "ad": "Ekran Görüntüsü_20261206_154947.png",
     "deste": "bit-final",
@@ -283,18 +206,5 @@
     "tasindi": false,
     "tarih": "2026-12-09",
     "not": "Sınav 23-24. sorular; 25. soru 1. sorunun aynısı olduğu için eklenmedi."
-  },
-  {
-    "id": "1wVtW4e9_ifpIZO0EHDq2la3vynEz78Na",
-    "ad": "Tarla Bitkileri Hastalıkları 12. Hafta.pdf",
-    "deste": "tarla-bitkileri-genel-hastaliklari",
-    "ders": "Tarla Bitkileri Genel Hastalıkları",
-    "hafta": 12,
-    "ciktilar": [
-      "Tarla Bitkileri Genel Hastalıkları – Hafta 12 – Patates Hastalıkları – Slaytlar.pdf",
-      "Tarla Bitkileri Genel Hastalıkları – Hafta 12 – Patates Hastalıkları – Özet.pdf"
-    ],
-    "tasindi": false,
-    "tarih": "2026-12-11"
   }
 ]
