@@ -4,12 +4,14 @@ Bu belge, ders çalışma uygulamasına soru destesi üretecek yapay zeka için 
 
 Makine tarafından okunabilir şema: [`sema/deste.schema.json`](sema/deste.schema.json) (JSON Schema, draft 2020-12). Şemanın ifade edemediği kurallar aşağıda [“Şemanın denetleyemediği kurallar”](#şemanın-denetleyemediği-kurallar) başlığında yazılıdır; onlara da uyulmalıdır.
 
+Elle kullanım için hazır prompt şablonları ayrı dosyadadır: [`SORU_SABLONLARI.md`](SORU_SABLONLARI.md).
+
 ---
 
-## 1. Çıktı biçimi
+## 1. Dosya biçimi
 
-- Çıktı **yalnızca geçerli JSON** olmalıdır: tek bir JSON nesnesi.
-- Yorum (`//`, `/* */`), markdown kod bloğu (```` ``` ````), açıklama metni, sondaki virgül **olmamalıdır**.
+- Deste dosyası (`public/desteler/*.json`) **yalnızca geçerli JSON** içerir: tek bir JSON nesnesi.
+- Dosyada yorum (`//`, `/* */`), markdown kod bloğu (```` ``` ````), açıklama metni, sondaki virgül **olmamalıdır**.
 - Kodlama UTF-8'dir. Türkçe karakterler (ç, ğ, ı, İ, ö, ş, ü) doğrudan yazılır; `ç` gibi kaçış dizisi gerekmez.
 - Metinlerde çift tırnak gerekiyorsa `\"` ile kaçırılır ya da “Türkçe tırnak” kullanılır.
 
@@ -84,7 +86,7 @@ JSON'da satır sonu iki karakterlik `\n` kaçış dizisiyle yazılır; metnin i�
 Soruya (her tipte) ve çoktan seçmeli şıklara görsel eklenebilir. Görsel nesnesi:
 
 ```json
-{ "dosya": "bugday-temel/basak.webp", "alt": "Kılçıklı buğday başağı" }
+{ "dosya": "bugday-temel/basak.jpg", "alt": "Kılçıklı buğday başağı" }
 ```
 
 | Alan | Zorunlu | Kural |
@@ -101,7 +103,7 @@ Başka alan yazılmaz (hata sayılır).
   "id": "q010",
   "tip": "coktan_secmeli",
   "soru": "Görseldeki başak hangi bitkiye aittir?",
-  "gorsel": { "dosya": "tahillar/basak-1.webp", "alt": "Kılçıklı, sık daneli bir tahıl başağı" },
+  "gorsel": { "dosya": "tahillar/basak-1.jpg", "alt": "Kılçıklı, sık daneli bir tahıl başağı" },
   "secenekler": ["Buğday", "Arpa", "Çavdar", "Yulaf"],
   "dogru": 0,
   "aciklama": "…"
@@ -116,10 +118,10 @@ Başka alan yazılmaz (hata sayılır).
   "tip": "coktan_secmeli",
   "soru": "Hangisi buğday başağıdır?",
   "secenekler": [
-    { "gorsel": { "dosya": "tahillar/basak-1.webp", "alt": "Başak A" } },
-    { "gorsel": { "dosya": "tahillar/basak-2.webp", "alt": "Başak B" } },
-    { "gorsel": { "dosya": "tahillar/basak-3.webp", "alt": "Başak C" } },
-    { "gorsel": { "dosya": "tahillar/basak-4.webp", "alt": "Başak D" } }
+    { "gorsel": { "dosya": "tahillar/basak-1.jpg", "alt": "Başak A" } },
+    { "gorsel": { "dosya": "tahillar/basak-2.jpg", "alt": "Başak B" } },
+    { "gorsel": { "dosya": "tahillar/basak-3.jpg", "alt": "Başak C" } },
+    { "gorsel": { "dosya": "tahillar/basak-4.jpg", "alt": "Başak D" } }
   ],
   "dogru": 0,
   "aciklama": "…"
@@ -131,8 +133,8 @@ Kurallar:
 - Görsel dosyası **gerçekten var olmalı**; yapay zeka görsel üretmez, yalnızca kullanıcının verdiği dosya adlarını kullanır. Dosya adı bilinmiyorsa görselli soru yazılmaz.
 - Görselli şıklarda `alt` metinleri “Başak A”, “Başak B” gibi **tarafsız** olmalı; görseli betimleyen alt metin doğru şıkkı ele verebilir.
 - Görselleri deste id'siyle aynı adlı bir alt klasörde toplayın (`gorseller/<deste-id>/…`).
-- Dosyalar küçük tutulmalı: genişlik en fazla ~1200 px, tercihen `webp`, 500 KB'tan küçük (büyükse `bun run dogrula` uyarı verir).
-- Uygulama görselleri önbelleğe alır. Bir görseli değiştirirken **dosya adını da değiştirin** (ör. `basak-1-v2.webp`); aynı adla yüklenen yeni içerik, daha önce görmüş cihazlarda eski haliyle görünmeye devam eder.
+- Biçim: fotoğraf için `jpg`, çizim ve ekran görüntüsü için `png` (`otomasyon/kirp.py` bu ikisini üretir). Genişlik en fazla ~1200 px, boyut 500 KB'tan küçük (büyükse `bun run dogrula` uyarı verir).
+- Uygulama görselleri önbelleğe alır. Bir görseli değiştirirken **dosya adını da değiştirin** (ör. `basak-1-v2.jpg`); aynı adla yüklenen yeni içerik, daha önce görmüş cihazlarda eski haliyle görünmeye devam eder.
 
 ## 4. Soru tipleri
 
@@ -275,63 +277,15 @@ Bunlar `sema/deste.schema.json` ile ifade edilemez ama uygulama ve `bun run dogr
 
 Kodda değişiklik gerekmez.
 
-## 10. Hazır prompt şablonları
+## 10. Kendi kendini denetleme listesi (üretimden sonra)
 
-### Yeni deste
-
-> Aşağıdaki ders notlarından, `SORU_FORMATI.md` dosyasındaki kurallara birebir uyan bir deste üret.
->
-> - Deste id'si: `<deste-id>`, başlık: `<Başlık>`, ders: `<Ders adı>`
-> - **15 çoktan seçmeli** (4 şıklı, doğru şık konumları dengeli), **10 doğru/yanlış** (yaklaşık yarısı `true`), **10 boşluk doldurma** (en az 2'si çok boşluklu) soru.
-> - Sıra: önce çoktan seçmeli, sonra doğru/yanlış, sonra boşluk. id'ler `q001`'den başlayıp kesintisiz artsın.
-> - Her soruya kısa bir `aciklama` ve 1–2 konu `etiketler`i ekle.
-> - Çıktı yalnızca geçerli JSON olsun; markdown kod bloğu, yorum ya da açıklama yazma.
->
-> Ders notları:
-> ```
-> <notlar>
-> ```
-
-### Mevcut desteye ekleme
-
-> Aşağıdaki mevcut desteye, `SORU_FORMATI.md` kurallarına uyarak ekte verdiğim notlardan **N yeni soru** ekle (tip dağılımı: …). Var olan soruları ve id'lerini **değiştirme**; yeni id'ler en büyük mevcut id'den devam etsin. Mevcut sorularla aynı bilgiyi tekrar soran soru yazma. Çıktı olarak **tüm destenin** güncel halini yalnızca geçerli JSON olarak ver.
->
-> Mevcut deste:
-> ```json
-> <deste JSON>
-> ```
->
-> Notlar:
-> ```
-> <notlar>
-> ```
-
-### Bu haftanın soruları (haftalı deste)
-
-> `SORU_FORMATI.md` kurallarına uyarak aşağıdaki notlardan `public/desteler/<dosya>.json` destesine **<N>. hafta** için soru ekle.
->
-> - Konu: `<haftanın konusu>` — `haftalar` listesine `{ "hafta": <N>, "konu": "…" }` ekle (varsa güncelleme).
-> - **8 çoktan seçmeli**, **6 doğru/yanlış**, **6 boşluk doldurma** soru; her birinde `"hafta": <N>`.
-> - Var olan soruları ve id'lerini **değiştirme**; yeni id'ler en büyük mevcut id'den devam etsin. Önceki haftalarla aynı bilgiyi tekrar soran soru yazma.
-> - Her soruya kısa bir `aciklama` ve 1–2 konu `etiketler`i ekle.
-> - Bitince `bun run dogrula` çalıştır; `0 hata` görmeden bitirme.
->
-> Notlar:
-> ```
-> <notlar>
-> ```
-
-Deste henüz yoksa önce “Yeni deste” şablonuyla `haftalar` ve `"hafta": 1` içeren bir deste oluşturulur ve `index.json`'a eklenir.
-
-### Kendi kendini denetleme listesi (üretimden sonra)
-
-- [ ] Çıktı tek bir JSON nesnesi; yorum/kod bloğu yok.
+- [ ] Deste dosyası tek bir JSON nesnesi; yorum/kod bloğu yok.
 - [ ] `surum` = 1, deste `id` biçimi doğru.
-- [ ] Soru id'leri `q001`'den sıralı ve benzersiz.
+- [ ] Soru id'leri sıralı (`q001`, `q002`, …) ve benzersiz; yeni id'ler en büyük mevcut id'den devam ediyor.
 - [ ] Her `coktan_secmeli`de `dogru` < şık sayısı; şıklar farklı; “hepsi/hiçbiri” yok.
 - [ ] Her `bosluk`ta `___` sayısı = `cevaplar` uzunluğu; `cevaplar` dizi dizisi.
 - [ ] Her `dogru_yanlis`te `dogru` tırnaksız `true`/`false`.
 - [ ] Her soruda `aciklama` var.
 - [ ] Öncüllü sorularda her öncül ayrı satırda (`\n`), öncüllerden sonra boş satır (`\n\n`).
-- [ ] Görsel varsa: `dosya` verilen dosya adlarından biri, `alt` dolu ve cevabı ele vermiyor.
+- [ ] Görsel varsa: `dosya` `gorseller/` altında var olan bir dosya, `alt` dolu ve cevabı ele vermiyor.
 - [ ] Haftalı destede her soruda `hafta` var ve her hafta `haftalar` listesinde konusuyla yazılı.

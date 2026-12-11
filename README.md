@@ -77,7 +77,7 @@ Kod değişikliği gerekmez.
 
 **Haftalık desteler:** Sorulara `"hafta": 1`, `"hafta": 2`… yazılırsa deste açıldığında haftalar ayrı klasörler gibi listelenir; her hafta tek başına ya da **Tüm haftalar** ile karışık çözülebilir. Yeni haftanın soruları aynı dosyanın sonuna eklenir (bkz. [`SORU_FORMATI.md`](SORU_FORMATI.md) → Haftalık desteler).
 
-Format ayrıntıları ve yapay zekaya soru ürettirmek için hazır prompt: [`SORU_FORMATI.md`](SORU_FORMATI.md). JSON Şeması: [`sema/deste.schema.json`](sema/deste.schema.json).
+Format ayrıntıları: [`SORU_FORMATI.md`](SORU_FORMATI.md). Yapay zekaya elle soru ürettirmek için hazır prompt: [`SORU_SABLONLARI.md`](SORU_SABLONLARI.md). JSON Şeması: [`sema/deste.schema.json`](sema/deste.schema.json).
 
 Yeni sorular, internet varken uygulama açıldığında otomatik gelir (desteler önce ağdan, yoksa önbellekten yüklenir). Uygulamanın kendisi güncellendiğinde ekranın altında **“Güncelleme var – Yenile”** çıkar.
 

@@ -19,7 +19,6 @@ bun install --frozen-lockfile
 - **Klasör notları:** bir alt klasörde `CLAUDE.md` (ya da başka bir `.md`) notu varsa, o klasördeki dosyaları işlemeden **önce** notu oku. Not, o klasör için bu belgedeki varsayılanlardan önce gelir (hangi dosya türlerinin alınacağı, hangi çıktıların üretileceği). Notun kendisi girdi değildir: işleme, taşıma, `islenenler.json`'a yazma. Not "yalnızca soru" diyorsa **§10'u** uygula.
 - **İşlenmiş sayılanlar** (atla):
   - id'si `otomasyon/islenenler.json` içinde olanlar,
-  - **Orijinaller** klasöründekiler (id `1Ugp0kPLv_7ue8a0vBrAHDGc_yeoMrBte`),
   - bu rutinin ürettiği çıktılar (adı ` – Slaytlar.pdf` ya da ` – Özet.pdf` ile bitenler).
 - Yeni dosya yoksa hiçbir şey yapma, commit atma; tek satırlık "yeni dosya yok" raporu ver.
 - Birden fazla yeni dosya varsa her birini ayrı ayrı, eskiden yeniye işle.
@@ -29,7 +28,12 @@ bun install --frozen-lockfile
 - **Ders adı:** dosya `Dersler/<Ders adı>/` altındaysa o alt klasörün adı. Doğrudan `Dersler` içindeyse dosya adından ve slayt içeriğinden çıkar; `public/desteler/index.json`'daki mevcut ders adlarından biriyle eşleşiyorsa **aynı yazımı** kullan. Emin olamıyorsan dosyayı işleme, raporda nedenini yaz.
 - **Hafta:** dosya adında ya da kapak slaytında hafta numarası (`3. hafta`, `Hafta 3`, `H3`, `hafta3` …) varsa onu kullan. Yoksa o dersin destesindeki en büyük `hafta` + 1; deste yoksa 1.
 - **Konu:** slaytların ana başlığı; kısa ve düzgün yazımlı.
-- Aynı ders ve hafta zaten destede varsa önce dosyanın **daha önce işlenmiş bir girdinin yeniden yüklenmiş hali** olup olmadığına bak: `islenenler.json`'daki aynı ders ve haftanın orijinalini indirip sayfa sayısını ve sayfa metinlerini karşılaştır. Aynıysa işleme (PDF üretme, soru ekleme); yalnızca `islenenler.json`'a `"ciktilar": []` ve hangi kaydın kopyası olduğunu söyleyen bir `"not"` ile ekle, commit/push et ve raporda belirt. Farklıysa (aynı haftanın ikinci dosyası) soruları aynı haftaya ekle, önceki sorularla aynı bilgiyi tekrar sorma, `haftalar` konusunu gerekirse birleştir.
+- Aynı ders ve hafta zaten destede varsa önce dosyanın **daha önce işlenmiş bir girdinin yeniden yüklenmiş hali** olup olmadığına bak. İşlenmiş orijinaller Drive'dan ve `islenenler.json`'dan silinmiş olabilir; onları arama. Karşılaştırma sırası:
+  1. Drive'da o hafta için ` – Slaytlar.pdf` duruyorsa: sayfa başlıkları ve sırası yeni dosyanınkiyle örtüşüyorsa kopyadır.
+  2. Yoksa: yeni dosyanın konusunu ve içeriğini destedeki o haftanın `haftalar` konusu ve sorularıyla karşılaştır. Soruların çoğu yeni dosyadan cevaplanabiliyor ve yeni dosyada yeni bir konu yoksa kopyadır.
+  3. Emin olamıyorsan kopya say.
+
+  Kopyaysa işleme (PDF üretme, soru ekleme); yalnızca `islenenler.json`'a `"ciktilar": []` ve neyle karşılaştırıldığını söyleyen bir `"not"` ile ekle, commit/push et ve raporda belirt. Farklıysa (aynı haftanın ikinci dosyası) soruları aynı haftaya ekle, önceki sorularla aynı bilgiyi tekrar sorma, `haftalar` konusunu gerekirse birleştir.
 
 ## 3. İçeriği çıkar
 
@@ -87,12 +91,12 @@ Aynı komutla derle: çıktı adı `<Ders> – Hafta NN – <Konu> – Özet.pdf
 
 ## 6. Sorular (easy-study)
 
-`SORU_FORMATI.md`'yi baştan sona oku ve **birebir uy**. Özellikle 5. bölüm (haftalık desteler), 7. bölüm (içerik kuralları) ve 10. bölümdeki "Bu haftanın soruları" şablonu:
+`SORU_FORMATI.md`'yi baştan sona oku ve **birebir uy**; özellikle 5. bölüm (haftalık desteler) ve 7. bölüm (içerik kuralları). Haftalık soru sayıları ve düzeni yalnızca aşağıdadır. `SORU_SABLONLARI.md` elle kullanım içindir; bu rutin için okuma.
 
 - Her ders tek deste dosyası: `public/desteler/<ders-id>.json`; `ders-id` ders adının Türkçe karaktersiz küçük harf-tire hali (ör. `tarla-bitkileri`). Deste yoksa yeni deste olarak oluştur ve `index.json`'a ekle.
 - O hafta için **8 çoktan seçmeli, 6 doğru/yanlış, 6 boşluk doldurma**; her birinde `"hafta": N`, `aciklama` ve 1–2 `etiketler`.
 - `haftalar` listesine `{ "hafta": N, "konu": "…" }` ekle, artan sırada.
-- Mevcut soru ve id'lere dokunma; id'ler en büyük mevcut numaradan devam eder.
+- Mevcut soru ve id'lere dokunma; id'ler en büyük mevcut numaradan devam eder. Önceki haftalarla aynı bilgiyi tekrar sorma.
 - Her sorunun cevabını slayt içeriğiyle tek tek doğrula.
 - **Görselli soru** (isteğe bağlı, haftada en fazla 3): bilgi yalnızca bir diyagramda, fotoğrafta ya da şekilde varsa (ör. bir organın yerini, bir hastalık belirtisini tanıma) görselli soru yaz. Görsel, haftalık soru sayısına dahildir. Kurallar [§6.1](#61-soru-görselleri)'de.
 
@@ -117,7 +121,7 @@ Biçim `SORU_FORMATI.md` → **Görseller** başlığındadır (soruya `gorsel`,
    python3 otomasyon/kirp.py <kaynak> public/desteler/gorseller/<deste-id>/<ad>.png x0 y0 x1 y1
    ```
 
-   Koordinatlar kaynağın pikselleridir (PDF kaynakta `--sayfa N`, 150 dpi). Fotoğraf için `.jpg`, çizim ve ekran görüntüsü için `.png`. Çıktıyı Read ile aç ve gözle kontrol et; gerekirse koordinatları düzeltip yeniden kırp.
+   Koordinatlar kaynağın pikselleridir (PDF kaynakta `--sayfa N`, 150 dpi). Fotoğraf için `.jpg`, çizim ve ekran görüntüsü için `.png`; başka biçim kullanma. Çıktıyı Read ile aç ve gözle kontrol et; gerekirse koordinatları düzeltip yeniden kırp.
 3. **Dosya adı:** küçük harf, rakam, tire; Türkçe karakter ve boşluk yok. Slayt sorularında `h<NN>-<kısa-ad>` (ör. `h03-basak-yapisi.png`), §10'da `<id>-soru.png`, `<id>-a.png`, `<id>-b.png` … (`<id>` soru id'si). Var olan bir görselin üzerine yazma; aynı ad varsa sonuna `-2` ekle.
 4. **Cevabı ele verme:** kırpılan bölgede doğru cevabı gösteren etiket, ok, başlık, açıklama yazısı ya da **seçili işaret** (§10 ekran görüntülerindeki dolu yuvarlak/kutu, renkli vurgu) kalmamalı. Şık görsellerinde şık harfini (a., b., …) de dışarıda bırak. Dışarıda bırakılamıyorsa o soruyu görselli yazma.
 5. **`alt`:** kısa ve tarafsız. Soru görselinde neyin göründüğünü cevabı söylemeden betimle; şık görsellerinde "Şekil A", "Şekil B" … yaz.
