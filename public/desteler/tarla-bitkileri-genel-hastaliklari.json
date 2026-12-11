@@ -12,6 +12,10 @@
     {
       "hafta": 11,
       "konu": "Çavdar mahmuzu, yulaf ve yonca hastalıkları"
+    },
+    {
+      "hafta": 12,
+      "konu": "Patates hastalıkları"
     }
   ],
   "sorular": [
@@ -641,6 +645,329 @@
         "mucadele"
       ],
       "hafta": 11
+    },
+    {
+      "id": "q041",
+      "tip": "coktan_secmeli",
+      "soru": "Görseldeki yumrularda görülen iri, karnabahar benzeri siğiller hangi hastalığın belirtisidir?",
+      "gorsel": {
+        "dosya": "tarla-bitkileri-genel-hastaliklari/h12-sigil-yumrular.jpg",
+        "alt": "Üzerinde iri, pürüzlü kitleler bulunan patates yumruları"
+      },
+      "secenekler": [
+        "Tozlu uyuz",
+        "Patates siğil hastalığı",
+        "Patates mildiyösü",
+        "Depo çürüklüğü"
+      ],
+      "dogru": 1,
+      "aciklama": "Patates siğil hastalığında (*Synchytrium endobioticum*) yumrularda karnabahar benzeri siğiller oluşur; önce beyaz-yeşil, sonra siyah-kahverengi olur.",
+      "etiketler": [
+        "sigil"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q042",
+      "tip": "coktan_secmeli",
+      "soru": "Görseldeki yumrunun kabuğunda görülen küçük, yuvarlak, kahverengi kabarık lekeler hangi etmene aittir?",
+      "gorsel": {
+        "dosya": "tarla-bitkileri-genel-hastaliklari/h12-tozlu-uyuz-yumru.jpg",
+        "alt": "Kabuğunda çok sayıda küçük kahverengi kabarık leke bulunan patates yumrusu"
+      },
+      "secenekler": [
+        "*Phytophthora infestans*",
+        "*Synchytrium endobioticum*",
+        "*Peronospora trifoliorum*",
+        "*Spongospora subterranea*"
+      ],
+      "dogru": 3,
+      "aciklama": "Tozlu uyuzda (*Spongospora subterranea*) yumruda 2–4 mm açık kahve lekeler zamanla siğil görünüşü alır ve içindeki tozlu spor kitleleri serbest kalır.",
+      "etiketler": [
+        "tozlu-uyuz"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q043",
+      "tip": "coktan_secmeli",
+      "soru": "Patates mildiyösü ülkemizde en çok hangi bölgede yaygındır?",
+      "secenekler": [
+        "Karadeniz",
+        "Ege",
+        "Akdeniz",
+        "Güneydoğu Anadolu"
+      ],
+      "dogru": 0,
+      "aciklama": "Hastalık ülkemizde daha çok Karadeniz'de yaygındır; Bolu, Ordu, Trabzon, Gümüşhane, Rize ve Çorum'da her yıl görülebilir.",
+      "etiketler": [
+        "patates-mildiyosu",
+        "epidemiyoloji"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q044",
+      "tip": "coktan_secmeli",
+      "soru": "Patates mildiyösünde çimlenme ve penetrasyon için yaprağın en az ne kadar süre ıslak kalması gerekir?",
+      "secenekler": [
+        "1 saat",
+        "10 saat",
+        "4 saat",
+        "24 saat"
+      ],
+      "dogru": 2,
+      "aciklama": "Çimlenme ve penetrasyon için yaprağın 4 saat ıslak kalması gerekir. 10 saat ise sporangium oluşumu ve enfeksiyon için gereken yaprak ıslaklık süresidir.",
+      "etiketler": [
+        "patates-mildiyosu",
+        "epidemiyoloji"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q045",
+      "tip": "coktan_secmeli",
+      "soru": "Patates mildiyösünde zoosporlar daha yaşlı yumruların depo parankimasına nereden girer?",
+      "secenekler": [
+        "Doğrudan epidermisten",
+        "Kapanmamış lentisellerden",
+        "Kılcal köklerden",
+        "Gövdedeki stomalardan"
+      ],
+      "dogru": 1,
+      "aciklama": "Zoosporlar genç yumruya epidermisten, daha yaşlı yumrulara ise henüz kapanmamış lentisellerden veya kordonlardan girer.",
+      "etiketler": [
+        "patates-mildiyosu"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q046",
+      "tip": "coktan_secmeli",
+      "soru": "Patates mildiyösünde depo sıcaklığı yaklaşık kaç °C olursa yeni enfeksiyonlar oluşmaz?",
+      "secenekler": [
+        "4 °C",
+        "15 °C",
+        "10 °C",
+        "25 °C"
+      ],
+      "dogru": 0,
+      "aciklama": "Depo sıcaklığı 4 °C civarında olursa depoda yeni enfeksiyonlar oluşmaz.",
+      "etiketler": [
+        "patates-mildiyosu",
+        "mucadele"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q047",
+      "tip": "coktan_secmeli",
+      "soru": "Patates tozlu uyuz hastalığının en önemli zararı hangisidir?",
+      "secenekler": [
+        "Verimi %70'e kadar düşürmesi",
+        "Yaprakları erken döktürmesi",
+        "Tarlanın tarıma kapatılması",
+        "Yumrunun pazar değerini düşürmesi"
+      ],
+      "dogru": 3,
+      "aciklama": "Tozlu uyuzun verime etkisi fazla değildir; yumrunun görünüşünü bozduğu için pazar değerini azaltır ya da ortadan kaldırır.",
+      "etiketler": [
+        "tozlu-uyuz"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q048",
+      "tip": "coktan_secmeli",
+      "soru": "Patates siğil hastalığı etmeninin dayanıklı formunun toprakta en az kaç yıl canlı kalabildiği rapor edilmiştir?",
+      "secenekler": [
+        "10 yıl",
+        "20 yıl",
+        "40 yıl",
+        "5 yıl"
+      ],
+      "dogru": 2,
+      "aciklama": "*Synchytrium endobioticum*'un dayanıklı formu toprakta en az 40 yıl canlı kalabilir. Tozlu uyuzun istirahat sporları ise 10 yıl canlı kalır.",
+      "etiketler": [
+        "sigil"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q049",
+      "tip": "dogru_yanlis",
+      "soru": "Patates mildiyösünde yumrudaki hasta doku ile sağlam doku arasında kesin bir ayırıcı çizgi bulunur.",
+      "dogru": false,
+      "aciklama": "Lekelerin altındaki doku yumrunun ortasına kadar kahverengileşir; hasta ile sağlam doku arasında kesin bir ayırıcı çizgi yoktur.",
+      "etiketler": [
+        "patates-mildiyosu"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q050",
+      "tip": "dogru_yanlis",
+      "soru": "*Phytophthora infestans* tarlada kalan yumrular içinde misel halinde kışlayabilir.",
+      "dogru": true,
+      "aciklama": "Etmen tarlada kalan yumrularda misel halinde kışlar; bu yüzden hastalıklı yumrular ne tarlada bırakılmalı ne de depoya alınmalıdır.",
+      "etiketler": [
+        "patates-mildiyosu"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q051",
+      "tip": "dogru_yanlis",
+      "soru": "Patates mildiyösünde toprak çok önemli bir inokulum kaynağıdır.",
+      "dogru": false,
+      "aciklama": "Fungus saprofitik yaşayabilse de toprak çok önemli bir inokulum kaynağı olarak görülmez.",
+      "etiketler": [
+        "patates-mildiyosu",
+        "epidemiyoloji"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q052",
+      "tip": "dogru_yanlis",
+      "soru": "Tozlu uyuz, kumlu-killi topraklarda ağır ve su tutan topraklara göre daha sık görülür.",
+      "dogru": false,
+      "aciklama": "Etmen yüksek toprak nemi ister; hastalık kumlu-killi toprakta nadir, ağır ve su tutan topraklarda çok görülür.",
+      "etiketler": [
+        "tozlu-uyuz",
+        "epidemiyoloji"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q053",
+      "tip": "dogru_yanlis",
+      "soru": "Tozlu uyuzlu yumrular hayvanlara yedirilmemelidir, çünkü istirahat sporları sindirim sisteminden zarar görmeden geçer.",
+      "dogru": true,
+      "aciklama": "Sporlar sindirim sisteminden zarar görmeden geçer ve çiftlik gübresiyle tarlalara ulaşır.",
+      "etiketler": [
+        "tozlu-uyuz",
+        "mucadele"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q054",
+      "tip": "dogru_yanlis",
+      "soru": "Patates siğil hastalığı, patatesin kökler hariç tüm toprak altı organlarında belirti oluşturur.",
+      "dogru": true,
+      "aciklama": "Siğil hastalığı köklerde değil, kökler dışındaki tüm toprak altı organlarında belirti oluşturur.",
+      "etiketler": [
+        "sigil"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q055",
+      "tip": "bosluk",
+      "soru": "Patates mildiyösü ___ yanıklık olarak da bilinir.",
+      "cevaplar": [
+        [
+          "geç"
+        ]
+      ],
+      "aciklama": "Patates mildiyösü = Geç yanıklık; etmeni *Phytophthora infestans*'tır.",
+      "etiketler": [
+        "patates-mildiyosu"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q056",
+      "tip": "bosluk",
+      "soru": "Patates mildiyösünde yüzeye yakın yumruların enfeksiyonu için ___ mm, daha derindeki yumrular için ___ mm yağış gerekir.",
+      "cevaplar": [
+        [
+          "5",
+          "beş"
+        ],
+        [
+          "25",
+          "yirmi beş",
+          "yirmibeş"
+        ]
+      ],
+      "aciklama": "Yağmurla toprağa yıkanan sporangiumlar zoospor oluşturur; yüzeye yakın yumrular için 5 mm, derindekiler için 25 mm yağış gerekir.",
+      "etiketler": [
+        "patates-mildiyosu",
+        "epidemiyoloji"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q057",
+      "tip": "bosluk",
+      "soru": "Patates mildiyösünde zoospor çıkışı ancak serbest ___ tabakasında mümkündür.",
+      "cevaplar": [
+        [
+          "su"
+        ]
+      ],
+      "aciklama": "Zoosporlar serbest su tabakasında çıkar; bu yüzden fungusun neme ihtiyacı yüksektir.",
+      "etiketler": [
+        "patates-mildiyosu",
+        "epidemiyoloji"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q058",
+      "tip": "bosluk",
+      "soru": "Patates mildiyösünde hastalığın yumruya geçişini engellemek için iyi bir kök ___ doldurması yapılmalıdır.",
+      "cevaplar": [
+        [
+          "boğazı",
+          "boğaz"
+        ]
+      ],
+      "aciklama": "İyi bir kök boğazı doldurması hastalığın yapraktan yumruya geçişini engeller.",
+      "etiketler": [
+        "patates-mildiyosu",
+        "mucadele"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q059",
+      "tip": "bosluk",
+      "soru": "Tozlu uyuz etmeni konukçu hücrede çok çekirdekli bir ___ oluşturur ve bunun sonucunda siğiller meydana gelir.",
+      "cevaplar": [
+        [
+          "plasmodium",
+          "plazmodyum",
+          "plasmodyum",
+          "plazmodium"
+        ]
+      ],
+      "aciklama": "*Spongospora subterranea* çok çekirdekli bir plasmodium oluşturur; konukçu hücrenin parçalanmasını teşvik eder ve siğiller oluşur.",
+      "etiketler": [
+        "tozlu-uyuz",
+        "morfoloji"
+      ],
+      "hafta": 12
+    },
+    {
+      "id": "q060",
+      "tip": "bosluk",
+      "soru": "Tozlu uyuzda çimlenme ve enfeksiyon için yüksek toprak nemi ve ___ °C'nin altında sıcaklık gerekir.",
+      "cevaplar": [
+        [
+          "15",
+          "on beş",
+          "onbeş"
+        ]
+      ],
+      "aciklama": "Etmen yüksek toprak nemi ve 15 °C'nin altındaki sıcaklığı ister.",
+      "etiketler": [
+        "tozlu-uyuz",
+        "epidemiyoloji"
+      ],
+      "hafta": 12
     }
   ]
 }
